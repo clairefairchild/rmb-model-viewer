@@ -26,13 +26,13 @@
     {
       "slug": "roll-em-up-la-vista-floorplan-v001",
       "title": "Roll-Em-Up Taquito\u2019s \u00b7 La Vista",
-      "revision": "Production v016 \u00b7 revised kitchen and supported glass",
-      "description": "Rear-room cookline, cooler under the hood, shelf beside the bathroom, 36-inch entry and drink-area walls, and five supported glass panels. Hot hold and other furnishings retained.",
-      "asset": "models/roll-em-up-la-vista-floorplan-v001/1892821d3990.glb",
-      "sizeBytes": 102726964,
-      "sha256": "1892821d3990b5adbe89d45de8b12fbc64733f4d8702ad2a4c08747f29c0d515",
+      "revision": "Production v017 \u00b7 rear shelf, granite caps and merch wall",
+      "description": "Shelf centered on the far rear wall, matching black galaxy caps on both 36-inch pony walls, and a compact three-column merchandise display. Existing kitchen and furnishings retained.",
+      "asset": "models/roll-em-up-la-vista-floorplan-v001/c39bb1a69a04.glb",
+      "sizeBytes": 103027748,
+      "sha256": "c39bb1a69a04b392e715c0fda8eba8c0f66ded5aa9a0e717d53967758f198258",
       "disclaimer": "VISUALIZATION ONLY\u2014NOT for installation/construction. Hoshizaki/Cornelius stack is NOT manufacturer-approved; Coke front overhang 0.6875 in. Custom 36 \u00d7 24 table is not an official SKU. POS/kiosk details, dip-well opening and hood elevation are illustrative. Prior source limitations retained.",
-      "thumbnail": "models/roll-em-up-la-vista-floorplan-v001/preview-3f89b26a966a.png"
+      "thumbnail": "models/roll-em-up-la-vista-floorplan-v001/preview-4d9108af47db.png"
     }
   ]
 }
