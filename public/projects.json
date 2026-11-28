@@ -26,13 +26,13 @@
     {
       "slug": "roll-em-up-la-vista-floorplan-v001",
       "title": "Roll-Em-Up Taquito\u2019s \u00b7 La Vista",
-      "revision": "Production v021 \u00b7 corrected Omaha mural",
-      "description": "16-foot walls, matching white soffits, corrected granite caps, kitchen stainless extension and black dining-area duct.",
-      "asset": "models/roll-em-up-la-vista-floorplan-v001/cb101ebbc00b.glb",
-      "sizeBytes": 103505288,
-      "sha256": "cb101ebbc00b7e0dfde667b824b0a669f1006ebf00a6e1fb737ce3fd35fd86ac",
+      "revision": "Production v022 \u00b7 kitchen soffit exterior #4db431",
+      "description": "16-foot walls, kitchen soffit exterior #4db431, corrected granite caps, kitchen stainless extension and black dining-area duct.",
+      "asset": "models/roll-em-up-la-vista-floorplan-v001/52d7147aa210.glb",
+      "sizeBytes": 103506084,
+      "sha256": "52d7147aa210c230c43299f38c07c7370b7044578d15273c065b76128f62cdf9",
       "disclaimer": "VISUALIZATION ONLY\u2014NOT for installation/construction. Hoshizaki/Cornelius stack is NOT manufacturer-approved; Coke front overhang 0.6875 in. Custom 36 \u00d7 24 table is not an official SKU. POS/kiosk details, dip-well opening and hood elevation are illustrative. Prior source limitations retained.",
-      "thumbnail": "models/roll-em-up-la-vista-floorplan-v001/preview-9ac5dfcf3094.png"
+      "thumbnail": "models/roll-em-up-la-vista-floorplan-v001/preview-43a19d7b37a8.png"
     }
   ]
 }
