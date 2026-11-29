@@ -26,13 +26,13 @@
     {
       "slug": "roll-em-up-la-vista-floorplan-v001",
       "title": "Roll-Em-Up Taquito\u2019s \u00b7 La Vista",
-      "revision": "Production v025 \u00b7 counter and glass corrections",
-      "description": "Refined counter insets, protective glass return and aligned food-line soffit.",
-      "asset": "models/roll-em-up-la-vista-floorplan-v001/fac09b1327e9.glb",
-      "sizeBytes": 101182920,
-      "sha256": "fac09b1327e96a662a9f436c6ecb29039e8515e9799a5615bc52706165e4ff9a",
+      "revision": "Production v026 \u00b7 level counter and photo-fit corner",
+      "description": "Level front-line countertop with a photo-fit employee-side corner.",
+      "asset": "models/roll-em-up-la-vista-floorplan-v001/4fc1e84452f8.glb",
+      "sizeBytes": 101181260,
+      "sha256": "4fc1e84452f8d65cfbc86755097c5a1180c22f8b81fe99fd712ac0a2d7e74503",
       "disclaimer": "VISUALIZATION ONLY. NOT for installation/construction. Hoshizaki/Cornelius stack is NOT manufacturer-approved; Coke front overhang 0.6875 in. POS/kiosk details, dip-well opening and hood elevation are illustrative. Prior source limitations retained. Counter cuts, holders, inset and unmeasured dimensions are approximate visualizations, not installation measurements.",
-      "thumbnail": "models/roll-em-up-la-vista-floorplan-v001/preview-d2e8d9c45610.png"
+      "thumbnail": "models/roll-em-up-la-vista-floorplan-v001/preview-fe36fcda837c.png"
     }
   ]
 }
