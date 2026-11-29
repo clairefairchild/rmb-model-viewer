@@ -26,13 +26,13 @@
     {
       "slug": "roll-em-up-la-vista-floorplan-v001",
       "title": "Roll-Em-Up Taquito\u2019s \u00b7 La Vista",
-      "revision": "Production v028 \u00b7 continuous counter edge",
-      "description": "Continuous oven-side counter edge with matching slab thickness.",
-      "asset": "models/roll-em-up-la-vista-floorplan-v001/8c869fa1539e.glb",
-      "sizeBytes": 101192908,
-      "sha256": "8c869fa1539e01f7f5dc2f70ea632d515103a1c17fe2dee76ea76fe942676f16",
+      "revision": "Production v029 \u00b7 window bar and centered inset",
+      "description": "Window bar with four matching chairs and centered counter inset.",
+      "asset": "models/roll-em-up-la-vista-floorplan-v001/241db7721a2f.glb",
+      "sizeBytes": 101210856,
+      "sha256": "241db7721a2f05bb4044a64a05369d28f5cdf307de5bc70e4f148176cf313c91",
       "disclaimer": "VISUALIZATION ONLY. NOT for installation/construction. Hoshizaki/Cornelius stack is NOT manufacturer-approved; Coke front overhang 0.6875 in. POS/kiosk details, dip-well opening and hood elevation are illustrative. Prior source limitations retained. Counter cuts, holders, inset and unmeasured dimensions are approximate visualizations, not installation measurements.",
-      "thumbnail": "models/roll-em-up-la-vista-floorplan-v001/preview-6d234d4e73e9.png"
+      "thumbnail": "models/roll-em-up-la-vista-floorplan-v001/preview-966467f47245.png"
     }
   ]
 }
