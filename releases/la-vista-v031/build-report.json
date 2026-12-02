@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "preservedOriginalObjects": 2945,
+  "existingLettersUnchanged": 18,
+  "addedMeshes": 1,
+  "thirdLine": "THE BOX.",
+  "periodBoundsMeters": [
+    [
+      4.614659786224365,
+      10.766304969787598,
+      2.712476968765259
+    ],
+    [
+      4.669589519500732,
+      10.785355567932129,
+      2.7639734745025635
+    ]
+  ],
+  "material": "Existing identical yellow satin-painted MDF",
+  "reference": "Manufacturer artwork visibly ends THINK OUTSIDE THE BOX.",
+  "placement": "Reference punctuation coordinates appended to existing third line, no original letters moved"
+}
