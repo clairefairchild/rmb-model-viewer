@@ -26,11 +26,11 @@
     {
       "slug": "roll-em-up-la-vista-floorplan-v001",
       "title": "Roll-Em-Up Taquito\u2019s \u00b7 La Vista",
-      "revision": "Production v030 \u00b7 stacked wall lettering",
+      "revision": "Production v031 \u00b7 stacked wall lettering",
       "description": "Window bar with four matching chairs and centered counter inset.",
-      "asset": "models/roll-em-up-la-vista-floorplan-v001/d037b8ea326c.glb",
-      "sizeBytes": 101457820,
-      "sha256": "d037b8ea326c9f69969703f08d56fb0301beac69d97449a289188725567c25ad",
+      "asset": "models/roll-em-up-la-vista-floorplan-v001/21053c28a385.glb",
+      "sizeBytes": 101461232,
+      "sha256": "21053c28a3856599c9fb4e29f451288ac7fb624690d61b637d5ee3ed73e2a6be",
       "disclaimer": "VISUALIZATION ONLY. NOT for installation/construction. Hoshizaki/Cornelius stack is NOT manufacturer-approved; Coke front overhang 0.6875 in. POS/kiosk details, dip-well opening and hood elevation are illustrative. Prior source limitations retained. Counter cuts, holders, inset and unmeasured dimensions are approximate visualizations, not installation measurements.",
       "thumbnail": "models/roll-em-up-la-vista-floorplan-v001/preview-966467f47245.png"
     }
