@@ -1,0 +1,36 @@
+{
+  "source": "User screenshot 3:59 PM",
+  "basis": "Headless native scene reconstruction and geometric raycasting. Existing scale only.",
+  "centerWall": {
+    "object": "EastMainWall-segment-001",
+    "faceNormal": [
+      -1,
+      0,
+      0
+    ],
+    "x": 6.008624076843262,
+    "clearYRange": [
+      9.388855934143066,
+      10.785855293273926
+    ],
+    "art": "cheesecake",
+    "evidence": "The recessed gray wall behind the grazing-angle lettering and left of the narrow beverage partition edge. Both source and native mapping-source-angle show this sequence."
+  },
+  "rightWall": {
+    "object": "Soffit_PlainWhite_30in_AboveDrinkStation",
+    "faceNormal": [
+      -1,
+      0,
+      0
+    ],
+    "x": 5.246623992919922,
+    "clearYRange": [
+      7.44219970703125,
+      9.261855125427246
+    ],
+    "art": "cheese-pull",
+    "evidence": "White upper wall immediately above the Hoshizaki/Coca-Cola station, ahead of the recessed center wall."
+  },
+  "partitionNotUsed": "BeverageNorthPartition north face is the narrow intervening return, not the requested center wall. Its trial placement was rejected during native camera comparison before publication.",
+  "mountHeight": "Both centers at z=3.5m, reasonable reversible placement in existing model, aligned with sign top."
+}

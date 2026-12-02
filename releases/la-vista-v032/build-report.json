@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "preservedOriginalObjects": 2946,
+  "preservedWallLetterMeshes": 19,
+  "addedObjects": 2,
+  "sourceScale": "Existing native meter geometry, unit scale 1; canvas dimensions explicitly requested",
+  "placements": [
+    {
+      "art": "cheesecake",
+      "wall": "EastMainWall-segment-001",
+      "face": "west face (-X), recessed center wall between north return and beverage partition in supplied screenshot",
+      "surface": [
+        6.008624076843262,
+        10.087355613708496,
+        3.5
+      ],
+      "right": [
+        0,
+        -1,
+        0
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "object": "Canvas_cheesecake_24x36x1.5in",
+      "dimensionsMeters": [
+        0.6096000075340271,
+        0.9143999814987183,
+        0.038100000470876694
+      ],
+      "dimensionsInches": [
+        24.00000029661524,
+        35.99999927160308,
+        1.5000000185384526
+      ],
+      "wallGapMeters": 0.00635,
+      "vertices": 96,
+      "polygons": 98,
+      "closedVolume": true,
+      "softCornerRadiusMeters": 0.0008,
+      "verifiedWallHit": "EastMainWall-segment-001"
+    },
+    {
+      "art": "cheese-pull",
+      "wall": "Soffit_PlainWhite_30in_AboveDrinkStation",
+      "face": "west face (-X), wall to screenshot right above beverage station",
+      "surface": [
+        5.246623992919922,
+        8.352027416229248,
+        3.5
+      ],
+      "right": [
+        0,
+        -1,
+        0
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "object": "Canvas_cheese-pull_24x36x1.5in",
+      "dimensionsMeters": [
+        0.6096000075340271,
+        0.9143999814987183,
+        0.038100000470876694
+      ],
+      "dimensionsInches": [
+        24.00000029661524,
+        35.99999927160308,
+        1.5000000185384526
+      ],
+      "wallGapMeters": 0.00635,
+      "vertices": 96,
+      "polygons": 98,
+      "closedVolume": true,
+      "softCornerRadiusMeters": 0.0008,
+      "verifiedWallHit": "Soffit_PlainWhite_30in_AboveDrinkStation"
+    }
+  ],
+  "placementAssumption": "Canvas centers aligned at existing lettering top elevation 3.5m; no architectural dimensions inferred",
+  "artProvenance": [
+    {
+      "art": "cheese-pull",
+      "input": "input-Screenshot_2026-12-02_at_4.05.14_PM---46ef645d-6510-4d2c-98a8-87cace29a7ca.png",
+      "inputSha256": "87bd7a0a22a428398845550bb310b7ebed00865907e61e4695da9f15495ed9db",
+      "sourcePixels": [
+        893,
+        1345
+      ],
+      "frontAspect": 0.6666666666666666,
+      "sourceAspect": 0.6639405204460966,
+      "frontMapping": "Full image, no crop; mirrored edge strips wrap around the four sides",
+      "jpegSha256": "2795868516e897437066b14c411a2942f2469f39821a5e6af4bf897d29f47f81"
+    },
+    {
+      "art": "cheesecake",
+      "input": "input-Screenshot_2026-12-02_at_4.04.16_PM---945fac0f-9f09-43b2-b055-8fe7b6592090.png",
+      "inputSha256": "50cfddd353868bd31ed499bd4b4f974ede7571c834c061f0943268fd6f1cefce",
+      "sourcePixels": [
+        749,
+        1125
+      ],
+      "frontAspect": 0.6666666666666666,
+      "sourceAspect": 0.6657777777777778,
+      "frontMapping": "Full image, no crop; mirrored edge strips wrap around the four sides",
+      "jpegSha256": "86c74db1a97a7a0d2a1c2f0b29dc2430b8e9caded5ca8278d5107ab8fec3a7ae"
+    }
+  ]
+}

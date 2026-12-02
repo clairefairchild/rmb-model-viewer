@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "preservedObjects": 2946,
+  "totalObjects": 2948,
+  "manifoldCanvases": 2,
+  "exactDimensionsInches": [
+    24,
+    36,
+    1.5
+  ],
+  "packedNewImages": [
+    "canvas-weave-normal.png",
+    "cheese-pull.jpg",
+    "cheesecake.jpg"
+  ]
+}
