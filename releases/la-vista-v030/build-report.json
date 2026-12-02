@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "originalObjectsUnchanged": 2927,
+  "addedLetterMeshes": 18,
+  "rows": [
+    {
+      "text": "THINK",
+      "widthMeters": 0.8308094193548388,
+      "topMeters": 3.5
+    },
+    {
+      "text": "OUTSIDE",
+      "widthMeters": 1.1672529032258065,
+      "topMeters": 3.210948
+    },
+    {
+      "text": "THE BOX",
+      "widthMeters": 1.150087419354839,
+      "topMeters": 2.9218960000000003
+    }
+  ],
+  "wall": "KitchenRestroomSouth-segment-005",
+  "wallFaceYMeters": 10.785855293273926,
+  "centerXMeters": 4.039615988731384,
+  "heightMeters": 0.212852,
+  "depthMeters": 0.019049999999999997,
+  "mountGapMeters": 0.0005,
+  "referenceMaterial": "MDF, painted Roni yellow, satin, straight edge, flush stud mount",
+  "placement": "Existing model coordinates, no screenshot-derived building dimensions",
+  "artwork": "Manufacturer raster silhouette traced, terminal period omitted per requested wording"
+}
