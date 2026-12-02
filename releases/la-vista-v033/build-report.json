@@ -1,0 +1,96 @@
+{
+  "status": "passed",
+  "revision": "v033",
+  "request": "Keep cheesecake on correct center wall, move cheese pull across from bathroom; lower both to midpoint between wall top and yellow strip.",
+  "preservedOriginalObjects": 2946,
+  "preservedWallLetterMeshes": 19,
+  "totalObjects": 2948,
+  "newObjects": 0,
+  "movedCanvases": 2,
+  "placements": [
+    {
+      "art": "cheesecake",
+      "object": "Canvas_cheesecake_24x36x1.5in",
+      "wall": "EastMainWall-segment-001",
+      "surface": [
+        6.008624076843262,
+        10.087355613708496,
+        2.9082999229431152
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "centerHeightMeters": 2.908300042152405,
+      "centerHeightInches": 114.5000016595435,
+      "wallTopMeters": 4.876800060272217,
+      "yellowStripTopMeters": 0.9398000240325928,
+      "clearGapBelowMeters": 1.5113000181198122,
+      "clearGapAboveMeters": 1.5113000181198122,
+      "dimensionsMeters": [
+        0.6096000075340271,
+        0.9143999814987183,
+        0.038100000470876694
+      ],
+      "dimensionsInches": [
+        24,
+        36,
+        1.5
+      ],
+      "wallGapMeters": 0.00635
+    },
+    {
+      "art": "cheese-pull",
+      "object": "Canvas_cheese-pull_24x36x1.5in",
+      "wall": "BeverageNorthPartition-segment-001",
+      "surface": [
+        5.39902400970459,
+        9.388855934143066,
+        2.9082999229431152
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "centerHeightMeters": 2.908300042152405,
+      "centerHeightInches": 114.5000016595435,
+      "wallTopMeters": 4.876800060272217,
+      "yellowStripTopMeters": 0.9398000240325928,
+      "clearGapBelowMeters": 1.5113000181198122,
+      "clearGapAboveMeters": 1.5113000181198122,
+      "dimensionsMeters": [
+        0.6096000075340271,
+        0.9143999814987183,
+        0.038100000470876694
+      ],
+      "dimensionsInches": [
+        24,
+        36,
+        1.5
+      ],
+      "wallGapMeters": 0.00635
+    }
+  ],
+  "bathroomDoor": {
+    "lintel": "KitchenRestroomSouth-segment-006",
+    "centerX": 5.449823379516602,
+    "southFaceY": 10.785855293273926,
+    "clearHeightMeters": 2.1335999965667725,
+    "outwardDirection": [
+      0,
+      -1,
+      0
+    ],
+    "opposingWallRayHit": "BeverageNorthPartition-segment-001",
+    "opposingWallHitPosition": [
+      5.449823379516602,
+      9.388855934143066,
+      1.600000023841858
+    ],
+    "distanceMeters": 1.3969993591308594
+  },
+  "sourceScale": "Existing meter coordinates; no new architectural measurements inferred",
+  "construction": "Unchanged v032 24x36x1.5-inch closed beveled gallery-wrap volumes, printed returns, cotton backing, matte woven materials and quarter-inch mounting gap"
+}

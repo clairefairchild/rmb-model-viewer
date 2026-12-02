@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "v032CanvasBinaryExactlyPreserved": true,
+  "unchangedCanvasArrays": {
+    "meshes": true,
+    "materials": true,
+    "images": true,
+    "textures": true,
+    "samplers": true,
+    "accessors": true,
+    "bufferViews": true
+  },
+  "changedOnly": "Canvas node transforms and placement metadata",
+  "previousLiveSha256": "952d33397903be0e217952089b2356a33029867dcb4bb2324ed69371ffa05ddf"
+}

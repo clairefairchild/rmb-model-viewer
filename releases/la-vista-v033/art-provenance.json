@@ -1,0 +1,28 @@
+[
+  {
+    "art": "cheese-pull",
+    "input": "input-Screenshot_2026-12-02_at_4.05.14_PM---46ef645d-6510-4d2c-98a8-87cace29a7ca.png",
+    "inputSha256": "87bd7a0a22a428398845550bb310b7ebed00865907e61e4695da9f15495ed9db",
+    "sourcePixels": [
+      893,
+      1345
+    ],
+    "frontAspect": 0.6666666666666666,
+    "sourceAspect": 0.6639405204460966,
+    "frontMapping": "Full image, no crop; mirrored edge strips wrap around the four sides",
+    "jpegSha256": "2795868516e897437066b14c411a2942f2469f39821a5e6af4bf897d29f47f81"
+  },
+  {
+    "art": "cheesecake",
+    "input": "input-Screenshot_2026-12-02_at_4.04.16_PM---945fac0f-9f09-43b2-b055-8fe7b6592090.png",
+    "inputSha256": "50cfddd353868bd31ed499bd4b4f974ede7571c834c061f0943268fd6f1cefce",
+    "sourcePixels": [
+      749,
+      1125
+    ],
+    "frontAspect": 0.6666666666666666,
+    "sourceAspect": 0.6657777777777778,
+    "frontMapping": "Full image, no crop; mirrored edge strips wrap around the four sides",
+    "jpegSha256": "86c74db1a97a7a0d2a1c2f0b29dc2430b8e9caded5ca8278d5107ab8fec3a7ae"
+  }
+]
