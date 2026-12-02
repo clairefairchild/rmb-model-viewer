@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "baseSha256": "42309e18d5c5848ba7fbae83664c4f951c444b9b914e26a3b4311aa6ac650021",
+  "sha256": "c2a47f6e33f658f0d1e6d41116bc276526a2a6f823a8474274212deac9c663be",
+  "sizeBytes": 102125904,
+  "changedNodes": [
+    "TOTB_R1_01_T",
+    "TOTB_R1_02_H",
+    "TOTB_R1_03_I",
+    "TOTB_R1_04_N",
+    "TOTB_R1_05_K",
+    "TOTB_R2_01_O",
+    "TOTB_R2_02_U",
+    "TOTB_R2_03_T",
+    "TOTB_R2_04_S",
+    "TOTB_R2_05_I",
+    "TOTB_R2_06_D",
+    "TOTB_R2_07_E",
+    "TOTB_R3_01_T",
+    "TOTB_R3_02_H",
+    "TOTB_R3_03_E",
+    "TOTB_R3_04_B",
+    "TOTB_R3_05_O",
+    "TOTB_R3_06_X",
+    "TOTB_R3_07_PERIOD"
+  ],
+  "originalBinaryExactlyPreserved": true,
+  "allNonLetterNodesExactlyPreserved": true,
+  "allMeshesMaterialsImagesTexturesAccessorsAndOtherArraysExactlyPreserved": true,
+  "canvasNodeTransformsPreserved": true
+}
