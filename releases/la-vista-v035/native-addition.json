@@ -1,0 +1,68 @@
+{
+  "status": "passed",
+  "originalObjectCount": 2948,
+  "unchangedOriginalObjects": 2948,
+  "addedObjects": [
+    "TV50_Thin bezel enclosure",
+    "TV50_50 inch 16 by 9 active screen",
+    "TV50_Rear electronics housing",
+    "TV50_Lower bezel indicator",
+    "TV50_VESA upright -0.15",
+    "TV50_VESA upright 0.15",
+    "TV50_VESA tilt crossplate",
+    "TV50_Facade anchor plate",
+    "TV50_Articulating inner arm -0.055",
+    "TV50_Articulating outer arm -0.055",
+    "TV50_Articulating inner arm 0.055",
+    "TV50_Articulating outer arm 0.055",
+    "TV50_Wall pivot",
+    "TV50_Elbow pivot",
+    "TV50_Head swivel",
+    "TV50_Tilt hinge",
+    "TV50_Anchor bolt 5.57 2.82",
+    "TV50_Anchor bolt 5.57 3.06",
+    "TV50_Anchor bolt 5.73 2.82",
+    "TV50_Anchor bolt 5.73 3.06"
+  ],
+  "activeScreenInches": [
+    43.578776856227464,
+    24.513061981627946,
+    50
+  ],
+  "enclosureInches": [
+    44.2874382735503,
+    25.221723398950783,
+    1.6929133858267715
+  ],
+  "centerMeters": [
+    5.449999809265137,
+    0.5600000023841858,
+    2.940000057220459
+  ],
+  "inwardNormal": [
+    -0.700225293636322,
+    0.700225293636322,
+    -0.13917310535907745
+  ],
+  "diagonalWallAngleDegrees": 45,
+  "downwardTiltDegrees": 8,
+  "tvBounds": {
+    "min": [
+      5.005710124969482,
+      0.11571026593446732,
+      2.619809150695801
+    ],
+    "max": [
+      5.894289493560791,
+      1.0042897462844849,
+      3.260190963745117
+    ]
+  },
+  "windowTop": 2.4373838901519775,
+  "ductLowest": 3.428999900817871,
+  "clearanceWindowMeters": 0.18242526054382324,
+  "clearanceDuctMeters": 0.1688089370727539,
+  "muralWallX": 6.00831937789917,
+  "frontWallY": 0,
+  "sourceScale": "Existing v034 shell preserved without dimension changes; TV and mount explicit design visualization."
+}

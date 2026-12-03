@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "originalBinaryUnchanged": true,
+  "originalNodesMeshesMaterialsAccessorsImagesTexturesSamplersUnchanged": true,
+  "addedMeshes": 20,
+  "addedNodes": 20,
+  "baseSha256": "c2a47f6e33f658f0d1e6d41116bc276526a2a6f823a8474274212deac9c663be",
+  "sha256": "e5b238d19c3395b494fb1ae559c57187694aee528b91b2dd2cd1edabfa7588a0",
+  "sizeBytes": 102291328
+}
