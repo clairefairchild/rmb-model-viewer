@@ -1,0 +1,65 @@
+name: Build Subway reconstruction
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: subway-reconstruction-build
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Fetch only task source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p source output
+          for name in build.py audit.py README.md; do
+            gh api "repos/$GITHUB_REPOSITORY/contents/reconstructions/subway-metro-centre-existing-v001/$name?ref=$GITHUB_SHA" --jq .content | base64 --decode > "source/$name"
+          done
+          test $(df --output=avail -k "$RUNNER_TEMP" | tail -1) -gt 8000000
+      - name: Verify and unpack official Blender
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 2 -o blender.tar.xz https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz
+          echo '975c58fcb244273838534bba771e64ad87739216b0f9b39a888531a49a72d845  blender.tar.xz' | sha256sum --check
+          tar -xf blender.tar.xz
+          "$RUNNER_TEMP/blender-4.5.3-linux-x64/blender" --version | head -3
+      - name: Build and render native scene
+        run: |
+          "$RUNNER_TEMP/blender-4.5.3-linux-x64/blender" --background --factory-startup --threads 4 --python-exit-code 1 --python source/build.py > output/build.log 2>&1
+      - name: Reopen and audit native scene
+        run: |
+          "$RUNNER_TEMP/blender-4.5.3-linux-x64/blender" --background --factory-startup output/scene.blend --threads 2 --python-exit-code 1 --python source/audit.py > output/reopen.log 2>&1
+      - name: Validate GLB
+        run: |
+          npm install --prefix "$RUNNER_TEMP/subway-validator" --no-audit --no-fund gltf-validator@2.0.0-dev.3.10
+          NODE_PATH="$RUNNER_TEMP/subway-validator/node_modules" node - <<'JS'
+          const fs=require('fs'),v=require('gltf-validator');
+          (async()=>{const p='output/model.glb';const data=fs.readFileSync(p);const r=await v.validateBytes(new Uint8Array(data),{uri:'model.glb'});fs.writeFileSync('output/glb-validation.json',JSON.stringify(r,null,2));if(r.issues.numErrors)throw Error(JSON.stringify(r.issues));const j=JSON.parse(data.subarray(20,20+data.readUInt32LE(12)).toString());if((j.images||[]).length)throw Error('Unexpected image textures');if(j.nodes.length<1000)throw Error('Missing geometry');fs.writeFileSync('output/glb-structure.json',JSON.stringify({nodes:j.nodes.length,meshes:j.meshes.length,materials:j.materials.length,images:(j.images||[]).length,errors:r.issues.numErrors,warnings:r.issues.numWarnings},null,2));})();
+          JS
+      - name: Preserve reviewable generated output on isolated branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp source/README.md output/README.md
+          cd output
+          git init -b subway-reconstruction-output
+          git config user.name 'Roni Model Studio'
+          git config user.email 'clairefairchild@users.noreply.github.com'
+          git add scene.blend model.glb '*.png' '*.json' README.md
+          git commit -m "Build Subway reconstruction from $GITHUB_SHA (run $GITHUB_RUN_ID)"
+          gh auth setup-git
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          test -z "$(git ls-remote --heads origin subway-reconstruction-output)"
+          git push origin HEAD:refs/heads/subway-reconstruction-output
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: subway-reconstruction-${{ github.run_id }}
+          path: output/
+          retention-days: 7
+          if-no-files-found: error
