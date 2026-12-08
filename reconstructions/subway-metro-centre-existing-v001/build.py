@@ -30,7 +30,7 @@ mat('glass',(.54,.71,.72),.12,.15,.25);mat('amber',(.95,.43,.04),0,.32,1,.35);ma
 # Native materials retain subtle procedural finish detail; web colors do not need source images.
 for n in ['oak','oakLight','sand','frp']:
  m=M[n];nodes=m.node_tree.nodes;links=m.node_tree.links;p=nodes.get('Principled BSDF');tex=nodes.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value=65 if n=='frp' else 9;tex.inputs['Detail'].default_value=2;b=nodes.new('ShaderNodeBump');b.inputs['Strength'].default_value=.12;b.inputs['Distance'].default_value=.008;links.new(tex.outputs['Fac'],b.inputs['Height']);links.new(b.outputs['Normal'],p.inputs['Normal'])
-groups={};current=None;roofs=[];cutwalls=[];ceiling=[];cutlow=[];wall_registry={};mounted=[];cutdevices=[]
+groups={};current=None;roofs=[];cutwalls=[];ceiling=[];cutlow=[];wall_registry={};mounted=[];cutdevices=[];table_records=[]
 def group(n,source,confidence='photo appearance; unmeasured envelope/details approximate'):
  global current
  o=bpy.data.objects.new('ASSET_'+n,None);S.collection.objects.link(o);o['source']=source;o['measurement_class']=confidence;o['editable_component']=True;groups[n]=o;current=o;return o
@@ -261,10 +261,10 @@ for z in [.5,.85,1.2,1.55,1.9]:
 text('Cooler header','PEPSI',(2.95,.895,2.0),.07,'white')
 # Freestanding wire chip rack in the photo, without copied photographic packaging.
 group('ChipsRack','Service photograph','appearance, not surveyed')
-for xx in [COUNTER_START-.65,COUNTER_START-.05]:rod('Rack upright',(xx,COUNTER_Y,.1),(xx,COUNTER_Y,1.55),.012,'black')
+for xx in [COUNTER_START-.85,COUNTER_START-.25]:rod('Rack upright',(xx,COUNTER_Y,.1),(xx,COUNTER_Y,1.55),.012,'black')
 for z in [.25,.55,.85,1.15,1.45]:
- box('Wire shelf',(COUNTER_START-.35,COUNTER_Y,z),(.75,.4,.018),'black')
- for i in range(7):box('Illustrative snack packet',(COUNTER_START-.65+i*.1,COUNTER_Y,z+.12),(.085,.08,.2),['red','blue','yellow'][i%3],.015)
+ box('Wire shelf',(COUNTER_START-.55,COUNTER_Y,z),(.75,.4,.018),'black')
+ for i in range(7):box('Illustrative snack packet',(COUNTER_START-.85+i*.1,COUNTER_Y,z+.12),(.085,.08,.2),['red','blue','yellow'][i%3],.015)
 # Dining schedule with documented table envelopes. Arrangement is A-1, finishes photo-based.
 def chair(n,x,y,angle,seat):
  group(n,'A-1 seating; dining photographs','chair appearance and envelope illustrative')
@@ -276,6 +276,7 @@ def chair(n,x,y,angle,seat):
  for dx in [-.2,.2]:rod('Chair back post',(dx,.2,.43),(dx,.22,.91),.013,'black')
  for z in [.61,.73,.85]:box('Chair horizontal back slat',(0,.22,z),(.42,.025,.05),'black',.01)
 def table(n,x,y,w,d):
+ table_records.append({'name':n,'center_m':[x,y],'width_m':w,'depth_m':d,'height_m':30*IN})
  group(n,'A-1 items4A/4B; dining photographs','scheduled width/depth and 30in height; base detailing illustrative')
  box('Black table edge',(x,y,30*IN-.025),(w,d,.05),'black',.028);box('Wood laminate table top',(x,y,30*IN+.003),(w-.035,d-.035,.012),'oakLight',.02)
  cyl('Table pedestal',(x,y,.38),.035,.7,'black');box('Table foot',(x,y,.045),(.5,.38,.045),'black',.018)
@@ -284,8 +285,8 @@ for i,x in enumerate([ap(228,320)[0],ap(321,320)[0]]):
  table('Large dining table '+str(i+1),x,5.22,30*IN,42*IN)
  for side in [-1,1]:chair('Large table chair '+str(i)+' '+str(side),x+side*.65,5.22,side*math.pi/2,'yellow' if i%2 else 'red')
 for i,x in enumerate([ap(px,320)[0] for px in [390,460,529,598,667]]):
- for j,y in enumerate([4.85,5.46]):
-  table('Paired table '+str(i)+' '+str(j),x,y,20*IN,24*IN)
+ for j,y in enumerate([(315.5-92)*SY,(338.3-92)*SY]):
+  table('Paired table '+str(i)+' '+str(j),x,y,24*IN,20*IN)
   for side in [-1,1]:chair('Dining chair '+str(i)+' '+str(j)+' '+str(side),x+side*.53,y,side*math.pi/2,'yellow' if (i+j+side)%2 else 'red')
 # Back-of-house walk-ins: documented 6x6ft footprint, height is illustrative.
 group('WalkIns','A-1 items47/48; BOH photograph','each 6ft x 6ft documented footprint; height approximate')
@@ -461,6 +462,11 @@ def assert_mounts():
   result.append({'name':ob.name,'wall':ob['support_wall'],'AFF_inches':ob['AFF_inches'],'type':ob['device_kind'],'normal':list(n),'plane_gap_m':distance,'finished_face_offset_m':ob.get('finish_depth_m',0),'along_m':t,'cutaway_visible':ob not in cutdevices})
  return result
 checks=assert_mounts()
+assert len(table_records)==12
+for table_record in table_records:
+ assert table_record['center_m'][1]+table_record['depth_m']/2<xy(205,354)[1]-TH/2
+assert COUNTER_START-.55+.75/2 < COUNTER_START-TH
+(OUT/'furniture-audit.json').write_text(json.dumps({'tables':table_records,'plan_chairs':24,'source':'A-1 plan,4A30x42,4B24x20 orientation,24 seats;28 is schedule count not added loose chairs'},indent=2))
 assert abs(COUNTER_START+206*IN-(x0-TH/2))<1e-8
 measurements={'frame':'north=+X,east=-Y,Z up;entrance=south,conventional not geographic','counter_start_m':COUNTER_START,'counter_end_m':COUNTER_END,'counter_east_m':COUNTER_Y,'counter_depth_m':COUNTER_DEPTH,'counter_length_m':206*IN,'counter_west_shift_m':3.16-COUNTER_Y,'counter_north_shift_m':COUNTER_START-3.22,'divider_gap_before_m':COUNTER_END-(3.22+206*IN),'divider_gap_after_m':0,'service_aisle_cabinet_clear_m':COUNTER_Y-COUNTER_DEPTH/2-(FURR+.74),'service_aisle_clear_m':COUNTER_Y-(COUNTER_DEPTH+.05)/2-(FURR+.74),'devices':checks,'counts':{k:sum(o['device_kind']==k for o in mounted) for k in ['duplex','alarm','panel','thermostat']},'source_tolerance_m':.05}
 (OUT/'alignment-audit.json').write_text(json.dumps(measurements,indent=2))
