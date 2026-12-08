@@ -30,7 +30,7 @@ mat('glass',(.54,.71,.72),.12,.15,.25);mat('amber',(.95,.43,.04),0,.32,1,.35);ma
 # Native materials retain subtle procedural finish detail; web colors do not need source images.
 for n in ['oak','oakLight','sand','frp']:
  m=M[n];nodes=m.node_tree.nodes;links=m.node_tree.links;p=nodes.get('Principled BSDF');tex=nodes.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value=65 if n=='frp' else 9;tex.inputs['Detail'].default_value=2;b=nodes.new('ShaderNodeBump');b.inputs['Strength'].default_value=.12;b.inputs['Distance'].default_value=.008;links.new(tex.outputs['Fac'],b.inputs['Height']);links.new(b.outputs['Normal'],p.inputs['Normal'])
-groups={};current=None;roofs=[];cutwalls=[];ceiling=[]
+groups={};current=None;roofs=[];cutwalls=[];ceiling=[];cutlow=[]
 def group(n,source,confidence='photo appearance; unmeasured envelope/details approximate'):
  global current
  o=bpy.data.objects.new('ASSET_'+n,None);S.collection.objects.link(o);o['source']=source;o['measurement_class']=confidence;o['editable_component']=True;groups[n]=o;current=o;return o
@@ -82,6 +82,8 @@ def wall(n,p1,p2,h=10*FT,m='white',th=.127,openings=(),cut=False):
   if e-s<.001 or H<.001:return
   q=a+u*((s+e)/2);ob=box(n+' '+name,(q.x,q.y,z+H/2),(e-s,th,H),m);ob.rotation_euler.z=theta
   if cut and z+H>1.15:cutwalls.append(ob)
+  if name=='cutaway lower wall':
+   cutlow.append(ob);ob['cutaway_only']=True;ob.hide_render=True;ob.hide_viewport=True
   return ob
  last=0
  for center,width,height in sorted(openings):
@@ -222,10 +224,10 @@ def table(n,x,y,w,d):
  cyl('Table pedestal',(x,y,.38),.035,.7,'black');box('Table foot',(x,y,.045),(.5,.38,.045),'black',.018)
 # A-1 two 30x42 tables and ten 20x24 paired tables. Twenty-eight scheduled chairs.
 for i,x in enumerate([1.45,3.5]):
- table('Large dining table '+str(i+1),x,5.38,30*IN,42*IN)
- for side in [-1,1]:chair('Large table chair '+str(i)+' '+str(side),x+side*.65,5.38,side*math.pi/2,'yellow' if i%2 else 'red')
+ table('Large dining table '+str(i+1),x,5.22,30*IN,42*IN)
+ for side in [-1,1]:chair('Large table chair '+str(i)+' '+str(side),x+side*.65,5.22,side*math.pi/2,'yellow' if i%2 else 'red')
 for i,x in enumerate([5.05,6.58,8.11,9.64,11.17]):
- for j,y in enumerate([4.91,5.52]):
+ for j,y in enumerate([4.85,5.46]):
   table('Paired table '+str(i)+' '+str(j),x,y,20*IN,24*IN)
   for side in [-1,1]:chair('Dining chair '+str(i)+' '+str(j)+' '+str(side),x+side*.53,y,side*math.pi/2,'yellow' if (i+j+side)%2 else 'red')
 # Extra two pairs photographed at rear dining, provisional count distinction retained.
@@ -264,6 +266,16 @@ group('WaterHeater','Storage photograph; P-1','observed cylinder, unmeasured env
 cyl('Water heater cylinder',(19.7,.48,1.25),.28,1.45,'white',32);cyl('Water heater cap',(19.7,.48,1.99),.29,.05,'steel',32)
 group('BackSafetyFixtures','BOH photograph','visible equipment only, unmeasured detail')
 cyl('Fire extinguisher',(13.5,.14,1.15),.07,.42,'red');cyl('Gas cylinder',(13.7,.4,.65),.14,1.1,'black',24)
+# Supported individual sinks and rear power panels, no invented concealed services.
+group('HandAndMopSinks','A-1/P-1/E-2','plan-supported fixtures; detailed envelope illustrative')
+for x,y in [(8.9,.44),(12.65,.44),(6.1,.44)]:
+ box('Wall hand sink',(x,y,.85),(.38,.38,.18),'steel',.035)
+ box('Hand sink basin',(x,y,.946),(.28,.28,.012),'floorDark',.025)
+ rod('Hand wash faucet',(x,y-.13,.94),(x,y,1.09),.012,'chrome')
+box('Rear mop receptor',(19.7,2.0,.16),(.61,.61,.3),'white',.03)
+box('Mop basin interior',(19.7,2.0,.317),(.5,.5,.008),'floorDark',.025)
+rod('Mop faucet',(20.1,1.95,.6),(19.95,1.95,.6),.015,'chrome')
+for y in [.65,1.45]:box('Scheduled rear electrical panel',(20.40,y,1.5),(.08,.45,.65),'steel')
 # Restroom fixtures from plan. No hidden drainage routing.
 for i,x in enumerate([xb+1.2,xb+3.6]):
  group('RestroomFixtures'+str(i+1),'A-1/P-1','plan location; sanitaryware forms illustrative')
@@ -323,7 +335,8 @@ for i,x in enumerate([1.65,6.6,14.2]):
   a=k*2*math.pi/5;ob=box('Fan blade',(x+.3*math.cos(a),4.38+.3*math.sin(a),2.75),(.46,.095,.018),'oak');ob.rotation_euler.z=a
 for x in [xb+1.1,xb+3.4]:cyl('Restroom surface light',(x,3.3,2.4),.14,.04,'lamp')
 group('HVAC','A-3/M-1 and photographs','visible grille positions approximate; no hidden ducts/hood claim')
-for x,y in [(2.8,4.4),(7.9,4.4),(12.1,1.3),(17.5,1.3)]:
+for px,py in [(192,173),(356,189),(466,189),(600,173),(765,173),(930,173),(219,310),(383,310),(548,310),(739,310),(984,337)]:
+ x,y=(px-135)*(20.34/913),(py-95)*(8.23/374)
  box('Supply grille',(x,y,3.0),(.58,.58,.05),'white')
  for j in range(8):box('Grille slat',(x-.245+j*.07,y,2.967),(.018,.49,.006),'steel')
 box('Large return grille',(8.2,3.85,2.48),(.65,.025,.48),'steel')
@@ -331,16 +344,24 @@ for j in range(10):box('Return louver',(8.2,3.87,2.27+j*.045),(.6,.02,.012),'bla
 group('ExitSigns','E-1 and corridor photographs','schedule/photographic location; illustrative fixture details')
 for x,y in [(.2,4.1),(19.5,6.5)]:
  box('Exit housing',(x,y,2.35),(.31,.06,.16),'white');text('Exit lettering','EXIT',(x,y+.035,2.31),.085,'exit')
+# Convert raster-down plan coordinates to right-handed architectural world coordinates.
+# Keeping raster +Y as world +Y would mirror the photographed left/right relationship.
+frame=bpy.data.objects.new('PLAN_COORDINATE_FRAME',None);S.collection.objects.link(frame)
+frame['basis']='Calibrated raster +Y down mapped to world -Y; meters'
+for ob in list(S.objects):
+ if ob!=frame and ob.parent is None:ob.parent=frame
+frame.scale.y=-1
 # Render rig, never confused with measured luminaires.
 current=None
 world=bpy.data.worlds.new('Studio environment');S.world=world;world.use_nodes=True;world.node_tree.nodes['Background'].inputs[0].default_value=(.76,.8,.86,1);world.node_tree.nodes['Background'].inputs[1].default_value=.65
 for name,loc,power,size in [('Softbox key',(6,4,13),2300,12),('Rear fill',(17,5,10),1700,9),('Front fill',(-3,-2,7),1300,8)]:
- d=bpy.data.lights.new(name,'AREA');d.energy=power;d.shape='DISK';d.size=size;o=bpy.data.objects.new(name,d);S.collection.objects.link(o);o.location=loc
+ d=bpy.data.lights.new(name,'AREA');d.energy=power;d.shape='DISK';d.size=size;o=bpy.data.objects.new(name,d);S.collection.objects.link(o);o.location=(loc[0],-loc[1],loc[2])
 # Fill illumination for interior views, not an electrical simulation.
 for x in [1.5,5,9,13,17,19]:
- d=bpy.data.lights.new('Preview indoor fill','AREA');d.energy=95;d.size=3;o=bpy.data.objects.new('Preview indoor fill',d);S.collection.objects.link(o);o.location=(x,3.8,2.97)
+ d=bpy.data.lights.new('Preview indoor fill','AREA');d.energy=95;d.size=3;o=bpy.data.objects.new('Preview indoor fill',d);S.collection.objects.link(o);o.location=(x,-3.8,2.97)
 S.render.engine='CYCLES';S.cycles.device='CPU';S.cycles.samples=12;S.cycles.use_denoising=True;S.render.resolution_x=1200;S.render.resolution_y=760;S.render.resolution_percentage=100;S.render.image_settings.file_format='PNG';S.view_settings.view_transform='AgX'
 def camera(n,loc,target,ortho=None,lens=24):
+ loc=(loc[0],-loc[1],loc[2]);target=(target[0],-target[1],target[2])
  d=bpy.data.cameras.new(n);o=bpy.data.objects.new(n,d);S.collection.objects.link(o);o.location=loc;o.rotation_euler=(Vector(target)-o.location).to_track_quat('-Z','Y').to_euler();d.lens=lens;d.clip_start=.03;d.clip_end=200
  if ortho:d.type='ORTHO';d.ortho_scale=ortho
  return o
@@ -350,6 +371,7 @@ S.camera=cams[0]
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'scene.blend'),compress=True)
 # Web cutaway intentionally omits ceiling panels/grid and selected upper exterior wall.
 for o in roofs+ceiling+cutwalls:o.hide_render=True
+for o in cutlow:o.hide_render=False;o.hide_viewport=False
 bpy.ops.object.select_all(action='DESELECT')
 for o in S.objects:
  if o.type in {'MESH','EMPTY'} and not o.hide_render:o.select_set(True)
@@ -357,10 +379,12 @@ bpy.ops.export_scene.gltf(filepath=str(OUT/'model.glb'),export_format='GLB',use_
 # Native complete scene is never overwritten by render visibility changes.
 for cam in cams:
  interior=cam.name not in ['01-cutaway','02-plan']
+ for o in cutlow:o.hide_render=interior
  for o in cutwalls:o.hide_render=not interior
  for o in ceiling:o.hide_render=not interior
  for o in roofs:o.hide_render=not interior
  S.camera=cam;S.render.filepath=str(OUT/(cam.name+'.png'));bpy.ops.render.render(write_still=True)
+preview=bpy.data.images.load(str(OUT/'01-cutaway.png'));preview.scale(640,405);preview.file_format='JPEG';preview.filepath_raw=str(OUT/'preview.jpg');preview.save();bpy.data.images.remove(preview)
 manifest={'status':'success','blender':bpy.app.version_string,'units':'meters','nativeObjects':len(S.objects),'editableGroups':len(groups),'scale':calibration,'renders':[c.name+'.png' for c in cams],'limits':['2013 proposed coordination set is not a current field survey.','Explicit schedule dimensions are preserved; raster traced locations have about 50mm graphical tolerance.','Photo-based equipment envelopes, finishes, storefront subdivisions, art and hardware are visual approximations, not installation dimensions.','Scheduled lighting/outlets and furniture counts are not a verified current inventory.','Native scene contains full walls and ceiling; GLB and plan/cutaway previews omit ceiling and selected upper exterior walls.','No hidden services, people, photographic textures or unsupported installed hood are represented.']}
 manifest['files']={p.name:{'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in OUT.iterdir() if p.is_file()}
 (OUT/'manifest.json').write_text(json.dumps(manifest,indent=2))
