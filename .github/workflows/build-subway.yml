@@ -24,7 +24,7 @@ jobs:
       - name: Verify and unpack official Blender
         run: |
           cd "$RUNNER_TEMP"
-          curl --fail --location --retry 2 -o blender.tar.xz https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz
+          curl --fail --location --retry 2 -o blender.tar.xz https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz
           echo '975c58fcb244273838534bba771e64ad87739216b0f9b39a888531a49a72d845  blender.tar.xz' | sha256sum --check
           tar -xf blender.tar.xz
           "$RUNNER_TEMP/blender-4.5.3-linux-x64/blender" --version | head -3
