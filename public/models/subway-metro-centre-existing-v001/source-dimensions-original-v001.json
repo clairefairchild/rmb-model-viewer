@@ -1,0 +1,299 @@
+{
+  "basis": "2013 coordination/permit drawings, not a current field survey. Reference photographs govern appearance.",
+  "units": "inches unless stated",
+  "measurements": [
+    {
+      "component": "Shell long reference",
+      "value": 800.75,
+      "sheet": "A-2",
+      "class": "explicit drawing dimension"
+    },
+    {
+      "component": "Front reference width",
+      "value": 247.5,
+      "sheet": "A-2",
+      "class": "dimension witness reference, not full stepped outline"
+    },
+    {
+      "component": "Rear reference depth",
+      "value": 324,
+      "sheet": "A-2",
+      "class": "explicit drawing dimension"
+    },
+    {
+      "component": "Opposite long run",
+      "value": 705.1875,
+      "sheet": "A-2",
+      "class": "explicit drawing dimension; traced outline not field surveyed"
+    },
+    {
+      "component": "Front inset and return",
+      "values": [
+        36,
+        72
+      ],
+      "sheet": "A-2",
+      "class": "explicit drawing dimensions"
+    },
+    {
+      "component": "Rear lower return",
+      "value": 95.5,
+      "sheet": "A-2",
+      "class": "explicit drawing dimension"
+    },
+    {
+      "component": "Back room partition run",
+      "value": 270.375,
+      "sheet": "A-2",
+      "class": "explicit drawing dimension"
+    },
+    {
+      "component": "Back room partition solid portion",
+      "value": 232,
+      "sheet": "A-2",
+      "class": "explicit drawing dimension"
+    },
+    {
+      "component": "Restroom widths",
+      "values": [
+        84,
+        84
+      ],
+      "sheet": "A-2",
+      "class": "explicit drawing dimensions"
+    },
+    {
+      "component": "InteriorPartitions",
+      "value": 5,
+      "sheet": "A-2",
+      "class": "nominal partition thickness, not exterior assembly thickness"
+    },
+    {
+      "component": "Restroom doors and service door",
+      "values": [
+        36,
+        80
+      ],
+      "sheet": "A-1/A-2",
+      "class": "scheduled width and height"
+    },
+    {
+      "component": "Double entrance",
+      "values": [
+        72,
+        80
+      ],
+      "sheet": "A-1/A-2",
+      "class": "two scheduled 36in leaves"
+    },
+    {
+      "component": "CeilingGrid",
+      "value": 120,
+      "sheet": "A-3",
+      "class": "general AFF datum"
+    },
+    {
+      "component": "Storefront",
+      "value": 164,
+      "sheet": "A-3",
+      "class": "documented storefront top"
+    },
+    {
+      "component": "Ceiling module",
+      "values": [
+        24,
+        24
+      ],
+      "sheet": "A-3",
+      "class": "scheduled module"
+    },
+    {
+      "component": "MenuBulkhead",
+      "value": 80,
+      "sheet": "A-3",
+      "class": "documented bottom AFF datum"
+    },
+    {
+      "component": "Amber pendant bottom",
+      "value": 78,
+      "sheet": "A-3",
+      "class": "scheduled bottom AFF, not field verified"
+    },
+    {
+      "component": "ServiceLine",
+      "value": 206,
+      "parts": [
+        60,
+        60,
+        25,
+        61
+      ],
+      "sheet": "A-1 item19",
+      "class": "scheduled total and unit lengths"
+    },
+    {
+      "component": "BackCounters",
+      "values": [
+        60,
+        60
+      ],
+      "sheet": "A-1 items31/33",
+      "class": "scheduled separate unit lengths"
+    },
+    {
+      "component": "BeverageStation",
+      "values": [
+        96,
+        24
+      ],
+      "sheet": "A-1 item10",
+      "class": "scheduled width and depth; machine envelopes illustrative"
+    },
+    {
+      "component": "Large dining tables",
+      "values": [
+        30,
+        42,
+        30
+      ],
+      "count": 2,
+      "sheet": "A-1 item4A",
+      "class": "scheduled width/depth/height"
+    },
+    {
+      "component": "Small dining tables",
+      "values": [
+        20,
+        24,
+        30
+      ],
+      "count": 10,
+      "sheet": "A-1 item4B",
+      "class": "scheduled width/depth/height"
+    },
+    {
+      "component": "WalkIns",
+      "values": [
+        72,
+        72
+      ],
+      "count": 2,
+      "sheet": "A-1 items47/48",
+      "class": "scheduled footprints; height illustrative"
+    },
+    {
+      "component": "Worktable",
+      "values": [
+        72,
+        30
+      ],
+      "sheet": "A-1 item39",
+      "class": "scheduled top footprint; height illustrative"
+    },
+    {
+      "component": "Storage racks",
+      "values": [
+        18,
+        48
+      ],
+      "count": 6,
+      "sheet": "A-1 item49",
+      "class": "scheduled footprint; levels/height/stock illustrative"
+    }
+  ],
+  "scheduled_lighting": {
+    "recessed_2ft_panels": 23,
+    "service_downlights": 7,
+    "48in_track_sections": 8,
+    "track_heads": 13,
+    "restroom_surface_lights": 2,
+    "amber_pendants": 7,
+    "ceiling_fans": 3,
+    "source": "A-3/E-1; 2013 scheduled inventory, not verified installed counts"
+  },
+  "scheduled_outlets": {
+    "source": "E-2 readable symbols and AFF labels",
+    "height_labels_inches": [
+      15,
+      20,
+      44
+    ],
+    "classification": "scheduled locations; beverage visible duplex separately represented; hidden wiring omitted"
+  },
+  "appearance": {
+    "authority": "reference photographs",
+    "represented": [
+      "green and orange walls",
+      "gray wainscot on green wall",
+      "wood trim",
+      "maroon soffit",
+      "amber pendants",
+      "dark circulation floor with pale inserts",
+      "diagonal wood-look dining floor",
+      "black ladder-back chairs with muted red/yellow seats",
+      "oak and stainless service line",
+      "installed Pepsi fountain, tea brewer and glass-front cooler",
+      "wire shelving and visible plumbing"
+    ],
+    "approximate": [
+      "unmeasured equipment envelopes",
+      "hardware and trim profiles",
+      "storefront subdivisions",
+      "art motifs",
+      "small equipment details",
+      "stock"
+    ]
+  },
+  "limits": [
+    "No current measured as-built supplied.",
+    "Raster trace positions use approximately 50mm graphical tolerance per endpoint; explicit dimensions are separately identified.",
+    "Historical seating schedule says 28 chairs while plan annotation says 24 seats; modeled schedule is not a field inventory.",
+    "Narrow storage-room enclosure cannot be reconciled to the old partition plan, so no new unverified partition is asserted.",
+    "No hidden services, people, photographic textures or unsupported installed hood.",
+    "Complete native scene and web cutaway have different visibility states, not different underlying dimension bases."
+  ],
+  "calibration": {
+    "sheet": "A-2, 2013 coordination set",
+    "raster_size": [
+      1464,
+      624
+    ],
+    "normalized_width": 1200,
+    "x": {
+      "endpoints": [
+        [
+          162,
+          57
+        ],
+        [
+          1073,
+          57
+        ]
+      ],
+      "dimension_m": 20.33905,
+      "m_per_normalized_pixel": 0.022326070252469812
+    },
+    "y": {
+      "endpoints": [
+        [
+          1138,
+          92
+        ],
+        [
+          1138,
+          461
+        ]
+      ],
+      "dimension_m": 8.2296,
+      "m_per_normalized_pixel": 0.022302439024390244
+    },
+    "check": {
+      "restroom_7ft_pixel_span": 97,
+      "derived_m": 2.1656288144895717,
+      "explicit_m": 2.1336,
+      "residual_m": 0.03202881448957173
+    },
+    "trace_tolerance_m": 0.05,
+    "note": "Witness endpoints manually read on normalized A-2. Primary scale is calibrated; traced coordinates are approximate within raster/line-width tolerance. Explicit component dimensions override raster spans."
+  }
+}

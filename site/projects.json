@@ -37,14 +37,14 @@
     {
       "slug": "subway-metro-centre-existing-v001",
       "title": "Subway | Metro Centre",
-      "revision": "Existing-condition reconstruction v001",
+      "revision": "PDF-aligned correction v008",
       "description": "Drawing-based layout with photographed Subway finishes and equipment.",
-      "asset": "models/subway-metro-centre-existing-v001/6cf3f4e43cf9.glb",
-      "sizeBytes": 3823696,
-      "sha256": "6cf3f4e43cf9c3659518c1f302a3d8d91b3f21fcf3565983b9f4195b1cd819d2",
-      "thumbnail": "models/subway-metro-centre-existing-v001/preview-b3b920a37f9f.jpg",
+      "asset": "models/subway-metro-centre-existing-v001/d1c6173b69c9.glb",
+      "sizeBytes": 2542672,
+      "sha256": "d1c6173b69c91ae205b0dada646662ed49bbc8ed2e407d838815616e9700de06",
+      "thumbnail": "models/subway-metro-centre-existing-v001/preview-0aade6f5f85d.jpg",
       "disclaimer": "Visualization only. 2013 proposed coordination drawings plus reference photos, not a field-verified as-built. Traced layout and unmeasured equipment details are approximate. Native scene includes ceiling; web cutaway omits it.",
-      "nativeSource": "models/subway-metro-centre-existing-v001/scene.blend",
+      "nativeSource": "models/subway-metro-centre-existing-v001/scene-72303f40f85d.blend",
       "dimensionLedger": "models/subway-metro-centre-existing-v001/source-dimensions.json"
     }
   ]
