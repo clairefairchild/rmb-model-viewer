@@ -1,6 +1,13 @@
 export const METERS_TO_INCHES = 39.37007874015748;
 export const MAX_WHEEL_DELTA_PIXELS = 240;
 
+// The reported download total can be smaller than loaded bytes. Reserve 100% for a usable model.
+export function modelLoadPercent(loaded, total, completed=false) {
+  if (completed) return 100;
+  if (!Number.isFinite(loaded) || !Number.isFinite(total) || total <= 0) return null;
+  return Math.min(99, Math.max(0, Math.floor(loaded / total * 100)));
+}
+
 export function metersToInches(meters) {
   if (!Number.isFinite(meters)) throw new TypeError('Distance must be finite');
   return meters * METERS_TO_INCHES;

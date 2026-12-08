@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {
   METERS_TO_INCHES,metersToInches,formatInches,closestPointOnSegment2D,chooseSnapCandidate,
   initialMeasurementState,measurementMarkerState,normalizeSnapKind,reduceMeasurement,screenMarkerWorldSize,snapMarkerAppearance,initialShooterState,reduceShooter,
-  normalizeWheelDelta,calculateWheelZoom,MAX_WHEEL_DELTA_PIXELS,
+  normalizeWheelDelta,calculateWheelZoom,MAX_WHEEL_DELTA_PIXELS,modelLoadPercent,
 } from '../src/viewer-core.js';
 
 assert.equal(METERS_TO_INCHES,39.37007874015748);
@@ -45,6 +45,15 @@ for(let i=0;i<30;i++)shooter=reduceShooter(shooter,{type:'FIRE'});assert.equal(s
 for(let i=0;i<50;i++)shooter=reduceShooter(shooter,{type:'IMPACT'});assert.equal(shooter.projectiles,0);assert.equal(shooter.splats,40,'splat lifecycle is capped');
 shooter=reduceShooter(shooter,{type:'CLEAR'});assert.deepEqual(shooter,initialShooterState(),'exit cleanup resets shooter, ADS, and effect counters');
 
+assert.equal(modelLoadPercent(0,100),0);
+assert.equal(modelLoadPercent(50,100),50);
+assert.equal(modelLoadPercent(100,100),99,'network completion waits for a usable model');
+assert.equal(modelLoadPercent(267,100),99,'misreported 267% is capped');
+assert.equal(modelLoadPercent(272,100),99,'misreported 272% is capped');
+assert.equal(modelLoadPercent(-1,100),0);
+assert.equal(modelLoadPercent(1,0),null,'unknown total stays indeterminate');
+assert.equal(modelLoadPercent(NaN,100),null);
+assert.equal(modelLoadPercent(0,0,true),100,'only successful model setup reaches 100%');
 assert.equal(MAX_WHEEL_DELTA_PIXELS,240);
 assert.equal(normalizeWheelDelta(120,0,800),120);
 assert.equal(normalizeWheelDelta(120,1,800),240,'line deltas are converted then capped');
@@ -70,4 +79,4 @@ let saturated=calculateWheelZoom({...zoomBase,hasModelHit:false,deltaY:-1e9,delt
 const boundedZoom=calculateWheelZoom({...zoomBase,target:[4,1,-7],focus:[8,4,0],hasModelHit:true,deltaY:1e9,deltaMode:2,envelopeExpansion:0});assert(boundedZoom.targetWasClamped);assert(boundedZoom.target.every((value,index)=>value>=zoomBase.bounds.min[index]&&value<=zoomBase.bounds.max[index]),'target is clamped to the allowed scene envelope');assert(Math.abs(Math.hypot(...boundedZoom.position.map((value,index)=>value-boundedZoom.target[index]))-boundedZoom.distanceAfter)<1e-8,'envelope correction preserves camera-target offset');
 for(const invalid of [{position:[NaN,0,0]},{target:[0,0,Infinity]},{focus:[0,NaN,0],hasModelHit:true},{minDistance:0},{maxDistance:0},{deltaY:NaN}])assert.equal(calculateWheelZoom({...zoomBase,hasModelHit:false,deltaY:1,...invalid}),null,'invalid math is rejected without a candidate state');
 
-console.log(JSON.stringify({passed:true,checks:['exact meter-to-inch conversion','vertex/edge/surface snap precedence and marker appearance','hover marker and locked A/live B lifecycle','completed endpoint marker persistence and selection/Delete cleanup','measurement cancel and reload reset','shooter state, caps, and cleanup lifecycle','wheel delta mode normalization and event cap','four-corner 100-event empty-canvas stability','model-hit cursor focus','distance saturation and target envelope','invalid wheel math leaves state untouched']},null,2));
+console.log(JSON.stringify({passed:true,checks:['exact meter-to-inch conversion','vertex/edge/surface snap precedence and marker appearance','hover marker and locked A/live B lifecycle','completed endpoint marker persistence and selection/Delete cleanup','measurement cancel and reload reset','shooter state, caps, and cleanup lifecycle','wheel delta mode normalization and event cap','four-corner 100-event empty-canvas stability','model-hit cursor focus','distance saturation and target envelope','invalid wheel math leaves state untouched','download progress is bounded and 100% requires model completion']},null,2));

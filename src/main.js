@@ -3,7 +3,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {calculateWheelZoom,chooseSnapCandidate,formatInches,initialMeasurementState,measurementMarkerState,reduceMeasurement,screenMarkerWorldSize,snapMarkerAppearance,initialShooterState,reduceShooter,METERS_TO_INCHES} from './viewer-core.js';
+import {calculateWheelZoom,chooseSnapCandidate,formatInches,initialMeasurementState,measurementMarkerState,reduceMeasurement,screenMarkerWorldSize,snapMarkerAppearance,initialShooterState,reduceShooter,METERS_TO_INCHES,modelLoadPercent} from './viewer-core.js';
 import './style.css';
 import {CheeseBlaster} from './cheese-blaster.js';
 
@@ -28,6 +28,7 @@ const raycaster=new THREE.Raycaster(),pointerNdc=new THREE.Vector2();
 const markerCameraPoint=new THREE.Vector3();
 const state={ready:false,mode:'orbit',frames:0,pageType,meshes:0};
 
+function showModelProgress(percent){$('progress').value=percent;$('load-message').textContent=`Opening 3D model… ${percent}%`;}
 function fail(message){$('loading').hidden=true;$('error-message').textContent=message;$('error').hidden=false;}
 $('retry').onclick=()=>location.reload();
 
@@ -85,8 +86,8 @@ function loadViewer(record){
   const size=bounds.getSize(new THREE.Vector3());const ground=new THREE.Mesh(new THREE.PlaneGeometry(radius*14,radius*14),new THREE.MeshStandardMaterial({color:0xe8e9df,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.set(center.x,bounds.min.y-.035,center.z);ground.receiveShadow=true;scene.add(ground);
   const sun=scene.getObjectByName('studio-sun');sun.position.copy(center).add(new THREE.Vector3(-radius,radius*2,radius));sun.target.position.copy(center);Object.assign(sun.shadow.camera,{left:-radius*1.4,right:radius*1.4,top:radius*1.4,bottom:-radius*1.4,near:.1,far:radius*6});sun.shadow.camera.updateProjectionMatrix();
   model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;state.meshes++;}});controls.minDistance=Math.max(.2,radius*.02);controls.maxDistance=radius*10;camera.near=.025;camera.far=Math.max(1000,radius*40);camera.updateProjectionMatrix();
-  state.ready=true;state.bounds={min:bounds.min.toArray(),max:bounds.max.toArray()};state.units=verifyUnitBasis(size,record,gltf.parser?.json?.asset?.extras);$('loading').hidden=true;home();dracoLoader.dispose();
- },event=>{if(event.total){$('progress').value=event.loaded/event.total*100;$('load-message').textContent=`Opening 3D model… ${Math.round(event.loaded/event.total*100)}%`;}},()=>fail('The 3D model could not be downloaded. Check your connection and try again.'));
+  state.ready=true;state.bounds={min:bounds.min.toArray(),max:bounds.max.toArray()};state.units=verifyUnitBasis(size,record,gltf.parser?.json?.asset?.extras);home();dracoLoader.dispose();showModelProgress(modelLoadPercent(0,0,true));requestAnimationFrame(()=>requestAnimationFrame(()=>{$('loading').hidden=true;}));
+ },event=>{if(state.ready)return;const percent=modelLoadPercent(event.loaded,event.total);if(percent!==null)showModelProgress(percent);},()=>fail('The 3D model could not be downloaded. Check your connection and try again.'));
 }
 function verifyUnitBasis(size,record,extras){const result={basis:'meter',inchesPerUnit:METERS_TO_INCHES,evidence:extras?.unit||extras?.units||'Blender/glTF meter pipeline'};if(record.envelope?.unit==='in'){const actual=[size.x,size.y,size.z].sort((a,b)=>a-b).map(value=>value*METERS_TO_INCHES),expected=[record.envelope.width,record.envelope.depth,record.envelope.height].sort((a,b)=>a-b);const matches=actual.filter((value,index)=>Math.abs(value-expected[index])/expected[index]<.08).length;result.evidence=matches>=2?'Catalog envelope agrees with meter conversion':'Pipeline meter basis; catalog scope includes/excludes assembly details';result.envelopeAxesMatched=matches;}return result;}
 
