@@ -54,6 +54,8 @@ def text(n,body,loc,size,m,rotation=(math.pi/2,0,0)):
 group('Floor','A-2 outline; A-4 and dining photographs','calibrated traced plan outline; finish details illustrative')
 poly=[xy(*p) for p in [(155,92),(1080,92),(1080,461),(1003,461),(1003,354),(205,354),(205,438),(155,438)]]
 me=bpy.data.meshes.new('Floor outline');me.from_pydata([(x,y,0) for x,y in poly],[],[list(range(len(poly)))]);me.update();o=bpy.data.objects.new('Existing floor surface, no assumed structural slab',me);S.collection.objects.link(o);tag(o,o.name,'sand')
+box('Front dark tile surface',(1.47,2.92,.012),(3.26,5.84,.018),'floorDark')
+box('Front alcove dark tile',(.40,6.78,.012),(.96,1.88,.018),'floorDark')
 # Large dark central tile strip, pale inserts; dining wood-look diagonal tile surface.
 box('Dining dark tile walkway',(9.05,4.20,.008),(17.9,.86,.016),'floorDark')
 for x in [1.4+i*.61 for i in range(27)]:
@@ -68,10 +70,10 @@ def clip(poly,axis,val,keep):
   if ia!=ib:
    t=(val-a[axis])/(b[axis]-a[axis]);out.append((a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])))
  return out
-for i in range(-10,70):
- for j in range(-7,10):
+for i in range(-10,110):
+ for j in range(-18,12):
   a=i*.19;b=j*.78+(i%2)*.39;pts=[((u-v)/math.sqrt(2),(u+v)/math.sqrt(2)) for u,v in [(a,b),(a+.183,b),(a+.183,b+.77),(a,b+.77)]]
-  for axis,v,k in [(0,.97,1),(0,18.7,-1),(1,4.63,1),(1,5.84,-1)]:
+  for axis,v,k in [(0,.97,1),(0,20.5,-1),(1,4.63,1),(1,5.84,-1)]:
    if pts:pts=clip(pts,axis,v,k)
   if len(pts)>2:
    mesh=bpy.data.meshes.new('Clipped diagonal plank');mesh.from_pydata([(x,y,.024) for x,y in pts],[],[list(range(len(pts)))]);ob=bpy.data.objects.new('Dining diagonal wood-look tile',mesh);S.collection.objects.link(ob);tag(ob,ob.name,'oak' if (i+j)%3 else 'oakLight')
@@ -112,7 +114,7 @@ group('WallFinishes','Dining/corridor photographs','photo appearance, trim heigh
 for name,a,b,side in [('Orange dining',xy(205,354),xy(1003,354),-1),('Green corridor',xy(557,261),xy(824,261),1),('Restrooms',xy(870,288),xy(1070,288),1)]:
  length=b[0]-a[0]
  if name=='Restrooms':continue # door apertures retained below
- for z,h,dep,ma in [(.5,1,.025,'wainscot'),(1.06,.1,.06,'oakLight'),(.055,.11,.035,'black'),(2.96,.1,.07,'oak')]:box(name+' trim',(a[0]+length/2,a[1]+side*.074,z),(length,dep,h),ma)
+ for z,h,dep,ma in [(.5,1,.025,'wainscot'),(1.06,.1,.06,'oakLight'),(.055,.11,.035,'black'),(2.96,.1,.07,'oak')]:box(name+' trim',(a[0]+length/2,a[1]+side*.074,z),(length,dep,h),'orange' if name=='Orange dining' and ma=='wainscot' else ma)
 # Framed wood doors with dark plinth and silver handles, no image textures.
 def door(n,center,y,w=3*FT,h=80*IN):
  group(n,'A-2 door schedule and restroom photo','3ft x 6ft8in documented; trim and hardware illustrative')
@@ -196,7 +198,9 @@ for i in range(8):
 box('Tea brewer',(1.08,.43,1.3),(.3,.4,.68),'steel',.025);box('Tea controls',(1.08,.64,1.58),(.27,.015,.12),'black');rod('Tea spout',(1.08,.66,1.5),(1.08,.7,1.38),.009,'black')
 for xx in [.62,.77]:cyl('Cup stack',(xx,.62,1.08),.055,.23,'white')
 group('BottleCooler','Beverage/service photographs','photo appearance; envelope approximate')
-box('Bottle cooler black case',(2.95,.5,1.05),(.65,.76,2.1),'black',.02);box('Cooler glazed door',(2.95,.891,1.2),(.58,.018,1.63),'glass')
+box('Cooler back',(2.95,.14,1.05),(.65,.04,2.1),'black');box('Cooler base',(2.95,.5,.14),(.65,.76,.28),'black');box('Cooler header',(2.95,.5,2.025),(.65,.76,.15),'black');
+for xx in [2.65,3.25]:box('Cooler side',(xx,.5,1.05),(.05,.76,2.1),'black')
+box('Cooler glazed door',(2.95,.891,1.2),(.58,.018,1.63),'glass')
 for z in [.5,.85,1.2,1.55,1.9]:
  box('Cooler shelf',(2.95,.51,z),(.56,.66,.015),'steel')
  for xx in [2.73,2.84,2.95,3.06,3.17]:
@@ -365,7 +369,7 @@ def camera(n,loc,target,ortho=None,lens=24):
  d=bpy.data.cameras.new(n);o=bpy.data.objects.new(n,d);S.collection.objects.link(o);o.location=loc;o.rotation_euler=(Vector(target)-o.location).to_track_quat('-Z','Y').to_euler();d.lens=lens;d.clip_start=.03;d.clip_end=200
  if ortho:d.type='ORTHO';d.ortho_scale=ortho
  return o
-cams=[camera('01-cutaway',(-4,21,23),(10.1,3.6,.7),26),camera('02-plan',(10.2,4.1,30),(10.2,4.1,0),23),camera('03-entrance-service',(.75,4.3,1.65),(8.5,2.7,1.25),lens=20),camera('04-beverage',(3.2,3.1,1.7),(1.6,.4,1.25),lens=24),camera('05-dining',(15,4.7,1.65),(.5,5,1.4),lens=22),camera('06-back-room',(18.9,1.65,1.65),(8.4,1.2,1.4),lens=22),camera('07-restrooms',(18.5,6.25,1.65),(17.8,4.1,1.35),lens=22),camera('08-lighting-electrical',(7.5,4.7,1.65),(2.4,4.8,2.4),lens=22)]
+cams=[camera('01-cutaway',(-4,21,23),(10.1,3.6,.7),26),camera('02-plan',(10.2,4.1,30),(10.2,4.1,0),23),camera('03-entrance-service',(.75,4.3,1.65),(8.5,2.7,1.25),lens=20),camera('04-beverage',(3.2,3.1,1.7),(1.6,.4,1.25),lens=24),camera('05-dining',(15,4.7,1.65),(.5,5,1.4),lens=22),camera('06-back-room',(18.9,1.65,1.65),(8.4,1.2,1.4),lens=22),camera('07-restrooms',(15.6,5.4,1.65),(18.7,4.35,1.25),lens=22),camera('08-lighting-electrical',(7.5,4.7,1.65),(2.4,4.8,2.4),lens=22)]
 S.camera=cams[0]
 # Save full native scene before render-only cutaways. Ceiling collection is native editable.
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'scene.blend'),compress=True)
