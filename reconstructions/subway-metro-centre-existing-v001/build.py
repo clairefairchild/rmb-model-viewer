@@ -328,7 +328,7 @@ for x,y in [ap(553,110),(COUNTER_START+.22,FURR+.22)]:
  rod('Hand wash faucet',(x,y-.13,.94),(x,y,1.09),.012,'chrome')
 box('Rear mop receptor',(ap(1035,184)[0],ap(1035,184)[1],.16),(.61,.61,.3),'white',.03)
 box('Mop basin interior',(ap(1035,184)[0],ap(1035,184)[1],.317),(.5,.5,.008),'floorDark',.025)
-rod('Mop faucet',(20.1,1.95,.6),(19.95,1.95,.6),.015,'chrome')
+rod('Mop wall faucet',(REAR,ap(1035,184)[1],.6),(ap(1035,184)[0],ap(1035,184)[1],.6),.015,'chrome')
 mount('Existing H panel','Rear exterior',.63,60,1,.45,.08,.65,'steel','panel','E-2 H panel; AFF illustrative')
 mount('New L panel','Rear exterior',1.45,60,1,.45,.08,.65,'steel','panel','E-2 L panel; AFF illustrative')
 group('VegetableSink','A-1 item41/P-1 P12','source footprint trace; envelope illustrative')
@@ -427,6 +427,7 @@ for px,py in [(819,173),(479,310)]:
  for j in range(10):box('Ceiling return louver',(x-.33+j*.074,y,ch(x)-.074),(.018,.32,.012),'black')
 group('ExitSigns','E-1 and corridor photographs','schedule/photographic location; illustrative fixture details')
 for x,y in [(.2,4.1),(19.5,6.5)]:
+ rod('Exit sign ceiling mount',(x,y,2.43),(x,y,ch(x)-.01),.012,'white')
  box('Exit housing',(x,y,2.35),(.31,.06,.16),'white');text('Exit lettering','EXIT',(x,y+.035,2.31),.085,'exit')
 # Attach remaining wall-supported visible appearance details, with source labels.
 for ob in list(groups['SignsAndArt'].children):
