@@ -2,7 +2,7 @@
   "status": "success",
   "blender": "4.5.3 LTS",
   "units": "meters",
-  "nativeObjects": 1884,
+  "nativeObjects": 1888,
   "editableGroups": 75,
   "scale": {
     "sheet": "A-2, 2013 coordination set",
@@ -56,70 +56,103 @@
     "05-dining.png",
     "06-back-room.png",
     "07-restrooms.png",
-    "08-lighting-electrical.png"
+    "08-lighting-electrical.png",
+    "09-divider-closeup.png",
+    "10-counter-wall.png",
+    "11-divider-devices.png"
   ],
   "limits": [
     "2013 proposed coordination set is not a current field survey.",
     "Explicit schedule dimensions are preserved; raster traced locations have about 50mm graphical tolerance.",
     "Photo-based equipment envelopes, finishes, storefront subdivisions, art and hardware are visual approximations, not installation dimensions.",
     "Scheduled lighting/outlets and furniture counts are not a verified current inventory.",
-    "Native scene contains full walls and ceiling; GLB and plan/cutaway previews omit ceiling and selected upper exterior walls.",
+    "PDF-aligned correction:23 duplexes,6 alarm strobes,2 panels,1 thermostat, all wall-attached; 24 plan chairs. Native scene contains full walls and ceiling; GLB and plan/cutaway previews omit ceiling and selected upper exterior walls.",
     "No hidden services, people, photographic textures or unsupported installed hood are represented."
   ],
   "files": {
     "06-back-room.png": {
-      "bytes": 1133617,
-      "sha256": "012484555ccdce4253be2086d90eabdd589371343d27f034cb1e03333136f449"
+      "bytes": 1132547,
+      "sha256": "edd24d5e26cf1df9640d3dcc09c85bbedc7a2f972763ad40c96c96e1e197f0c5"
+    },
+    "alignment-audit.json": {
+      "bytes": 12129,
+      "sha256": "dc2fc32ed5e9bd7f4198491d3156717f50de3dbeef555849740b06e085ae672e"
+    },
+    "11-divider-devices.png": {
+      "bytes": 1005385,
+      "sha256": "9d4aef7390813fd3df487049e956997c9f6beb700855ec7238b1763e593a4f3d"
+    },
+    "plan-geometry.json": {
+      "bytes": 5748,
+      "sha256": "afc8e07ececc2872d69cfbc6c0ab60358430767f37d9a996d11a65351e1b19c2"
     },
     "04-beverage.png": {
-      "bytes": 1067913,
-      "sha256": "6163a3d7dc06ef32787d4ea452b99fd6640281af3f18d52f699fef46636c6609"
+      "bytes": 1038278,
+      "sha256": "ad74bcd073909906c1f21f1d814090a11344f52670476c88c0186e699761e818"
     },
     "01-cutaway.png": {
-      "bytes": 1160131,
-      "sha256": "487ffd31250f2b3276b809cb981f122b4407bda1ef52e21bd6163871dbd6f3d9"
+      "bytes": 1130394,
+      "sha256": "e7c037a25a2f95e0adb6169bf015e469c54ece9198f0dc026e5e224fdb72709a"
     },
     "scene.blend": {
-      "bytes": 782649,
-      "sha256": "deb58661bd60cf3e0e3b3dce08dee4e1256b5d8bd80726374c795ae1ea8a611f"
+      "bytes": 728991,
+      "sha256": "72303f40f85d9b2a8cf8d7f666ef5849374e41f3f43956603a2eadb0daa010e8"
+    },
+    "09-divider-closeup.png": {
+      "bytes": 1092210,
+      "sha256": "890171d7a9cf4c5d38d7c0d2d2cee796a1bff1db25037e148c85bfb4e4cef953"
     },
     "02-plan.png": {
-      "bytes": 997871,
-      "sha256": "29d31bfa630e973ba2f3e95d4ebbe0f83c55bdd2982e3d7a6357e1e4cd9d3e64"
+      "bytes": 982150,
+      "sha256": "288dd555fbfa57033d19b0ebf540fc1d66ad3cebbf79854c47eaca4cc7bd740a"
+    },
+    "furniture-audit.json": {
+      "bytes": 2675,
+      "sha256": "3fad90d481d7e31a5ccf73d28deed3753dd34d20a207192542c4bcd71371eba0"
     },
     "03-entrance-service.png": {
-      "bytes": 1204996,
-      "sha256": "8353402f4700e67d74bf9ae91933b63bbb516d48819d31f4146081d85c68d38b"
+      "bytes": 1264328,
+      "sha256": "95c65d40ee0d201f6a3beeac945f5d248a25bdb87ea0a14d2b4868b61566e853"
+    },
+    "10-counter-wall.png": {
+      "bytes": 1008425,
+      "sha256": "8398e03bed90469530b1d2901a4e57c29b7a9a42db2ea5b24becc2a4af19e4d5"
     },
     "model.glb": {
-      "bytes": 3823696,
-      "sha256": "6cf3f4e43cf9c3659518c1f302a3d8d91b3f21fcf3565983b9f4195b1cd819d2"
+      "bytes": 2542672,
+      "sha256": "d1c6173b69c91ae205b0dada646662ed49bbc8ed2e407d838815616e9700de06"
     },
     "07-restrooms.png": {
-      "bytes": 1046628,
-      "sha256": "da986983c33ae9c50392b611d07467747210b5fb6f3f78bae5b904d1c16f80b7"
+      "bytes": 1053622,
+      "sha256": "cf68a4c06f2fb82686c67989da58d0250a42b92eef14e6eb7a0da24923b62283"
     },
     "08-lighting-electrical.png": {
-      "bytes": 1206628,
-      "sha256": "a4b96b442706514ac7a7c51b7618caced2452786d7282ff46dcc2b2f5a934b5f"
+      "bytes": 932010,
+      "sha256": "64c2949b79e8ca214bfb1902b7a5cffbac9a9ad747cf27800863544ca749e7ff"
     },
     "05-dining.png": {
-      "bytes": 1199365,
-      "sha256": "e4a24a6e68cfe57ef9553dafd605ee3307cff3272b15dfd77d13d00ef6baf931"
+      "bytes": 1193479,
+      "sha256": "c16fbf5440a4e0226460ca6cc949814f048ad07260796dea46f3f2b5d6c5bf16"
     },
     "preview.jpg": {
-      "bytes": 31863,
-      "sha256": "b3b920a37f9f58d96ea686d1099ecb479a72ff872a393b608debf82af78423a6"
+      "bytes": 29616,
+      "sha256": "0aade6f5f85d32766310e799c241e98d3d8d126237c648817354545f7ebfca3a"
     },
     "dimension-ledger.json": {
       "bytes": 917,
       "sha256": "fa8a4c40d022a8d95774f679c9e4cde0479e744fb1a76f9aecf8114fe43e5337"
+    },
+    "reopen-audit.json": {
+      "bytes": 3643,
+      "sha256": "ade90816efc24f9cd6b859ca559cf55b96c875ed283f104322aef7ffa3662da3"
     }
   },
   "provenance": {
-    "generatedOutputCommit": "238fe07702cb55091b8a2bb718f775cae7e6d5e2",
-    "generatedOutputBranch": "subway-reconstruction-output-v003",
-    "workflowRun": "https://github.com/clairefairchild/rmb-model-viewer/actions/runs/48151621520",
-    "note": "File keys describe generated branch output. Public GLB and preview use catalog content-hashed URLs. Mutable build log excluded from checksum list."
+    "generatedOutputCommit": "c4f3bddc567a5a6f0abdd171cee0e0c78a70cfdf",
+    "generatedOutputBranch": "subway-reconstruction-output-v008",
+    "workflowRun": "https://github.com/clairefairchild/rmb-model-viewer/actions/runs/48185491368",
+    "previousGLB": "6cf3f4e43cf9.glb",
+    "previousNative": "scene-deb58661bd60.blend",
+    "auditClarification": "Generated and published reports distinguish actual top-to-top clear aisle from cabinet-body clearance, including the authored25mm counter top overhang."
   }
 }

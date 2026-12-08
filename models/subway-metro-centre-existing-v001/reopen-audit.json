@@ -1,15 +1,16 @@
 {
   "reopen": "passed",
   "blender": "4.5.3 LTS",
-  "objects": 1884,
+  "objects": 1888,
   "editableGroups": 75,
   "externalImages": 0,
   "internalRenderBuffers": [
     "Render Result"
   ],
   "libraries": 0,
-  "nativeSha256": "deb58661bd60cf3e0e3b3dce08dee4e1256b5d8bd80726374c795ae1ea8a611f",
+  "nativeSha256": "72303f40f85d9b2a8cf8d7f666ef5849374e41f3f43956603a2eadb0daa010e8",
   "groupNames": [
+    "ASSET_Back kitchen B",
     "ASSET_BackCounters",
     "ASSET_BackSafetyFixtures",
     "ASSET_BeverageStation",
@@ -60,15 +61,13 @@
     "ASSET_Paired table 3 1",
     "ASSET_Paired table 4 0",
     "ASSET_Paired table 4 1",
-    "ASSET_Rear loose chair 0 left",
-    "ASSET_Rear loose chair 0 right",
-    "ASSET_Rear loose chair 1 left",
-    "ASSET_Rear loose chair 1 right",
+    "ASSET_RearExitDoor",
     "ASSET_Restroom A",
     "ASSET_Restroom B",
     "ASSET_RestroomFixtures1",
     "ASSET_RestroomFixtures2",
     "ASSET_RestroomWainscot",
+    "ASSET_ServiceEndWall",
     "ASSET_ServiceLine",
     "ASSET_ServiceSwingDoor",
     "ASSET_Shell",
@@ -81,9 +80,46 @@
     "ASSET_Storage rack 5",
     "ASSET_Storage rack 6",
     "ASSET_Storefront",
+    "ASSET_VegetableSink",
     "ASSET_WalkIns",
     "ASSET_WallFinishes",
     "ASSET_WaterHeater",
     "ASSET_Worktable"
-  ]
+  ],
+  "wallMountAudit": {
+    "passed": true,
+    "deviceRoots": 32,
+    "gap_m": 0.001,
+    "counts": {
+      "duplex": 23,
+      "alarm": 6,
+      "panel": 2,
+      "thermostat": 1
+    },
+    "nativeParentNormalAndPlane": true,
+    "cutawaySupportPresence": true
+  },
+  "counterAudit": {
+    "frame": "north=+X,east=-Y,Z up;entrance=south,conventional not geographic",
+    "counter_start_m": 3.5228977497255762,
+    "counter_end_m": 8.755297749725576,
+    "counter_east_m": 2.7878048780487803,
+    "counter_depth_m": 0.8920975609756098,
+    "counter_length_m": 5.2324,
+    "counter_west_shift_m": 0.37219512195121984,
+    "counter_north_shift_m": 0.30289774972557604,
+    "divider_gap_before_m": 0.3028977497255756,
+    "divider_gap_after_m": 0,
+    "service_aisle_cabinet_clear_m": 1.1334048780487804,
+    "service_aisle_clear_m": 1.1084048780487805,
+    "counts": {
+      "duplex": 23,
+      "alarm": 6,
+      "panel": 2,
+      "thermostat": 1
+    },
+    "source_tolerance_m": 0.05,
+    "service_aisle_before_top_clear_m": 1.7250000000000003,
+    "clearance_basis": "Top-to-top clear aisle; counter front top extends25mm beyond cabinet body. Geometry unchanged."
+  }
 }
