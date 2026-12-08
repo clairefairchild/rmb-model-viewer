@@ -33,6 +33,19 @@
       "sha256": "aa3ef8536e5f35ccb6b2ba5494852f4bf67b89d17a751fb4b20fd611c9b2a916",
       "disclaimer": "VISUALIZATION ONLY. NOT for installation/construction. Hoshizaki/Cornelius stack is NOT manufacturer-approved; Coke front overhang 0.6875 in. POS/kiosk details, dip-well opening and hood elevation are illustrative. Prior source limitations retained. Counter cuts, holders, inset and unmeasured dimensions are approximate visualizations, not installation measurements.",
       "thumbnail": "models/roll-em-up-la-vista-floorplan-v001/preview-966467f47245.png"
+    },
+    {
+      "slug": "subway-metro-centre-existing-v001",
+      "title": "Subway | Metro Centre",
+      "revision": "Existing-condition reconstruction v001",
+      "description": "Drawing-based layout with photographed Subway finishes and equipment.",
+      "asset": "models/subway-metro-centre-existing-v001/6cf3f4e43cf9.glb",
+      "sizeBytes": 3823696,
+      "sha256": "6cf3f4e43cf9c3659518c1f302a3d8d91b3f21fcf3565983b9f4195b1cd819d2",
+      "thumbnail": "models/subway-metro-centre-existing-v001/preview-b3b920a37f9f.jpg",
+      "disclaimer": "Visualization only. 2013 proposed coordination drawings plus reference photos, not a field-verified as-built. Traced layout and unmeasured equipment details are approximate. Native scene includes ceiling; web cutaway omits it.",
+      "nativeSource": "models/subway-metro-centre-existing-v001/scene.blend",
+      "dimensionLedger": "models/subway-metro-centre-existing-v001/source-dimensions.json"
     }
   ]
 }

@@ -1,0 +1,44 @@
+{
+  "sheet": "A-2, 2013 coordination set",
+  "raster_size": [
+    1464,
+    624
+  ],
+  "normalized_width": 1200,
+  "x": {
+    "endpoints": [
+      [
+        162,
+        57
+      ],
+      [
+        1073,
+        57
+      ]
+    ],
+    "dimension_m": 20.33905,
+    "m_per_normalized_pixel": 0.022326070252469812
+  },
+  "y": {
+    "endpoints": [
+      [
+        1138,
+        92
+      ],
+      [
+        1138,
+        461
+      ]
+    ],
+    "dimension_m": 8.2296,
+    "m_per_normalized_pixel": 0.022302439024390244
+  },
+  "check": {
+    "restroom_7ft_pixel_span": 97,
+    "derived_m": 2.1656288144895717,
+    "explicit_m": 2.1336,
+    "residual_m": 0.03202881448957173
+  },
+  "trace_tolerance_m": 0.05,
+  "note": "Witness endpoints manually read on normalized A-2. Primary scale is calibrated; traced coordinates are approximate within raster/line-width tolerance. Explicit component dimensions override raster spans."
+}
