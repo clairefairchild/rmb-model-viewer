@@ -131,8 +131,8 @@ wall('Rear exterior',(REAR+.0635,-.0635),(REAR+.0635,27*FT+.0635),openings=[((41
 wall('Rear return',(REAR+.0635,27*FT+.0635),xy(1003,461),m='green')
 wall('Rear step',xy(1003,461),xy(1003,354),m='orange',cut=True)
 wall('Dining mural wall',xy(205,354),xy(1003,354),m='orange',cut=True)
-wall('Front alcove return',xy(205,354),xy(205,438),m='orange')
-wall('Front alcove end',xy(205,438),xy(155,438),m='orange')
+wall('Front alcove return',xy(205,354),xy(205,438),h=13*FT+8*IN,m='orange')
+wall('Front alcove end',xy(205,438),xy(155,438),h=13*FT+8*IN,m='orange')
 # Restroom and BOH divider, coordinates trace; 7ft rooms and 3ft openings override pixel width.
 group('InteriorPartitions','A-2, restroom and corridor photographs','5in nominal partitions; drawing traced endpoints, documented door sizes')
 x0,y0=xy(557,92);xb,yb=xy(870,201); xr=REAR; rr=7*FT; xb=REAR-2*rr-1.5*TH; yb=(201-92)*SY
@@ -174,6 +174,11 @@ wall('Service low end wall',(COUNTER_START-TH/2,0),(COUNTER_START-TH/2,COUNTER_Y
 # A-2 keynote5: actual furred wall behind service counter, not a symbol-derived new partition.
 FURR=(113-92)*SY
 wall('Kitchen furred west face',(COUNTER_START,FURR/2),(x0,FURR/2),th=FURR,m='frp')
+# A-3 front ceiling is raised to the13ft8in storefront datum.
+FRONT_CH=13*FT+8*IN
+for a,b,y in [(-.0635,COUNTER_START,-.0635),(xy(205,354)[0],COUNTER_START,xy(205,354)[1])]:
+ ob=box('Raised front shell upper wall',((a+b)/2,y,(3.048+FRONT_CH)/2),(b-a,.127,FRONT_CH-3.048),'frp' if y<0 else 'orange')
+ if y>0:cutwalls.append(ob)
 # Source B opening terminates at the restroom partition, with no orphan end pier.
 door('Back kitchen B',xb-1.5*FT,(261-92)*SY)
 group('RearExitDoor','A-2 X2','3ft x6ft8in, existing hollow metal; hardware approximate')
@@ -312,7 +317,7 @@ for i,(x,y,a) in enumerate([(ap(x,y)[0],ap(x,y)[1],0) for x,y in [(784,123),(847
 group('WaterHeater','Storage photograph; P-1','observed cylinder, unmeasured envelope')
 cyl('Water heater cylinder',(ap(1035,184)[0],ap(1035,184)[1],6*FT+1.5*IN+28*IN),11*IN,56*IN,'white',32);cyl('Water heater cap',(ap(1035,184)[0],ap(1035,184)[1],6*FT+1.5*IN+56*IN),11*IN,.05,'steel',32)
 box('Water heater source platform',(ap(1035,184)[0],ap(1035,184)[1],6*FT+.75*IN),(2*FT,2*FT,1.5*IN),'frp')
-for xx in [ap(1035,184)[0]-FT,ap(1035,184)[0]+FT]:box('Water heater platform side support',(xx,ap(1035,184)[1],6*FT+.019),(.10,2*FT,.12),'frp')
+for xx in [ap(1035,184)[0]-FT,ap(1035,184)[0]+FT]:box('Water heater platform side support',(xx,ap(1035,184)[1],3*FT),(.10,2*FT,6*FT),'frp')
 group('BackSafetyFixtures','BOH photograph','visible equipment only, unmeasured detail')
 cyl('Fire extinguisher',(13.5,.071,1.15),.07,.42,'red');cyl('Gas cylinder',(13.7,.4,.65),.14,1.1,'black',24)
 # Supported individual sinks and rear power panels, no invented concealed services.
@@ -372,14 +377,17 @@ for name,wn,t,side,cd in [
 # M-1 thermostat location, photo controls appearance only.
 mount('Thermostat','Dining mural wall',mp(395,357)[0]-xy(205,354)[0],58,-1,.16,.04,.13,'white','thermostat','M-1 position; photo approximate58in AFF')
 # A-3 ceiling grid and documented lighting categories. Native ceiling is complete, export roof omitted.
+def ch(x):return FRONT_CH if x<COUNTER_START else 3.048
 group('CeilingGrid','A-3 2x2 grid; photographs','2ft module, 10ft general ceiling; front rise 13ft8in, rear toilets8ft')
 for x in [i*2*FT for i in range(35)]:
  if x>20.4:continue
  ylimit=5.84 if x>.95 and x<18.78 else (7.72 if x<.95 else 8.23)
- ceiling.append(box('Ceiling grid runner',(x,ylimit/2,3.048),(.012,ylimit,.018),'white'))
+ ceiling.append(box('Ceiling grid runner',(x,ylimit/2,ch(x)),(.012,ylimit,.018),'white'))
 for j in range(14):
  y=j*2*FT
- if y<5.84:ceiling.append(box('Ceiling cross tee',(10.18,y,3.048),(20.36,.012,.018),'white'))
+ if y<5.84:
+  ceiling.append(box('Main ceiling cross tee',((COUNTER_START+REAR)/2,y,3.048),(REAR-COUNTER_START,.012,.018),'white'))
+  ceiling.append(box('Raised front ceiling cross tee',(COUNTER_START/2,y,FRONT_CH),(COUNTER_START,.012,.018),'white'))
 # Panels are excluded from all cutaway renders and web export, available in native file.
 for x,y,w,d,h in [((COUNTER_START+REAR)/2,2.92,REAR-COUNTER_START,5.84,3.07),(COUNTER_START/2,2.92,COUNTER_START,5.84,4.18),(.42,6.78,.85,1.88,4.18),(19.6,7.03,1.6,2.4,3.07),(18.25,3.39,4.4,1.8,2.46)]:roofs.append(box('Native ceiling surface',(x,y,h),(w,d,.018),'white'))
 group('Lighting','A-3/E-1 fixture schedule and photographs','2013 scheduled positions/counts; photo appearance, not lighting engineering')
@@ -387,23 +395,23 @@ group('Lighting','A-3/E-1 fixture schedule and photographs','2013 scheduled posi
 lights=[(341,145),(423,145),(341,188),(423,188),(506,188),(588,145),(669,145),(752,145),(834,145),(916,145),(998,145),(588,226),(834,226),(206,201),(206,309),(287,282),(397,282),(506,282),(615,310),(725,310),(834,337),(943,337),(1025,391)]
 def lp(px,py):return (x0+(px-539)*SX*((557-162)/(539-140) if px<=539 else (1073-557)/(1064-539)),(py-101)*SY)
 for i,(px,py) in enumerate(lights):
- x,y=lp(px,py);o=box('Recessed 2ft LED '+str(i+1),(x,y,3.025),(.60,.60,.035),'steel');ceiling.append(o);ceiling.append(box('Luminous panel '+str(i+1),(x,y,3.002),(.55,.55,.012),'lamp'))
+ x,y=lp(px,py);o=box('Recessed 2ft LED '+str(i+1),(x,y,ch(x)-.023),(.60,.60,.035),'steel');ceiling.append(o);ceiling.append(box('Luminous panel '+str(i+1),(x,y,ch(x)-.046),(.55,.55,.012),'lamp'))
 for i,(px,py) in enumerate([(179,128),(220,128),(282,128),(324,237),(385,237),(447,237),(508,237)]):
  x,y=lp(px,py);cyl('Service downlight '+str(i+1),(x,y,2.944),.055,.02,'lamp')
 for i,(px,py) in enumerate([(236,337),(331,337),(400,347),(469,347),(537,347),(606,347),(675,347)]):
  x,fy=lp(px,py)
- rod('Pendant cord '+str(i+1),(x,fy,3.04),(x,fy,2.13),.004,'black');cyl('Amber pendant shade '+str(i+1),(x,fy,2.08),.065,.20,'amber',24)
+ rod('Pendant cord '+str(i+1),(x,fy,ch(x)-.008),(x,fy,2.13),.004,'black');cyl('Amber pendant shade '+str(i+1),(x,fy,2.08),.065,.20,'amber',24)
 # A-3 individually registered track runs, no uniform guessed strip.
 trackpoints=[(285,326),(353,326),(422,326),(490,326),(558,299),(626,299),(694,299),(762,299)]
 for i,(px,py) in enumerate(trackpoints):
- x,y=lp(px,py);box('48in track '+str(i+1),(x,y,3.018),(48*IN,.025,.025),'white')
+ x,y=lp(px,py);box('48in track '+str(i+1),(x,y,ch(x)-.03),(48*IN,.025,.025),'white')
 for i,(px,py) in enumerate([(267,326),(302,326),(335,326),(370,326),(404,326),(439,326),(472,326),(507,326),(551,299),(580,299),(634,299),(702,299),(770,299)]):
- x,y=lp(px,py);rod('Track stem',(x,y,3.018),(x,y,2.86),.008,'steel');ob=cyl('Track spotlight '+str(i+1),(x,y,2.82),.035,.1,'white');ob.rotation_euler.x=.5
+ x,y=lp(px,py);rod('Track stem',(x,y,ch(x)-.03),(x,y,ch(x)-.188),.008,'steel');ob=cyl('Track spotlight '+str(i+1),(x,y,ch(x)-.228),.035,.1,'white');ob.rotation_euler.x=.5
 for i,(px,py) in enumerate([(233,255),(452,288),(797,309)]):
  x,fy=lp(px,py)
- rod('Fan downrod',(x,fy,3.04),(x,fy,2.77),.013,'steel');cyl('Fan motor '+str(i+1),(x,fy,2.74),.105,.12,'steel')
+ rod('Fan downrod',(x,fy,ch(x)-.008),(x,fy,ch(x)-.278),.013,'steel');cyl('Fan motor '+str(i+1),(x,fy,ch(x)-.308),.105,.12,'steel')
  for k in range(5):
-  a=k*2*math.pi/5;ob=box('Fan blade',(x+.3*math.cos(a),fy+.3*math.sin(a),2.75),(.46,.095,.018),'oak');ob.rotation_euler.z=a
+  a=k*2*math.pi/5;ob=box('Fan blade',(x+.3*math.cos(a),fy+.3*math.sin(a),ch(x)-.298),(.46,.095,.018),'oak');ob.rotation_euler.z=a
 for px in [894,998]:
  x,y=lp(px,251);box('Restroom 2x4 surface light',(x,y,8*FT-.035),(24*IN,48*IN,.05),'lamp')
 for px in [938,1043]:
@@ -411,12 +419,12 @@ for px in [938,1043]:
 group('HVAC','A-3/M-1 and photographs','visible grille positions approximate; no hidden ducts/hood claim')
 for px,py in [(192,173),(356,189),(466,189),(600,173),(765,173),(930,173),(219,310),(383,310),(548,310),(739,310),(984,337)]:
  x,y=x0+(px-525)*SX*((557-162)/(525-135) if px<=525 else (1073-557)/(1048-525)),(py-101)*SY
- box('Supply grille',(x,y,3.0),(.58,.58,.05),'white')
- for j in range(8):box('Grille slat',(x-.245+j*.07,y,2.967),(.018,.49,.006),'steel')
+ box('Supply grille',(x,y,ch(x)-.048),(.58,.58,.05),'white')
+ for j in range(8):box('Grille slat',(x-.245+j*.07,y,ch(x)-.081),(.018,.49,.006),'steel')
 for px,py in [(819,173),(479,310)]:
  x,y=x0+(px-525)*SX*((557-162)/(525-135) if px<=525 else (1073-557)/(1048-525)),(py-101)*SY
- box('Source ceiling return grille',(x,y,3.0),(.76,.36,.04),'steel')
- for j in range(10):box('Ceiling return louver',(x-.33+j*.074,y,2.974),(.018,.32,.012),'black')
+ box('Source ceiling return grille',(x,y,ch(x)-.048),(.76,.36,.04),'steel')
+ for j in range(10):box('Ceiling return louver',(x-.33+j*.074,y,ch(x)-.074),(.018,.32,.012),'black')
 group('ExitSigns','E-1 and corridor photographs','schedule/photographic location; illustrative fixture details')
 for x,y in [(.2,4.1),(19.5,6.5)]:
  box('Exit housing',(x,y,2.35),(.31,.06,.16),'white');text('Exit lettering','EXIT',(x,y+.035,2.31),.085,'exit')
@@ -477,7 +485,7 @@ def camera(n,loc,target,ortho=None,lens=24):
  d=bpy.data.cameras.new(n);o=bpy.data.objects.new(n,d);S.collection.objects.link(o);o.location=loc;o.rotation_euler=(Vector(target)-o.location).to_track_quat('-Z','Y').to_euler();d.lens=lens;d.clip_start=.03;d.clip_end=200
  if ortho:d.type='ORTHO';d.ortho_scale=ortho
  return o
-cams=[camera('01-cutaway',(-4,21,23),(10.1,3.6,.7),26),camera('02-plan',(10.2,4.1,30),(10.2,4.1,0),23),camera('03-entrance-service',(.75,4.3,1.65),(8.5,2.7,1.25),lens=20),camera('04-beverage',(3.2,3.1,1.7),(1.6,.4,1.25),lens=24),camera('05-dining',(15,4.7,1.65),(.5,5,1.4),lens=22),camera('06-back-room',(18.9,1.65,1.65),(8.4,1.2,1.4),lens=22),camera('07-restrooms',(15.6,5.4,1.65),(18.7,4.35,1.25),lens=22),camera('08-lighting-electrical',(5.8,2.1,1.65),(5.8,0,1.15),lens=24),camera('09-divider-closeup',(7.3,2.0,1.4),(8.7,2.8,.7),lens=25),camera('10-counter-wall',(4.9,2.0,1.6),(7.5,.02,1.2),lens=24)]
+cams=[camera('01-cutaway',(-4,21,23),(10.1,3.6,.7),26),camera('02-plan',(10.2,4.1,30),(10.2,4.1,0),23),camera('03-entrance-service',(.75,4.3,1.65),(8.5,2.7,1.25),lens=20),camera('04-beverage',(3.2,3.1,1.7),(1.6,.4,1.25),lens=24),camera('05-dining',(15,4.7,1.65),(.5,5,1.4),lens=22),camera('06-back-room',(18.9,1.65,1.65),(8.4,1.2,1.4),lens=22),camera('07-restrooms',(15.6,5.4,1.65),(18.7,4.35,1.25),lens=22),camera('08-lighting-electrical',(5.8,2.1,1.65),(5.8,0,1.15),lens=24),camera('09-divider-closeup',(7.3,2.0,1.4),(8.7,2.8,.7),lens=25),camera('10-counter-wall',(4.9,2.0,1.6),(7.5,.47,1.2),lens=24),camera('11-divider-devices',(7.7,2.0,.6),(8.75,2.8,.30),lens=22)]
 S.camera=cams[0]
 # Save full native scene before render-only cutaways. Ceiling collection is native editable.
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'scene.blend'),compress=True)
@@ -492,6 +500,7 @@ bpy.ops.export_scene.gltf(filepath=str(OUT/'model.glb'),export_format='GLB',use_
 for cam in cams:
  for o in cutdevices:o.hide_render=cam.name in ['01-cutaway','02-plan']
  interior=cam.name not in ['01-cutaway','02-plan']
+ for o in groups['ServiceLine'].children:o.hide_render=cam.name=='11-divider-devices'
  for o in cutlow:o.hide_render=interior
  for o in cutwalls:o.hide_render=not interior
  for o in ceiling:o.hide_render=not interior
