@@ -1,0 +1,146 @@
+{
+  "status": "success",
+  "blender": "4.5.3 LTS",
+  "units": "meters",
+  "nativeObjects": 1888,
+  "editableGroups": 75,
+  "scale": {
+    "sheet": "A-2, 2013 coordination set",
+    "raster_size": [
+      1464,
+      624
+    ],
+    "normalized_width": 1200,
+    "x": {
+      "endpoints": [
+        [
+          162,
+          57
+        ],
+        [
+          1073,
+          57
+        ]
+      ],
+      "dimension_m": 20.33905,
+      "m_per_normalized_pixel": 0.022326070252469812
+    },
+    "y": {
+      "endpoints": [
+        [
+          1138,
+          92
+        ],
+        [
+          1138,
+          461
+        ]
+      ],
+      "dimension_m": 8.2296,
+      "m_per_normalized_pixel": 0.022302439024390244
+    },
+    "check": {
+      "restroom_7ft_pixel_span": 97,
+      "derived_m": 2.1656288144895717,
+      "explicit_m": 2.1336,
+      "residual_m": 0.03202881448957173
+    },
+    "trace_tolerance_m": 0.05,
+    "note": "Witness endpoints manually read on normalized A-2. Primary scale is calibrated; traced coordinates are approximate within raster/line-width tolerance. Explicit component dimensions override raster spans."
+  },
+  "renders": [
+    "01-cutaway.png",
+    "02-plan.png",
+    "03-entrance-service.png",
+    "04-beverage.png",
+    "05-dining.png",
+    "06-back-room.png",
+    "07-restrooms.png",
+    "08-lighting-electrical.png",
+    "09-divider-closeup.png",
+    "10-counter-wall.png",
+    "11-divider-devices.png"
+  ],
+  "limits": [
+    "2013 proposed coordination set is not a current field survey.",
+    "Explicit schedule dimensions are preserved; raster traced locations have about 50mm graphical tolerance.",
+    "Photo-based equipment envelopes, finishes, storefront subdivisions, art and hardware are visual approximations, not installation dimensions.",
+    "Scheduled lighting/outlets and furniture counts are not a verified current inventory.",
+    "PDF-aligned correction:23 duplexes,6 alarm strobes,2 panels,1 thermostat, all wall-attached; 24 plan chairs. Native scene contains full walls and ceiling; GLB and plan/cutaway previews omit ceiling and selected upper exterior walls.",
+    "No hidden services, people, photographic textures or unsupported installed hood are represented."
+  ],
+  "files": {
+    "06-back-room.png": {
+      "bytes": 1132643,
+      "sha256": "8f008f10521b13103638752929b542017611896657c42ae26218149be50fee66"
+    },
+    "alignment-audit.json": {
+      "bytes": 10710,
+      "sha256": "e2a6023a0d8dff7d3b2938656dc011059e6cdf18dacac6213aab0fa9e24263b7"
+    },
+    "build.log": {
+      "bytes": 2501728,
+      "sha256": "d9efea56e79a4180648e668e8fbb0a309f8b1c5e7f5f9b81d2034d5cee5b0d04"
+    },
+    "11-divider-devices.png": {
+      "bytes": 1007699,
+      "sha256": "66b6b105ee98c5608230b01c489db16b3f5af6acaf9afe2ce57f5836eade610f"
+    },
+    "plan-geometry.json": {
+      "bytes": 5748,
+      "sha256": "afc8e07ececc2872d69cfbc6c0ab60358430767f37d9a996d11a65351e1b19c2"
+    },
+    "04-beverage.png": {
+      "bytes": 1035319,
+      "sha256": "3cad8086d99b89f498869beccbe0ad44f9f4634f0b9d7b2cf48604b6eddb277f"
+    },
+    "01-cutaway.png": {
+      "bytes": 1131664,
+      "sha256": "ada93f228a070d61349c9401878a1edb30d88e1522ee4361ff601eefd71ea9cf"
+    },
+    "scene.blend": {
+      "bytes": 729901,
+      "sha256": "be5cec41222d469149cefdec5cf510b08ef2715ee7a48faf2f291500ac935181"
+    },
+    "09-divider-closeup.png": {
+      "bytes": 1092342,
+      "sha256": "443b6401cd8d3ef3819bbb78676ac92edca897416ba527fc4a4b1e7dff86ca02"
+    },
+    "02-plan.png": {
+      "bytes": 985262,
+      "sha256": "fd57077bdcedcbe511a0dbcaa3c646cbdb2d279931afc4336a4d65d99c1dfe54"
+    },
+    "03-entrance-service.png": {
+      "bytes": 1261964,
+      "sha256": "19e217d4f7f44dff327edecfca380fc1746b774fb0fef3930cb118bd65f462f6"
+    },
+    "10-counter-wall.png": {
+      "bytes": 1008256,
+      "sha256": "ff654f1fcbd3ddb3b5f1600e24f426aa320389af0fcf2fda9f7ce7c6e5d1f472"
+    },
+    "model.glb": {
+      "bytes": 2542052,
+      "sha256": "862a1149daac2d3abf0b4544a23641c9a7b609bf89dd7baf3286e3026157fccf"
+    },
+    "07-restrooms.png": {
+      "bytes": 1052950,
+      "sha256": "3dc371da43d2d88f72ab8a1b8784a4d91ef85c1c771f284fe8ed89e77edf7d8f"
+    },
+    "08-lighting-electrical.png": {
+      "bytes": 932659,
+      "sha256": "8fb17e414c3345cfed65929831d6377b40cea525839c9b664b1b2b5fdbfdb94e"
+    },
+    "05-dining.png": {
+      "bytes": 1195838,
+      "sha256": "ec6d5dd5f5196ef65a6969552251f0072f826005f7c85508277b19fe5637e9f1"
+    },
+    "preview.jpg": {
+      "bytes": 29824,
+      "sha256": "3af44f3052509db1c503385ca449423384468bbf838c909a5d4c84620acacd7b"
+    },
+    "dimension-ledger.json": {
+      "bytes": 917,
+      "sha256": "fa8a4c40d022a8d95774f679c9e4cde0479e744fb1a76f9aecf8114fe43e5337"
+    }
+  }
+}
