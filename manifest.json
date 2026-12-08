@@ -1,0 +1,123 @@
+{
+  "status": "success",
+  "blender": "4.5.3 LTS",
+  "units": "meters",
+  "nativeObjects": 1884,
+  "editableGroups": 75,
+  "scale": {
+    "sheet": "A-2, 2013 coordination set",
+    "raster_size": [
+      1464,
+      624
+    ],
+    "normalized_width": 1200,
+    "x": {
+      "endpoints": [
+        [
+          162,
+          57
+        ],
+        [
+          1073,
+          57
+        ]
+      ],
+      "dimension_m": 20.33905,
+      "m_per_normalized_pixel": 0.022326070252469812
+    },
+    "y": {
+      "endpoints": [
+        [
+          1138,
+          92
+        ],
+        [
+          1138,
+          461
+        ]
+      ],
+      "dimension_m": 8.2296,
+      "m_per_normalized_pixel": 0.022302439024390244
+    },
+    "check": {
+      "restroom_7ft_pixel_span": 97,
+      "derived_m": 2.1656288144895717,
+      "explicit_m": 2.1336,
+      "residual_m": 0.03202881448957173
+    },
+    "trace_tolerance_m": 0.05,
+    "note": "Witness endpoints manually read on normalized A-2. Primary scale is calibrated; traced coordinates are approximate within raster/line-width tolerance. Explicit component dimensions override raster spans."
+  },
+  "renders": [
+    "01-cutaway.png",
+    "02-plan.png",
+    "03-entrance-service.png",
+    "04-beverage.png",
+    "05-dining.png",
+    "06-back-room.png",
+    "07-restrooms.png",
+    "08-lighting-electrical.png"
+  ],
+  "limits": [
+    "2013 proposed coordination set is not a current field survey.",
+    "Explicit schedule dimensions are preserved; raster traced locations have about 50mm graphical tolerance.",
+    "Photo-based equipment envelopes, finishes, storefront subdivisions, art and hardware are visual approximations, not installation dimensions.",
+    "Scheduled lighting/outlets and furniture counts are not a verified current inventory.",
+    "Native scene contains full walls and ceiling; GLB and plan/cutaway previews omit ceiling and selected upper exterior walls.",
+    "No hidden services, people, photographic textures or unsupported installed hood are represented."
+  ],
+  "files": {
+    "06-back-room.png": {
+      "bytes": 1133617,
+      "sha256": "012484555ccdce4253be2086d90eabdd589371343d27f034cb1e03333136f449"
+    },
+    "build.log": {
+      "bytes": 1999217,
+      "sha256": "4a165b5d207d8fd925b2de3f7b5720fdcbab05f598ced14a854e0b8dddf9c729"
+    },
+    "04-beverage.png": {
+      "bytes": 1067913,
+      "sha256": "6163a3d7dc06ef32787d4ea452b99fd6640281af3f18d52f699fef46636c6609"
+    },
+    "01-cutaway.png": {
+      "bytes": 1160131,
+      "sha256": "487ffd31250f2b3276b809cb981f122b4407bda1ef52e21bd6163871dbd6f3d9"
+    },
+    "scene.blend": {
+      "bytes": 782649,
+      "sha256": "deb58661bd60cf3e0e3b3dce08dee4e1256b5d8bd80726374c795ae1ea8a611f"
+    },
+    "02-plan.png": {
+      "bytes": 997871,
+      "sha256": "29d31bfa630e973ba2f3e95d4ebbe0f83c55bdd2982e3d7a6357e1e4cd9d3e64"
+    },
+    "03-entrance-service.png": {
+      "bytes": 1204996,
+      "sha256": "8353402f4700e67d74bf9ae91933b63bbb516d48819d31f4146081d85c68d38b"
+    },
+    "model.glb": {
+      "bytes": 3823696,
+      "sha256": "6cf3f4e43cf9c3659518c1f302a3d8d91b3f21fcf3565983b9f4195b1cd819d2"
+    },
+    "07-restrooms.png": {
+      "bytes": 1046628,
+      "sha256": "da986983c33ae9c50392b611d07467747210b5fb6f3f78bae5b904d1c16f80b7"
+    },
+    "08-lighting-electrical.png": {
+      "bytes": 1206628,
+      "sha256": "a4b96b442706514ac7a7c51b7618caced2452786d7282ff46dcc2b2f5a934b5f"
+    },
+    "05-dining.png": {
+      "bytes": 1199365,
+      "sha256": "e4a24a6e68cfe57ef9553dafd605ee3307cff3272b15dfd77d13d00ef6baf931"
+    },
+    "preview.jpg": {
+      "bytes": 31863,
+      "sha256": "b3b920a37f9f58d96ea686d1099ecb479a72ff872a393b608debf82af78423a6"
+    },
+    "dimension-ledger.json": {
+      "bytes": 917,
+      "sha256": "fa8a4c40d022a8d95774f679c9e4cde0479e744fb1a76f9aecf8114fe43e5337"
+    }
+  }
+}
