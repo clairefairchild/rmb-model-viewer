@@ -1,0 +1,503 @@
+{
+  "frame": "north=+X,east=-Y,Z up;entrance=south,conventional not geographic",
+  "counter_start_m": 3.5228977497255762,
+  "counter_end_m": 8.755297749725576,
+  "counter_east_m": 2.7878048780487803,
+  "counter_depth_m": 0.8920975609756098,
+  "counter_length_m": 5.2324,
+  "counter_west_shift_m": 0.37219512195121984,
+  "counter_north_shift_m": 0.30289774972557604,
+  "divider_gap_before_m": 0.3028977497255756,
+  "divider_gap_after_m": 0,
+  "service_aisle_cabinet_clear_m": 1.1334048780487804,
+  "service_aisle_clear_m": 1.1084048780487805,
+  "devices": [
+    {
+      "name": "DEVICE_Existing H panel",
+      "wall": "Rear exterior",
+      "AFF_inches": 60,
+      "type": "panel",
+      "normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "plane_gap_m": 0.0009998168945312483,
+      "finished_face_offset_m": 0.0,
+      "along_m": 0.63,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_New L panel",
+      "wall": "Rear exterior",
+      "AFF_inches": 60,
+      "type": "panel",
+      "normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "plane_gap_m": 0.0009998168945312483,
+      "finished_face_offset_m": 0.0,
+      "along_m": 1.45,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_West receptacle 01",
+      "wall": "North demising",
+      "AFF_inches": 44,
+      "type": "duplex",
+      "normal": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "plane_gap_m": 0.0009999979138374318,
+      "finished_face_offset_m": 0.0,
+      "along_m": 0.48662413445653085,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_West receptacle 02",
+      "wall": "North demising",
+      "AFF_inches": 44,
+      "type": "duplex",
+      "normal": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "plane_gap_m": 0.0009999979138374318,
+      "finished_face_offset_m": 0.0,
+      "along_m": 0.842939195051502,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_West receptacle 03",
+      "wall": "North demising",
+      "AFF_inches": 44,
+      "type": "duplex",
+      "normal": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "plane_gap_m": 0.0009999979138374318,
+      "finished_face_offset_m": 0.0,
+      "along_m": 1.5110299336670763,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_West receptacle 04",
+      "wall": "North demising",
+      "AFF_inches": 20,
+      "type": "duplex",
+      "normal": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "plane_gap_m": 0.0009999979138374318,
+      "finished_face_offset_m": 0.0,
+      "along_m": 1.9564237594107925,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_West receptacle 05",
+      "wall": "North demising",
+      "AFF_inches": 44,
+      "type": "duplex",
+      "normal": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "plane_gap_m": 0.0009999979138374318,
+      "finished_face_offset_m": 0.0,
+      "along_m": 2.4018175851545087,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_West receptacle 06",
+      "wall": "North demising",
+      "AFF_inches": 20,
+      "type": "duplex",
+      "normal": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "plane_gap_m": 0.0009999979138374318,
+      "finished_face_offset_m": 0.0,
+      "along_m": 3.2926052366419403,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_Kitchen receptacle 01",
+      "wall": "Kitchen furred west face",
+      "AFF_inches": 44,
+      "type": "duplex",
+      "normal": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "plane_gap_m": 0.0010000011438276793,
+      "finished_face_offset_m": 0.0,
+      "along_m": 1.2873555683065563,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_Kitchen receptacle 02",
+      "wall": "Kitchen furred west face",
+      "AFF_inches": 44,
+      "type": "duplex",
+      "normal": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "plane_gap_m": 0.0010000011438276793,
+      "finished_face_offset_m": 0.0,
+      "along_m": 1.6436706289015284,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_Kitchen receptacle 03",
+      "wall": "Kitchen furred west face",
+      "AFF_inches": 20,
+      "type": "duplex",
+      "normal": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "plane_gap_m": 0.0010000011438276793,
+      "finished_face_offset_m": 0.0,
+      "along_m": 2.0222553807836867,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_Kitchen receptacle 04",
+      "wall": "Kitchen furred west face",
+      "AFF_inches": 44,
+      "type": "duplex",
+      "normal": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "plane_gap_m": 0.0010000011438276793,
+      "finished_face_offset_m": 0.0,
+      "along_m": 2.467649206527403,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_Kitchen receptacle 05",
+      "wall": "Kitchen furred west face",
+      "AFF_inches": 26,
+      "type": "duplex",
+      "normal": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "plane_gap_m": 0.0010000011438276793,
+      "finished_face_offset_m": 0.0,
+      "along_m": 2.6680764281120757,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_Low wall-1",
+      "wall": "Service low end wall",
+      "AFF_inches": 12,
+      "type": "duplex",
+      "normal": [
+        1.0,
+        -0.0,
+        -0.0
+      ],
+      "plane_gap_m": 0.0009999904632568349,
+      "finished_face_offset_m": 0.0,
+      "along_m": 2.6435951219512193,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_Low wall1",
+      "wall": "Service low end wall",
+      "AFF_inches": 12,
+      "type": "duplex",
+      "normal": [
+        1.0,
+        -0.0,
+        -0.0
+      ],
+      "plane_gap_m": 0.0009999904632568349,
+      "finished_face_offset_m": 0.0,
+      "along_m": 2.7535951219512196,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_Divider lower-1",
+      "wall": "Service rear divider",
+      "AFF_inches": 12,
+      "type": "duplex",
+      "normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "plane_gap_m": 0.0010002288818359364,
+      "finished_face_offset_m": 0.0,
+      "along_m": 2.9335268292682923,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_Divider lower1",
+      "wall": "Service rear divider",
+      "AFF_inches": 12,
+      "type": "duplex",
+      "normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "plane_gap_m": 0.0010002288818359364,
+      "finished_face_offset_m": 0.0,
+      "along_m": 3.0435268292682927,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_Divider upper-1",
+      "wall": "Service rear divider",
+      "AFF_inches": 12,
+      "type": "duplex",
+      "normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "plane_gap_m": 0.0010002288818359364,
+      "finished_face_offset_m": 0.0,
+      "along_m": 2.5543853658536584,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_Divider upper1",
+      "wall": "Service rear divider",
+      "AFF_inches": 12,
+      "type": "duplex",
+      "normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "plane_gap_m": 0.0010002288818359364,
+      "finished_face_offset_m": 0.0,
+      "along_m": 2.6643853658536587,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_Worktable receptacle 1",
+      "wall": "Back room corridor partition",
+      "AFF_inches": 44,
+      "type": "duplex",
+      "normal": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "plane_gap_m": 0.0009999904632568349,
+      "finished_face_offset_m": 0.0,
+      "along_m": 0.26687843050828697,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_Worktable receptacle 2",
+      "wall": "Back room corridor partition",
+      "AFF_inches": 60,
+      "type": "duplex",
+      "normal": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "plane_gap_m": 0.0009999904632568349,
+      "finished_face_offset_m": 0.0,
+      "along_m": 1.1787130680782703,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_Worktable receptacle 3",
+      "wall": "Back room corridor partition",
+      "AFF_inches": 44,
+      "type": "duplex",
+      "normal": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "plane_gap_m": 0.0009999904632568349,
+      "finished_face_offset_m": 0.0,
+      "along_m": 1.7569496675128953,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_Dining receptacle 1",
+      "wall": "Dining mural wall",
+      "AFF_inches": 20,
+      "type": "duplex",
+      "normal": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "plane_gap_m": 0.000999992370605468,
+      "finished_face_offset_m": 0.023,
+      "along_m": 0.39843014766213125,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_Dining receptacle 2",
+      "wall": "Dining mural wall",
+      "AFF_inches": 20,
+      "type": "duplex",
+      "normal": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "plane_gap_m": 0.000999992370605468,
+      "finished_face_offset_m": 0.023,
+      "along_m": 5.119604700545521,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_Dining receptacle 3",
+      "wall": "Dining mural wall",
+      "AFF_inches": 20,
+      "type": "duplex",
+      "normal": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "plane_gap_m": 0.000999992370605468,
+      "finished_face_offset_m": 0.023,
+      "along_m": 8.970770189320573,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_Dining strobe",
+      "wall": "Dining mural wall",
+      "AFF_inches": 80,
+      "type": "alarm",
+      "normal": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "plane_gap_m": 0.0009997787475585912,
+      "finished_face_offset_m": 0.0,
+      "along_m": 11.283716587059068,
+      "cutaway_visible": false
+    },
+    {
+      "name": "DEVICE_Kitchen strobe",
+      "wall": "North demising",
+      "AFF_inches": 80,
+      "type": "alarm",
+      "normal": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "plane_gap_m": 0.001000002264976499,
+      "finished_face_offset_m": 0.0,
+      "along_m": 15.087221259043266,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_Restroom A strobe",
+      "wall": "Restroom front",
+      "AFF_inches": 80,
+      "type": "alarm",
+      "normal": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "plane_gap_m": 0.0009997787475585912,
+      "finished_face_offset_m": 0.0,
+      "along_m": 1.5442771336178573,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_Restroom B strobe",
+      "wall": "Restroom front",
+      "AFF_inches": 80,
+      "type": "alarm",
+      "normal": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "plane_gap_m": 0.0009997787475585912,
+      "finished_face_offset_m": 0.0,
+      "along_m": 3.101067978249535,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_Rear strobe",
+      "wall": "Rear exterior",
+      "AFF_inches": 80,
+      "type": "alarm",
+      "normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "plane_gap_m": 0.0010007324218749974,
+      "finished_face_offset_m": 0.0,
+      "along_m": 6.5535097560975615,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_Entrance strobe",
+      "wall": "Front alcove return",
+      "AFF_inches": 80,
+      "type": "alarm",
+      "normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "plane_gap_m": 0.0010000171661376928,
+      "finished_face_offset_m": 0.0,
+      "along_m": 0.2,
+      "cutaway_visible": true
+    },
+    {
+      "name": "DEVICE_Thermostat",
+      "wall": "Dining mural wall",
+      "AFF_inches": 58,
+      "type": "thermostat",
+      "normal": [
+        0.0,
+        -1.0,
+        -0.0
+      ],
+      "plane_gap_m": 0.0009998359680175768,
+      "finished_face_offset_m": 0.0,
+      "along_m": 4.919177478960849,
+      "cutaway_visible": false
+    }
+  ],
+  "counts": {
+    "duplex": 23,
+    "alarm": 6,
+    "panel": 2,
+    "thermostat": 1
+  },
+  "source_tolerance_m": 0.05
+}

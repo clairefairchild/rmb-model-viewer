@@ -1,0 +1,126 @@
+{
+  "tables": [
+    {
+      "name": "Large dining table 1",
+      "center_m": [
+        2.06586446026317,
+        5.22
+      ],
+      "width_m": 0.762,
+      "depth_m": 1.0668,
+      "height_m": 0.762
+    },
+    {
+      "name": "Large dining table 2",
+      "center_m": [
+        4.13172892052634,
+        5.22
+      ],
+      "width_m": 0.762,
+      "depth_m": 1.0668,
+      "height_m": 0.762
+    },
+    {
+      "name": "Paired table 0 0",
+      "center_m": [
+        5.664467068463531,
+        4.9845951219512195
+      ],
+      "width_m": 0.6095999999999999,
+      "depth_m": 0.508,
+      "height_m": 0.762
+    },
+    {
+      "name": "Paired table 0 1",
+      "center_m": [
+        5.664467068463531,
+        5.493090731707317
+      ],
+      "width_m": 0.6095999999999999,
+      "depth_m": 0.508,
+      "height_m": 0.762
+    },
+    {
+      "name": "Paired table 1 0",
+      "center_m": [
+        7.219418812747637,
+        4.9845951219512195
+      ],
+      "width_m": 0.6095999999999999,
+      "depth_m": 0.508,
+      "height_m": 0.762
+    },
+    {
+      "name": "Paired table 1 1",
+      "center_m": [
+        7.219418812747637,
+        5.493090731707317
+      ],
+      "width_m": 0.6095999999999999,
+      "depth_m": 0.508,
+      "height_m": 0.762
+    },
+    {
+      "name": "Paired table 2 0",
+      "center_m": [
+        8.752156960684829,
+        4.9845951219512195
+      ],
+      "width_m": 0.6095999999999999,
+      "depth_m": 0.508,
+      "height_m": 0.762
+    },
+    {
+      "name": "Paired table 2 1",
+      "center_m": [
+        8.752156960684829,
+        5.493090731707317
+      ],
+      "width_m": 0.6095999999999999,
+      "depth_m": 0.508,
+      "height_m": 0.762
+    },
+    {
+      "name": "Paired table 3 0",
+      "center_m": [
+        10.275381367576365,
+        4.9845951219512195
+      ],
+      "width_m": 0.6095999999999999,
+      "depth_m": 0.508,
+      "height_m": 0.762
+    },
+    {
+      "name": "Paired table 3 1",
+      "center_m": [
+        10.275381367576365,
+        5.493090731707317
+      ],
+      "width_m": 0.6095999999999999,
+      "depth_m": 0.508,
+      "height_m": 0.762
+    },
+    {
+      "name": "Paired table 4 0",
+      "center_m": [
+        11.7981733316931,
+        4.9845951219512195
+      ],
+      "width_m": 0.6095999999999999,
+      "depth_m": 0.508,
+      "height_m": 0.762
+    },
+    {
+      "name": "Paired table 4 1",
+      "center_m": [
+        11.7981733316931,
+        5.493090731707317
+      ],
+      "width_m": 0.6095999999999999,
+      "depth_m": 0.508,
+      "height_m": 0.762
+    }
+  ],
+  "plan_chairs": 24,
+  "source": "A-1 plan,4A30x42,4B24x20 orientation,24 seats;28 is schedule count not added loose chairs"
+}
