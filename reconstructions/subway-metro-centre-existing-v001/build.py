@@ -111,7 +111,9 @@ def mount(n,wallname,t,aff,side=1,w=.073,d=.016,h=.115,material='steel',kind='du
  global current
  W=wall_registry[wallname];a=W['a'];u=W['u'];normal=W['normal']*side
  root=bpy.data.objects.new('DEVICE_'+n,None);S.collection.objects.link(root);root.parent=W['root']
- root.location=a+u*t+normal*(W['th']/2+d/2+.001);root.location.z=aff*IN
+ finish=.023 if wallname=='Dining mural wall' and aff*IN<1.1 and side==-1 else 0.
+ root['finish_depth_m']=finish
+ root.location=a+u*t+normal*(W['th']/2+finish+d/2+.001);root.location.z=aff*IN
  root.rotation_euler.z=math.atan2(-normal.x,normal.y)
  root['support_wall']=wallname;root['along_m']=t;root['AFF_inches']=aff;root['mount_side']=side;root['device_depth']=d;root['device_width']=w;root['device_height']=h;root['normal_local']=list(normal);root['source']=source;root['device_kind']=kind;root['mount_gap_m']=.001
  previous=current;current=root
@@ -449,18 +451,18 @@ def assert_mounts():
  result=[]
  for ob in mounted:
   W=wall_registry[ob['support_wall']];t=ob['along_m'];aff=ob['AFF_inches']*IN;w=ob['device_width'];h=ob['device_height'];d=ob['device_depth'];n=W['normal']*ob['mount_side']
-  distance=(ob.location-W['a']).dot(n)-W['th']/2-d/2
+  distance=(ob.location-W['a']).dot(n)-W['th']/2-ob.get('finish_depth_m',0)-d/2
   assert abs(distance-.001)<1e-6,(ob.name,'wall offset',distance)
   assert 0<=t-w/2 and t+w/2<=W['L'],(ob.name,'bounds',t,W['L'])
   assert aff-h/2>=0 and aff+h/2<=W['h']+.001,(ob.name,'AFF',aff)
   assert (ob.rotation_euler.to_matrix()@Vector((0,1,0))).dot(n)>.999999,(ob.name,'normal')
   for center,width,height in W['openings']:
    assert not(t+w/2>center-width/2 and t-w/2<center+width/2 and aff-h/2<height),(ob.name,'door void')
-  result.append({'name':ob.name,'wall':ob['support_wall'],'AFF_inches':ob['AFF_inches'],'type':ob['device_kind'],'normal':list(n),'plane_gap_m':distance,'along_m':t,'cutaway_visible':ob not in cutdevices})
+  result.append({'name':ob.name,'wall':ob['support_wall'],'AFF_inches':ob['AFF_inches'],'type':ob['device_kind'],'normal':list(n),'plane_gap_m':distance,'finished_face_offset_m':ob.get('finish_depth_m',0),'along_m':t,'cutaway_visible':ob not in cutdevices})
  return result
 checks=assert_mounts()
 assert abs(COUNTER_START+206*IN-(x0-TH/2))<1e-8
-measurements={'frame':'north=+X,east=-Y,Z up;entrance=south,conventional not geographic','counter_start_m':COUNTER_START,'counter_end_m':COUNTER_END,'counter_east_m':COUNTER_Y,'counter_depth_m':COUNTER_DEPTH,'counter_length_m':206*IN,'counter_west_shift_m':3.16-COUNTER_Y,'counter_north_shift_m':COUNTER_START-3.22,'divider_gap_before_m':COUNTER_END-(3.22+206*IN),'divider_gap_after_m':0,'service_aisle_clear_m':COUNTER_Y-COUNTER_DEPTH/2-(FURR+.74),'devices':checks,'counts':{k:sum(o['device_kind']==k for o in mounted) for k in ['duplex','alarm','panel','thermostat']},'source_tolerance_m':.05}
+measurements={'frame':'north=+X,east=-Y,Z up;entrance=south,conventional not geographic','counter_start_m':COUNTER_START,'counter_end_m':COUNTER_END,'counter_east_m':COUNTER_Y,'counter_depth_m':COUNTER_DEPTH,'counter_length_m':206*IN,'counter_west_shift_m':3.16-COUNTER_Y,'counter_north_shift_m':COUNTER_START-3.22,'divider_gap_before_m':COUNTER_END-(3.22+206*IN),'divider_gap_after_m':0,'service_aisle_cabinet_clear_m':COUNTER_Y-COUNTER_DEPTH/2-(FURR+.74),'service_aisle_clear_m':COUNTER_Y-(COUNTER_DEPTH+.05)/2-(FURR+.74),'devices':checks,'counts':{k:sum(o['device_kind']==k for o in mounted) for k in ['duplex','alarm','panel','thermostat']},'source_tolerance_m':.05}
 (OUT/'alignment-audit.json').write_text(json.dumps(measurements,indent=2))
 # Private PDF overlay can consume this derived geometry without publishing source raster.
 plan={'walls':[{k:([*v] if k in ['a','u','normal'] else v) for k,v in W.items() if k!='root'} for W in wall_registry.values()], 'counter':[COUNTER_START,COUNTER_Y-COUNTER_DEPTH/2,COUNTER_END,COUNTER_Y+COUNTER_DEPTH/2]}

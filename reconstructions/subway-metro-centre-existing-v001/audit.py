@@ -24,7 +24,7 @@ assert checks['counts']=={'duplex':23,'alarm':6,'panel':2,'thermostat':1}
 for o in device_roots:
  assert o.parent and o.parent.get('wall_name')==o['support_wall']
  w=o.parent;t=o['along_m'];u=(Vector(w['end'])-Vector(w['start'])).normalized();n=Vector((-u.y,u.x,0))*o['mount_side'];a=Vector((*w['start'],0))
- gap=(o.location-a).dot(n)-w['thickness']/2-o['device_depth']/2
+ gap=(o.location-a).dot(n)-w['thickness']/2-o.get('finish_depth_m',0)-o['device_depth']/2
  assert abs(gap-.001)<1e-6
  assert (o.rotation_euler.to_matrix()@Vector((0,1,0))).dot(n)>.999999
  expected=next(x for x in checks['devices'] if x['name']==o.name)['cutaway_visible']
