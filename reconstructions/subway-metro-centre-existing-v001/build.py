@@ -102,8 +102,9 @@ def wall(n,p1,p2,h=10*FT,m='white',th=.127,openings=(),cut=False):
   seg(last,L,0,1.1,'cutaway lower wall')
 # World +X is conventional north, world -Y east; entrance is south.
 # A-1 / E-2 maps are local registrations to the A-2 divider and common west wall.
-def ap(px,py): return (xy(557,92)[0]+(px-532)*SX,(py-92)*SY)
-def ep(px,py): return (xy(557,92)[0]+(px-547)*SX,(py-111)*SY)
+def ap(px,py): return (xy(557,92)[0]+(px-532)*SX*((557-162)/(532-135) if px<=532 else (1073-557)/(1054-532)),(py-92)*SY)
+def mp(px,py): return (xy(557,92)[0]+(px-525)*SX*((557-162)/(525-135) if px<=525 else (1073-557)/(1048-525)),(py-101)*SY)
+def ep(px,py): return (xy(557,92)[0]+(px-547)*SX*((557-162)/(547-151) if px<=547 else (1073-557)/(1065-547)),(py-111)*SY)
 REAR=(66*FT+8.75*IN); WEST=0.; TH=.127
 # Mount children to a named actual wall, never an annotative symbol center.
 def mount(n,wallname,t,aff,side=1,w=.073,d=.016,h=.115,material='steel',kind='duplex',source='E-2'):
@@ -170,6 +171,9 @@ box('Swing door leaf',(x0,y,1.01),(.045,.87,2.02),'steel');box('Swing door windo
 group('ServiceEndWall','A-1 48in HIGH WALL, A-2 x316','48in height;5in nominal partition')
 COUNTER_END=x0-TH/2;COUNTER_START=COUNTER_END-206*IN;COUNTER_Y=(217-92)*SY;COUNTER_DEPTH=40*SY
 wall('Service low end wall',(COUNTER_START-TH/2,0),(COUNTER_START-TH/2,COUNTER_Y+COUNTER_DEPTH/2),h=48*IN,m='white')
+# A-2 keynote5: actual furred wall behind service counter, not a symbol-derived new partition.
+FURR=(113-92)*SY
+wall('Kitchen furred west face',(COUNTER_START,FURR/2),(x0,FURR/2),th=FURR,m='frp')
 # Source B opening terminates at the restroom partition, with no orphan end pier.
 door('Back kitchen B',xb-1.5*FT,(261-92)*SY)
 group('RearExitDoor','A-2 X2','3ft x6ft8in, existing hollow metal; hardware approximate')
@@ -220,10 +224,10 @@ ceiling.extend(bulk)
 # Two 60in back counters and baking/warming equipment as visible reference volumes.
 group('BackCounters','A-1 items31/33; service photograph','two 60in tops documented; small equipment visual approximations')
 for cx in [COUNTER_START+30*IN,COUNTER_START+90*IN]:
- box('Back counter cabinet',(cx,.35,.45),(60*IN,.7,.9),'steel');box('Back counter top',(cx,.37,.93),(60*IN,.74,.04),'steel')
+ box('Back counter cabinet',(cx,FURR+.35,.45),(60*IN,.7,.9),'steel');box('Back counter top',(cx,FURR+.37,.93),(60*IN,.74,.04),'steel')
 for cx in [ap(449,120)[0],ap(482,120)[0],ap(514,120)[0]]:
- box('Baking appliance body',(cx,.35,1.0),(.58,.70,2.0),'steel',.02)
- for z in [.85,1.45]:box('Oven dark window',(cx,.708,z),(.44,.012,.21),'black',.018);rod('Oven pull',(cx-.19,.75,z+.14),(cx+.19,.75,z+.14),.012,'chrome')
+ box('Baking appliance body',(cx,FURR+.35,1.0),(.58,.70,2.0),'steel',.02)
+ for z in [.85,1.45]:box('Oven dark window',(cx,FURR+.708,z),(.44,.012,.21),'black',.018);rod('Oven pull',(cx-.19,FURR+.75,z+.14),(cx+.19,FURR+.75,z+.14),.012,'chrome')
 # Beverage station: photo establishes Pepsi, not the outdated scheduled Coke.
 group('BeverageStation','A-1 item10; beverage photograph','96x24in base documented; installed machine envelopes illustrative')
 L=96*IN;cx=ap(193,120)[0];cy=12*IN
@@ -306,12 +310,14 @@ def shelf(n,x,y,angle=0):
   for xx in [-.45,-.15,.15,.45]:box('Stock container',(xx,0,z+.13),(.23,.34,.23),'white' if z<1 else 'sand',.012)
 for i,(x,y,a) in enumerate([(ap(x,y)[0],ap(x,y)[1],0) for x,y in [(784,123),(847,123),(912,105),(875,186),(930,186),(986,186)]]):shelf('Storage rack '+str(i+1),x,y,a)
 group('WaterHeater','Storage photograph; P-1','observed cylinder, unmeasured envelope')
-cyl('Water heater cylinder',(ap(1035,184)[0],ap(1035,184)[1],2.15),.28,1.45,'white',32);cyl('Water heater cap',(ap(1035,184)[0],ap(1035,184)[1],2.89),.29,.05,'steel',32)
+cyl('Water heater cylinder',(ap(1035,184)[0],ap(1035,184)[1],6*FT+1.5*IN+28*IN),11*IN,56*IN,'white',32);cyl('Water heater cap',(ap(1035,184)[0],ap(1035,184)[1],6*FT+1.5*IN+56*IN),11*IN,.05,'steel',32)
+box('Water heater source platform',(ap(1035,184)[0],ap(1035,184)[1],6*FT+.75*IN),(2*FT,2*FT,1.5*IN),'frp')
+for xx in [ap(1035,184)[0]-FT,ap(1035,184)[0]+FT]:box('Water heater platform side support',(xx,ap(1035,184)[1],6*FT+.019),(.10,2*FT,.12),'frp')
 group('BackSafetyFixtures','BOH photograph','visible equipment only, unmeasured detail')
 cyl('Fire extinguisher',(13.5,.071,1.15),.07,.42,'red');cyl('Gas cylinder',(13.7,.4,.65),.14,1.1,'black',24)
 # Supported individual sinks and rear power panels, no invented concealed services.
 group('HandAndMopSinks','A-1/P-1/E-2','plan-supported fixtures; detailed envelope illustrative')
-for x,y in [ap(553,110),(COUNTER_START+.22,.22)]:
+for x,y in [ap(553,110),(COUNTER_START+.22,FURR+.22)]:
  box('Wall hand sink',(x,y,.85),(.38,.38,.18),'steel',.035)
  box('Hand sink basin',(x,y,.946),(.28,.28,.012),'floorDark',.025)
  rod('Hand wash faucet',(x,y-.13,.94),(x,y,1.09),.012,'chrome')
@@ -343,7 +349,9 @@ text('Front brand lettering','SUBWAY',(front+.05,3.85,4.08),.36,'yellow',(math.p
 # E-2 symbols are annotation positions. Project along-axis positions to named support faces.
 group('ElectricalFixtures','E-2 legend and power plan','source device type/AFF, wall-derived normal and face')
 for i,(px,aff) in enumerate([(170,44),(186,44),(216,44),(236,20),(256,44),(296,20),(367,44),(383,44),(400,20),(420,44),(429,26)]):
- x,y=ep(px,118);mount('West receptacle %02d'%(i+1),'North demising',x+.0635,aff)
+ x,y=ep(px,118)
+ if i<6:mount('West receptacle %02d'%(i+1),'North demising',x+.0635,aff)
+ else:mount('Kitchen receptacle %02d'%(i-5),'Kitchen furred west face',x-COUNTER_START,aff)
 # Paired symbol stacks at12in AFF are separate adjacent outlets, not44in high plates.
 for name,wallname,px,py,side in [('Low wall','Service low end wall',313,232,-1),('Divider lower','Service rear divider',538,245,1),('Divider upper','Service rear divider',538,228,1)]:
  x,y=ep(px,py)
@@ -362,7 +370,7 @@ for name,wn,t,side,cd in [
  ('Entrance strobe','Front alcove return',.20,1,30)]:
  root=mount(name,wn,t,80,side,.10,.035,.16,'red','alarm','E-2 fire alarm legend:80in AFF');root['candela']=cd
 # M-1 thermostat location, photo controls appearance only.
-mount('Thermostat','Dining mural wall',(395-205)*SX,58,-1,.16,.04,.13,'white','thermostat','M-1 position; photo approximate58in AFF')
+mount('Thermostat','Dining mural wall',mp(395,357)[0]-xy(205,354)[0],58,-1,.16,.04,.13,'white','thermostat','M-1 position; photo approximate58in AFF')
 # A-3 ceiling grid and documented lighting categories. Native ceiling is complete, export roof omitted.
 group('CeilingGrid','A-3 2x2 grid; photographs','2ft module, 10ft general ceiling; front rise 13ft8in, rear toilets8ft')
 for x in [i*2*FT for i in range(35)]:
@@ -377,29 +385,36 @@ for x,y,w,d,h in [((COUNTER_START+REAR)/2,2.92,REAR-COUNTER_START,5.84,3.07),(CO
 group('Lighting','A-3/E-1 fixture schedule and photographs','2013 scheduled positions/counts; photo appearance, not lighting engineering')
 # E-1/A-3 traced 23 recessed fixtures.
 lights=[(341,145),(423,145),(341,188),(423,188),(506,188),(588,145),(669,145),(752,145),(834,145),(916,145),(998,145),(588,226),(834,226),(206,201),(206,309),(287,282),(397,282),(506,282),(615,310),(725,310),(834,337),(943,337),(1025,391)]
-def lp(px,py):return (x0+(px-539)*SX,(py-101)*SY)
+def lp(px,py):return (x0+(px-539)*SX*((557-162)/(539-140) if px<=539 else (1073-557)/(1064-539)),(py-101)*SY)
 for i,(px,py) in enumerate(lights):
  x,y=lp(px,py);o=box('Recessed 2ft LED '+str(i+1),(x,y,3.025),(.60,.60,.035),'steel');ceiling.append(o);ceiling.append(box('Luminous panel '+str(i+1),(x,y,3.002),(.55,.55,.012),'lamp'))
 for i,(px,py) in enumerate([(179,128),(220,128),(282,128),(324,237),(385,237),(447,237),(508,237)]):
  x,y=lp(px,py);cyl('Service downlight '+str(i+1),(x,y,2.944),.055,.02,'lamp')
-for i,x in enumerate([lp(px,337)[0] for px in [236,331,400,469,537,606,675]]):
- rod('Pendant cord '+str(i+1),(x,5.05,3.04),(x,5.05,2.13),.004,'black');cyl('Amber pendant shade '+str(i+1),(x,5.05,2.08),.065,.20,'amber',24)
-# Track runs and 13 individual heads, 48in track sections per schedule.
-for i in range(8):box('48in track '+str(i+1),(1.1+i*1.23,4.6,2.99),(48*IN,.025,.025),'white')
-for i in range(13):
- x=1+i*.9;rod('Track stem',(x,4.6,2.99),(x,4.6,2.84),.008,'steel');ob=cyl('Track spotlight '+str(i+1),(x,4.6,2.82),.035,.1,'white');ob.rotation_euler.x=.5
-for i,x in enumerate([lp(px,280)[0] for px in [233,452,797]]):
- rod('Fan downrod',(x,4.38,3.04),(x,4.38,2.77),.013,'steel');cyl('Fan motor '+str(i+1),(x,4.38,2.74),.105,.12,'steel')
+for i,(px,py) in enumerate([(236,337),(331,337),(400,347),(469,347),(537,347),(606,347),(675,347)]):
+ x,fy=lp(px,py)
+ rod('Pendant cord '+str(i+1),(x,fy,3.04),(x,fy,2.13),.004,'black');cyl('Amber pendant shade '+str(i+1),(x,fy,2.08),.065,.20,'amber',24)
+# A-3 individually registered track runs, no uniform guessed strip.
+trackpoints=[(285,326),(353,326),(422,326),(490,326),(558,299),(626,299),(694,299),(762,299)]
+for i,(px,py) in enumerate(trackpoints):
+ x,y=lp(px,py);box('48in track '+str(i+1),(x,y,3.018),(48*IN,.025,.025),'white')
+for i,(px,py) in enumerate([(267,326),(302,326),(335,326),(370,326),(404,326),(439,326),(472,326),(507,326),(551,299),(580,299),(634,299),(702,299),(770,299)]):
+ x,y=lp(px,py);rod('Track stem',(x,y,3.018),(x,y,2.86),.008,'steel');ob=cyl('Track spotlight '+str(i+1),(x,y,2.82),.035,.1,'white');ob.rotation_euler.x=.5
+for i,(px,py) in enumerate([(233,255),(452,288),(797,309)]):
+ x,fy=lp(px,py)
+ rod('Fan downrod',(x,fy,3.04),(x,fy,2.77),.013,'steel');cyl('Fan motor '+str(i+1),(x,fy,2.74),.105,.12,'steel')
  for k in range(5):
-  a=k*2*math.pi/5;ob=box('Fan blade',(x+.3*math.cos(a),4.38+.3*math.sin(a),2.75),(.46,.095,.018),'oak');ob.rotation_euler.z=a
-for x in [xb+1.1,xb+3.4]:cyl('Restroom surface light',(x,3.3,2.4),.14,.04,'lamp')
+  a=k*2*math.pi/5;ob=box('Fan blade',(x+.3*math.cos(a),fy+.3*math.sin(a),2.75),(.46,.095,.018),'oak');ob.rotation_euler.z=a
+for px in [894,998]:
+ x,y=lp(px,251);box('Restroom 2x4 surface light',(x,y,8*FT-.035),(24*IN,48*IN,.05),'lamp')
+for px in [938,1043]:
+ x,y=lp(px,251);cyl('Restroom exhaust fan',(x,y,8*FT-.03),.14,.04,'white')
 group('HVAC','A-3/M-1 and photographs','visible grille positions approximate; no hidden ducts/hood claim')
 for px,py in [(192,173),(356,189),(466,189),(600,173),(765,173),(930,173),(219,310),(383,310),(548,310),(739,310),(984,337)]:
- x,y=x0+(px-525)*SX,(py-101)*SY
+ x,y=x0+(px-525)*SX*((557-162)/(525-135) if px<=525 else (1073-557)/(1048-525)),(py-101)*SY
  box('Supply grille',(x,y,3.0),(.58,.58,.05),'white')
  for j in range(8):box('Grille slat',(x-.245+j*.07,y,2.967),(.018,.49,.006),'steel')
 for px,py in [(819,173),(479,310)]:
- x,y=x0+(px-525)*SX,(py-101)*SY
+ x,y=x0+(px-525)*SX*((557-162)/(525-135) if px<=525 else (1073-557)/(1048-525)),(py-101)*SY
  box('Source ceiling return grille',(x,y,3.0),(.76,.36,.04),'steel')
  for j in range(10):box('Ceiling return louver',(x-.33+j*.074,y,2.974),(.018,.32,.012),'black')
 group('ExitSigns','E-1 and corridor photographs','schedule/photographic location; illustrative fixture details')
@@ -436,7 +451,7 @@ def assert_mounts():
  return result
 checks=assert_mounts()
 assert abs(COUNTER_START+206*IN-(x0-TH/2))<1e-8
-measurements={'frame':'north=+X,east=-Y,Z up;entrance=south,conventional not geographic','counter_start_m':COUNTER_START,'counter_end_m':COUNTER_END,'counter_east_m':COUNTER_Y,'counter_depth_m':COUNTER_DEPTH,'counter_length_m':206*IN,'counter_west_shift_m':3.16-COUNTER_Y,'counter_north_shift_m':COUNTER_START-3.22,'divider_gap_before_m':COUNTER_END-(3.22+206*IN),'divider_gap_after_m':0,'service_aisle_clear_m':COUNTER_Y-COUNTER_DEPTH/2-.74,'devices':checks,'counts':{k:sum(o['device_kind']==k for o in mounted) for k in ['duplex','alarm','panel','thermostat']},'source_tolerance_m':.05}
+measurements={'frame':'north=+X,east=-Y,Z up;entrance=south,conventional not geographic','counter_start_m':COUNTER_START,'counter_end_m':COUNTER_END,'counter_east_m':COUNTER_Y,'counter_depth_m':COUNTER_DEPTH,'counter_length_m':206*IN,'counter_west_shift_m':3.16-COUNTER_Y,'counter_north_shift_m':COUNTER_START-3.22,'divider_gap_before_m':COUNTER_END-(3.22+206*IN),'divider_gap_after_m':0,'service_aisle_clear_m':COUNTER_Y-COUNTER_DEPTH/2-(FURR+.74),'devices':checks,'counts':{k:sum(o['device_kind']==k for o in mounted) for k in ['duplex','alarm','panel','thermostat']},'source_tolerance_m':.05}
 (OUT/'alignment-audit.json').write_text(json.dumps(measurements,indent=2))
 # Private PDF overlay can consume this derived geometry without publishing source raster.
 plan={'walls':[{k:([*v] if k in ['a','u','normal'] else v) for k,v in W.items() if k!='root'} for W in wall_registry.values()], 'counter':[COUNTER_START,COUNTER_Y-COUNTER_DEPTH/2,COUNTER_END,COUNTER_Y+COUNTER_DEPTH/2]}
