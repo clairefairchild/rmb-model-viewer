@@ -42,8 +42,17 @@ def clone(r,n):
  for k,v in r.items():root[k]=v
  for old in group(r):
   if old.type!='MESH':continue
-  cp=old.copy();cp.data=old.data.copy();cp.name=n+' | '+old.name;S.collection.objects.link(cp);cp.parent=root;cp.matrix_parent_inverse=Matrix.Identity(4);cp.matrix_world=old.matrix_world.copy();added.append(cp.name);assert meshhash(cp)==meshhash(old);sourceCopies.append([old.name,cp.name,meshhash(cp)])
+  cp=old.copy();cp.data=old.data.copy();cp.name=n[:25]+' | '+old.name.split('__')[-1];S.collection.objects.link(cp);cp.parent=root;cp.matrix_parent_inverse=Matrix.Identity(4);cp.matrix_world=old.matrix_world.copy();added.append(cp.name);assert meshhash(cp)==meshhash(old);sourceCopies.append([old.name,cp.name,meshhash(cp)])
  return root
+# Existing v005 flat clones have63-byte name truncation. Resolve semantic parts
+# by exact source mesh/material hash, never suffix guessing on cloned names.
+roleHashes={}
+for o in group(bpy.data.objects['AFTER Dining table 01 48x30']):
+ if o.type=='MESH':roleHashes[meshhash(o)]=o.name.split(' | ')[-1]
+for o in group(bpy.data.objects['AFTER Black four leg chair 01 -1']):
+ if o.type=='MESH':roleHashes[meshhash(o)]=o.name.split(' | ')[-1]
+roles={o.name:roleHashes.get(meshhash(o),'') for o in S.objects if o.type=='MESH' and o.name.startswith(('AFTER Dining table','AFTER Black four leg chair'))}
+def role(o):return roles.get(o.name,o.name)
 # Seating: delete front-door set, retain second table center/rotation verbatim.
 tables=[];groups=[]
 for j in range(1,8):
@@ -61,8 +70,10 @@ for j in [4,5]:
   part.data=part.data.copy();inv=part.matrix_world.inverted();pb=bounds([part]);pc=(pb[0]+pb[1])/2
   for v in part.data.vertices:
    w=part.matrix_world@v.co
-   if 'Natural solid beech top' in part.name:w.y=cy+(w.y-cy)*.5
-   elif 'Base floor plate' in part.name:w.y=cy+(w.y-cy)*(16/28)
+   if 'Natural solid beech top' in role(part):w.y=cy+(w.y-cy)*.5
+   elif 'Base floor plate' in role(part):w.y=cy+(w.y-cy)*(16/28)
+   elif 'Upper attachment plate' in role(part):w.y=pc.y+(w.y-pc.y)*(7/15.5)-math.copysign(4*I,pc.y-cy)
+   elif 'Twin upright' in role(part):w.y-=math.copysign(4*I,pc.y-cy)
    else:w.y-=math.copysign(6*I,pc.y-cy)
    w.y-=12*I;v.co=inv@w
   part.data.update()
@@ -81,11 +92,11 @@ for t in tables:
  permit(t,True);cx=center(t).x
  for part in group(t):
   if part.type!='MESH':continue
-  if 'Base floor plate' not in part.name and 'Floor glide' not in part.name:continue
+  if 'Base floor plate' not in role(part) and 'Floor glide' not in role(part):continue
   part.data=part.data.copy();inv=part.matrix_world.inverted();pb=bounds([part]);px=(pb[0].x+pb[1].x)/2
   for v in part.data.vertices:
    w=part.matrix_world@v.co
-   if 'Base floor plate' in part.name:w.x=cx+(w.x-cx)*(14/16)
+   if 'Base floor plate' in role(part):w.x=cx+(w.x-cx)*(14/16)
    else:w.x-=math.copysign(I,px-cx)
    v.co=inv@w
   part.data.update()
@@ -93,7 +104,7 @@ for t in tables:
 bpy.context.view_layer.update()
 checks['dining_base_design_adaptation']=baseAdapt
 # Real back/upright meshes define pre-tuck contacts, not overall envelopes.
-def backs(cs):return [o for c in cs for o in group(c) if o.type=='MESH' and any(k in o.name.lower() for k in ['ladder back','rear upright','top upright'])]
+def backs(cs):return [o for c in cs for o in group(c) if o.type=='MESH' and any(k in role(o).lower() for k in ['ladder back','rear upright','top upright'])]
 pre=[]
 for j in range(1,6):
  left=groups[j-1];right=groups[j];pb=bounds(backs(left));rb=bounds(backs(right));dx=pb[1].x-rb[0].x
@@ -103,7 +114,7 @@ for j in range(1,6):
 tuck=[]
 for t,cs in zip(tables,groups):
  for c in cs:
-  permit(c);seats=[o for o in group(c) if o.type=='MESH' and 'Padded seat' in o.name];assert len(seats)==1
+  permit(c);seats=[o for o in group(c) if o.type=='MESH' and 'Padded seat' in role(o)];assert len(seats)==1
   b=bounds(seats);tb=bb(t);depth=b[1].x-b[0].x;side=-1 if center(c).x<center(t).x else 1
   dx=(tb[0].x+depth/2-b[1].x) if side<0 else (tb[1].x-depth/2-b[0].x);c.location.x+=dx;bpy.context.view_layer.update();b=bounds(seats);over=min(b[1].x,tb[1].x)-max(b[0].x,tb[0].x)
   tuck.append({'chair':c.name,'table':t.name,'seat_depth_inches':depth/I,'seat_overlap_inches':over/I,'fraction':over/depth,'tuck_translation_inches':abs(dx)/I});assert abs(over/depth-.5)<.0001
