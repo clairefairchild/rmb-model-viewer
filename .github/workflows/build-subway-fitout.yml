@@ -30,6 +30,14 @@ jobs:
           FITOUT_STAGE: ${{ inputs.stage }}
         run: |
           "$RUNNER_TEMP/blender-4.5.3-linux-x64/blender" --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 --python "reconstructions/subway-metro-centre-after-v002/$FITOUT_STAGE.py" > output/blender.log 2>&1
+      - name: Validate generated GLB
+        if: inputs.stage == 'build'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/fitout-validator" --no-audit --no-fund gltf-validator@2.0.0-dev.3.10
+          NODE_PATH="$RUNNER_TEMP/fitout-validator/node_modules" node - <<'JS'
+          const fs=require('fs'),v=require('gltf-validator');
+          (async()=>{const r=await v.validateBytes(new Uint8Array(fs.readFileSync('output/model.glb')),{uri:'model.glb'});fs.writeFileSync('output/gltf-validation.json',JSON.stringify(r,null,2));if(r.issues.numErrors)process.exitCode=1;})();
+          JS
       - name: Diagnostics
         if: failure()
         run: tail -n 80 output/blender.log
