@@ -67,7 +67,7 @@ def verify_viewer_deployment(expected):
   except Exception as error:
    last_error=type(error).__name__+': '+str(error);time.sleep(5)
  raise RuntimeError('Viewer upload finished, but live verification is pending: '+last_error)
-def deploy(viewer_only=False):
+def deploy(viewer_only=False,comparison_slug=None):
  routes()
  with tempfile.TemporaryDirectory(prefix='rmb-model-deploy-') as folder:
   target=Path(folder)
@@ -82,6 +82,23 @@ def deploy(viewer_only=False):
    # from the manifests already on gh-pages.
    shutil.copytree(ROOT/'site'/'assets',target/'assets',dirs_exist_ok=True)
    shutil.copy2(ROOT/'site'/'index.html',target/'index.html')
+   if comparison_slug:
+    source=json.loads((ROOT/'public/projects.json').read_text())['projects']
+    desired=next(item for item in source if item['slug']==comparison_slug)
+    catalog=json.loads((target/'projects.json').read_text())
+    current=next(item for item in catalog['projects'] if item['slug']==comparison_slug)
+    if (current['asset'],current['sha256'])!=(desired['asset'],desired['sha256']):raise RuntimeError('Before changed since comparison preparation')
+    after=desired['comparison']['after']
+    for key,hashkey in [('asset','sha256'),('nativeSource','nativeSha256'),('removalManifest','manifestSha256')]:
+     relative=Path(after[key])
+     if relative.is_absolute() or '..' in relative.parts or relative.parts[:1]!=('models',):raise RuntimeError('Invalid comparison asset path')
+     origin=ROOT/'public'/relative
+     if digest(origin)!=after[hashkey]:raise RuntimeError('Comparison asset hash mismatch')
+     destination=target/relative;destination.parent.mkdir(parents=True,exist_ok=True)
+     if destination.exists() and digest(destination)!=after[hashkey]:raise RuntimeError('Immutable asset collision')
+     shutil.copy2(origin,destination)
+    current['comparison']=desired['comparison']
+    atomic(target/'projects.json',json.dumps(catalog,indent=2)+'\n')
    routes(target)
   else:shutil.copytree(ROOT/'site',target,dirs_exist_ok=True)
   run(['git','-C',target,'add','--all'])
@@ -96,13 +113,18 @@ def deploy(viewer_only=False):
    if (target/'equipment.json').exists():
     equipment=json.loads((target/'equipment.json').read_text())['equipment'];expected['/equipment/']=(target/'equipment'/'index.html').read_bytes();expected.update({f'/equipment/{item["slug"]}/':(target/'equipment'/item['slug']/'index.html').read_bytes() for item in equipment})
    assets=sorted((ROOT/'site'/'assets').glob('index-*'));expected.update({f'/assets/{asset.name}':asset.read_bytes() for asset in assets})
+   if comparison_slug:
+    expected['/projects.json']=(target/'projects.json').read_bytes()
+    for key in ['asset','nativeSource','removalManifest']:expected['/'+after[key]]=(target/after[key]).read_bytes()
+    expected['/'+current['asset']]=(target/current['asset']).read_bytes()
    verify_viewer_deployment(expected)
   else:verify_deployment()
 if __name__=='__main__':
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('scene',nargs='?',help='.blend file or project directory containing scene.blend');p.add_argument('--slug');p.add_argument('--title');p.add_argument('--revision',default='Design model');p.add_argument('--description',default='An interactive first look at this space.');p.add_argument('--thumbnail',type=Path);p.add_argument('--replace',action='store_true');p.add_argument('--deploy',action='store_true');p.add_argument('--deploy-only',action='store_true');p.add_argument('--deploy-viewer',action='store_true');p.add_argument('--routes-only',action='store_true');args=p.parse_args()
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('scene',nargs='?',help='.blend file or project directory containing scene.blend');p.add_argument('--slug');p.add_argument('--title');p.add_argument('--revision',default='Design model');p.add_argument('--description',default='An interactive first look at this space.');p.add_argument('--thumbnail',type=Path);p.add_argument('--replace',action='store_true');p.add_argument('--deploy',action='store_true');p.add_argument('--deploy-only',action='store_true');p.add_argument('--deploy-viewer',action='store_true');p.add_argument('--deploy-comparison',help='Publish the specified project comparison with the shared viewer');p.add_argument('--routes-only',action='store_true');args=p.parse_args()
  with open(ROOT/'.publish.lock','w') as lock:
   fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
   if args.routes_only:routes();print('STATIC_ROUTES_GENERATED');raise SystemExit(0)
+  if args.deploy_comparison:deploy(viewer_only=True,comparison_slug=args.deploy_comparison);print(URL);raise SystemExit(0)
   if args.deploy_viewer:deploy(viewer_only=True);print(URL);raise SystemExit(0)
   if args.deploy_only:deploy();print(URL);raise SystemExit(0)
   if not args.scene or not args.slug or not args.title:p.error('scene, --slug, and --title are required')

@@ -2,6 +2,15 @@ name: Deploy model viewer
 
 on:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish after validation (false builds a review artifact only)
+        type: boolean
+        default: true
+      comparison_slug:
+        description: Optional project comparison to publish with the viewer
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -29,9 +38,24 @@ jobs:
         run: npm test
       - name: Build static viewer
         run: npm run build
+      - name: Save review bundle
+        run: |
+          mkdir viewer-preview
+          cp site/index.html site/assets/index-* viewer-preview/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: viewer-preview-${{ github.run_id }}
+          path: viewer-preview/
+          retention-days: 14
       - name: Publish viewer bundle over current Pages catalog
+        if: inputs.publish
         env:
           GH_TOKEN: ${{ github.token }}
+          COMPARISON_SLUG: ${{ inputs.comparison_slug }}
         run: |
           gh auth setup-git
-          python3 scripts/publish.py --deploy-viewer
+          if [ -n "$COMPARISON_SLUG" ]; then
+            python3 scripts/publish.py --deploy-comparison "$COMPARISON_SLUG"
+          else
+            python3 scripts/publish.py --deploy-viewer
+          fi

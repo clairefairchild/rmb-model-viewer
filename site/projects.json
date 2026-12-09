@@ -45,7 +45,18 @@
       "thumbnail": "models/subway-metro-centre-existing-v001/preview-0aade6f5f85d.jpg",
       "disclaimer": "Visualization only. 2013 proposed coordination drawings plus reference photos, not a field-verified as-built. Traced layout and unmeasured equipment details are approximate. Native scene includes ceiling; web cutaway omits it.",
       "nativeSource": "models/subway-metro-centre-existing-v001/scene-72303f40f85d.blend",
-      "dimensionLedger": "models/subway-metro-centre-existing-v001/source-dimensions.json"
+      "dimensionLedger": "models/subway-metro-centre-existing-v001/source-dimensions.json",
+      "comparison": {
+        "after": {
+          "asset": "models/subway-metro-centre-after-v001/a2ee036d465a.glb",
+          "sha256": "a2ee036d465a9e9b125819b18fbbcb69d2363e149de07566be60d5cc03f8d4e4",
+          "sizeBytes": 2444940,
+          "nativeSource": "models/subway-metro-centre-after-v001/scene-b4cbb7a27519.blend",
+          "nativeSha256": "b4cbb7a27519d922cf6eac94cfb2674bfcbb98dcb23ec008a57ac269fed3d80f",
+          "removalManifest": "models/subway-metro-centre-after-v001/removal-0ef259a75275.json",
+          "manifestSha256": "0ef259a75275cee233f4c2f530ede0da5df68c8a1cd24acd27a157512eb30837"
+        }
+      }
     }
   ]
 }

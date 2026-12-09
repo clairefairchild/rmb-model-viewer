@@ -140,7 +140,15 @@ assert.deepEqual(equipment.equipment.slice(10,39).map(item => item.sourceOrder),
 assert.equal(new Set(equipment.equipment.map(item => item.sourceRow)).size, equipment.equipment.length, 'equipment source rows must be unique');
 assert.equal(new Set(equipment.equipment.map(item => item.asset)).size, equipment.equipment.length, 'equipment asset URLs must be unique');
 assert.equal(equipment.equipment.some(item => [44, 50].includes(item.sourceOrder)), false, 'user-excluded source orders must not be published');
-assert.equal(fs.readdirSync(new URL('../public/', import.meta.url), {recursive:true}).some(path => /\.blend$/i.test(path)), false, 'public output must not contain Blender source');
+// Subway's authorized native downloads are explicit; equipment/source leakage remains forbidden.
+const projectCatalog=JSON.parse(fs.readFileSync(new URL('../public/projects.json',import.meta.url),'utf8'));
+const allowedNative=new Set(['models/subway-metro-centre-existing-v001/scene.blend','models/subway-metro-centre-existing-v001/scene-deb58661bd60.blend']);
+for(const project of projectCatalog.projects){
+ if(project.nativeSource)allowedNative.add(project.nativeSource);
+ if(project.comparison?.after?.nativeSource)allowedNative.add(project.comparison.after.nativeSource);
+}
+for(const path of fs.readdirSync(new URL('../public/',import.meta.url),{recursive:true}).filter(path=>/\.blend$/i.test(path)))assert(allowedNative.has(path),'Unlisted native source must not be published: '+path);
+
 
 console.log(JSON.stringify({passed:true,checks:['authoritative Roni tenant colors and radius scale','Cheddar production font weights and Roni noodle mark','RMB Suite shell identity without legacy Model Studio tokens','viewer controls, loading/error states, rendering, and disclaimer hooks','equipment schema, exact review data, content hashes, and public-source boundary']},null,2));
 
