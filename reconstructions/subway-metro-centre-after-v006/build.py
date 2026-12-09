@@ -20,6 +20,14 @@ bpy.data.libraries.write(str((O/'station-source.blend').resolve()),assets,compre
 bpy.ops.wm.open_mainfile(filepath=str(N.resolve()));S=bpy.context.scene;bpy.context.view_layer.update()
 baseline={o.name:fingerprint(o) for o in S.objects};shapes={o.name:meshhash(o) for o in S.objects if o.type=='MESH'};mats={m.name:matfinger(m) for m in bpy.data.materials}
 raw=G.read_bytes();doc=json.loads(raw[20:20+struct.unpack_from('<I',raw,12)[0]]);web={n.get('name') for n in doc['nodes']}
+# Spatial target evidence in employee orientation, before any removal.
+for o in S.objects:
+ if o.type=='MESH':o.hide_render=o.name not in web
+S.render.engine='CYCLES';S.cycles.samples=8;S.render.resolution_x=1400;S.render.resolution_y=700;S.render.resolution_percentage=100
+cd=bpy.data.cameras.new('Evidence source cluster');co=bpy.data.objects.new('Evidence source cluster',cd);S.collection.objects.link(co);co.location=(13.8,-1.25,1.5);co.rotation_euler=(Vector((13.8,0,1.5))-co.location).to_track_quat('-Z','Y').to_euler();cd.type='ORTHO';cd.ortho_scale=10;S.camera=co;S.render.filepath=str(O/'00-target-cluster-before.png');bpy.ops.render.render(write_still=True)
+bpy.data.objects.remove(co,do_unlink=True)
+# Restore original hide flags from source, so preservation auditing remains exact.
+bpy.ops.wm.open_mainfile(filepath=str(N.resolve()));S=bpy.context.scene;bpy.context.view_layer.update()
 allowed=set();shapeAllowed=set();removed=[];added=[];checks={};limits=[];sourceCopies=[];inventory=[]
 def permit(r,shape=False):
  allowed.update(o.name for o in group(r))
@@ -57,6 +65,7 @@ for j in [4,5]:
    elif 'Base floor plate' in part.name:w.y=cy+(w.y-cy)*(16/28)
    else:w.y-=math.copysign(6*I,pc.y-cy)
    w.y-=12*I;v.co=inv@w
+  part.data.update()
  t['length_inches']=24;t['depth_inches']=30;t['dimension_basis']='Owner explicit24x30in design; original orientation and wall-side edge; same-style compact16in pedestal foot.'
  # Retain wall-side opposing pair, removing only aisle-side opposing pair.
  cs=groups[j];keep=sorted(cs,key=lambda c:center(c).y)[:2]
@@ -64,6 +73,25 @@ for j in [4,5]:
   if c not in keep:remove(c,'Two-seater: remove aisle-side opposing chair pair')
  groups[j]=keep
  assert abs(bb(t)[0].y-oldMin)<1e-5
+# Minimal base accommodation for exact half-seat tuck: preserve tabletop centers,
+# dimensions, finish and full chair geometry. Narrow only floor plate16 to14in.
+# The source16in plate would intersect front chair feet at exact half tuck.
+baseAdapt=[]
+for t in tables:
+ permit(t,True);cx=center(t).x
+ for part in group(t):
+  if part.type!='MESH':continue
+  if 'Base floor plate' not in part.name and 'Floor glide' not in part.name:continue
+  part.data=part.data.copy();inv=part.matrix_world.inverted();pb=bounds([part]);px=(pb[0].x+pb[1].x)/2
+  for v in part.data.vertices:
+   w=part.matrix_world@v.co
+   if 'Base floor plate' in part.name:w.x=cx+(w.x-cx)*(14/16)
+   else:w.x-=math.copysign(I,px-cx)
+   v.co=inv@w
+  part.data.update()
+ baseAdapt.append({'table':t.name,'floor_plate_width_inches':14,'source_width_inches':16,'reason':'Half-seat tuck clears front chair feet; no chair scaling or table-center/rotation change.'})
+bpy.context.view_layer.update()
+checks['dining_base_design_adaptation']=baseAdapt
 # Real back/upright meshes define pre-tuck contacts, not overall envelopes.
 def backs(cs):return [o for c in cs for o in group(c) if o.type=='MESH' and any(k in o.name.lower() for k in ['ladder back','rear upright','top upright'])]
 pre=[]
@@ -81,26 +109,42 @@ for t,cs in zip(tables,groups):
   tuck.append({'chair':c.name,'table':t.name,'seat_depth_inches':depth/I,'seat_overlap_inches':over/I,'fraction':over/depth,'tuck_translation_inches':abs(dx)/I});assert abs(over/depth-.5)<.0001
 assert list(center(tables[0]))==anchor['center'];assert [list(r) for r in tables[0].matrix_world]==anchor['matrix']
 remove(bpy.data.objects['AFTER Seven table proposal label'],'Superseded seven-table fit-test label')
+assert all(abs((bb(t)[1].x-bb(t)[0].x)/I-30)<.001 for t in tables)
+assert all(abs((bb(t)[1].y-bb(t)[0].y)/I-(48 if j<4 else 24))<.001 for j,t in enumerate(tables))
 checks['seating']={'tables':6,'chairs':20,'anchor':anchor,'anchor_unchanged':True,'pre_tuck_back_contacts':pre,'tuck':tuck,'table_bounds':[simple(bb(t)) for t in tables],'table_centers':[list(center(t)) for t in tables],'definition':'Half of actual padded-seat fore-aft mesh depth overlaps tabletop plan; backrest and overall chair envelope are excluded. Pre-tuck packing uses back/upright mesh outer X extents.'}
 # Front line: attempt nearest safe translation. Numeric manufacturer rules control.
 ot=bpy.data.objects['AFTER Stainless table 60x30 oven and Nemco'];oven=bpy.data.objects['AFTER Lincoln V2500 1353 QS oven'];nemco=bpy.data.objects['AFTER Nemco 9020 chiller'];cold=bpy.data.objects['AFTER Cold prep well'];dt=bpy.data.objects['AFTER Stainless table 12x30 dip well'];dip=bpy.data.objects['AFTER Dip well'];steam=bpy.data.objects['AFTER Steam well'];screen=bpy.data.objects['AFTER Original Subway customer screen 206in x 4in'];wallY=bb(screen)[1].y
 line=[ot,cold,dt,steam];lineBefore={r.name:simple(bb(r)) for r in line+[oven,nemco,dip]}
-# Oven already has exact6in combustible allowance. Retain appliance position.
-# Existing30in support can translate only as far as its real front foot pads permit.
-frontFoot=max(bounds([o])[1].y for o in group(oven) if o.type=='MESH' and o.name.split(' | ')[-1].startswith('Foot'))
-tableShift=max(wallY-bb(ot)[0].y,frontFoot+.001-bb(ot)[1].y)
-permit(ot);ot.location.y+=tableShift
-# Nemco retains at least1in rear. This closest permitted move remains fully supported.
-permit(nemco);nemco.location.y+=max(wallY+I-bb(nemco)[0].y,tableShift)
+# Flush custom shared support while preserving existing aisle edge and appliance
+# footprint. Extend its rear structural half only; do not scale appliance meshes.
+# Rear legs move to the new rear edge; front legs/feet and aisle edge stay fixed.
+old=bb(ot);extension=old[0].y-wallY;permit(ot,True)
+for part in group(ot):
+ if part.type!='MESH':continue
+ part.data=part.data.copy();inv=part.matrix_world.inverted()
+ for v in part.data.vertices:
+  w=part.matrix_world@v.co
+  if w.y<old[0].y+.14:w.y-=extension
+  elif w.y<old[1].y-.14:w.y-=extension*(old[1].y-.14-w.y)/(old[1].y-old[0].y-.28)
+  v.co=inv@w
+ part.data.update()
+tableShift=0
+ot['depth_inches']=(old[1].y-wallY)/I
+ot['support_design_v006']='Custom support extended rearward to pony wall; original aisle edge and source appliance supports retained. Not an appliance scale change.'
+# Keep Lincoln6in to unverified-combustibility fixed pony. Retain paired Nemco beyond1in.
+# Move Avantco to4in behind unit, preserving manual airflow requirements.
+# Oven/Nemco pair retained in exact v005 fore-aft relation, as requested.
 permit(cold);cold.location.y+=wallY+4*I-bb(cold)[0].y
 for r in [dt,dip]:permit(r)
 dy=wallY-bb(dt)[0].y;dt.location.y+=dy;dip.location.y+=dy
 permit(steam);steam.location.y+=wallY-bb(steam)[0].y
 bpy.context.view_layer.update();gaps={r.name:(bb(r)[0].y-wallY)/I for r in line+[oven,nemco]}
-checks['line']={'before':lineBefore,'after':{r.name:simple(bb(r)) for r in line+[oven,nemco,dip]},'wall_interior_y_m':wallY,'rear_gaps_inches':gaps,'shared_table_shift_inches':tableShift/I,'shared_table_depth_inches':(bb(ot)[1].y-bb(ot)[0].y)/I,'flush_table_depth_needed_preserving_current_front_edge_inches':(bb(ot)[1].y-wallY)/I,'source_table_depth_inches':30,'support_x_gaps_inches':[(bb(b)[0].x-bb(a)[1].x)/I for a,b in zip(line,line[1:])],'manufacturer_constraints':['Nemco9020 manual requires1in behind unit.','Avantco APT/SCL2 manual requires3in around vented panels and recommends4in behind; brackets prevent wall contact.','Lincoln6in combustible allowance retained because fixed pony construction combustibility is not verified. Oven already at6in.'],'flush_request_satisfied':all(abs(gaps[r.name])<.001 for r in line)}
+checks['line']={'before':lineBefore,'after':{r.name:simple(bb(r)) for r in line+[oven,nemco,dip]},'wall_interior_y_m':wallY,'rear_gaps_inches':gaps,'shared_table_shift_inches':tableShift/I,'shared_table_depth_inches':(bb(ot)[1].y-bb(ot)[0].y)/I,'flush_table_depth_needed_preserving_current_front_edge_inches':(bb(ot)[1].y-wallY)/I,'source_table_depth_inches':30,'support_depth_extension_inches':extension/I,'support_x_gaps_inches':[(bb(b)[0].x-bb(a)[1].x)/I for a,b in zip(line,line[1:])],'manufacturer_constraints':['Nemco9020 manual requires1in behind unit.','Avantco APT/SCL2 manual requires3in around vented panels and recommends4in behind; brackets prevent wall contact.','Lincoln6in combustible allowance retained because fixed pony construction combustibility is not verified. Oven already at6in.'],'flush_supports_satisfied':all(abs(gaps[r.name])<.001 for r in [ot,dt,steam]),'appliance_wall_exception':'Cold prep retains4in rear air space; oven/Nemco pair retains v005 fore-aft relation; oven6in to unverified-combustibility pony. Zero gap would contradict manufacturer constraints.'}
 # Spatial immediate sink-right floor/wall cluster, employee looking toward+Y means right+X.
-# Preserve separate vegetable sink and its water-treatment bank; remove extinguisher and cylinder only.
-for n in ['Fire extinguisher','Gas cylinder']:remove(bpy.data.objects[n],'Immediate small safety-object cluster between vegetable-sink utility bank and four-rack row, employee-facing right+X; model-only removal')
+# The spatial cluster is X11.60577..14.05 along the sink wall. It includes
+# a separate small vegetable-sink cabinet, filter bank, extinguisher and cylinder.
+# None is intrinsic to the retained three-compartment sink hierarchy.
+for n in ['ASSET_VegetableSink','Wall water filter','Wall water filter.001','Wall water filter.002','Fire extinguisher','Gas cylinder']:remove(bpy.data.objects[n],'Immediate sink-right fixture cluster between retained3comp sink and first north-wall rack, employee-facing right+X; model-only removal')
 remove(bpy.data.objects['ASSET_BackSafetyFixtures'],'Empty cluster wrapper after model-only removal')
 # Four against north wall: retain far-right rack04. Opposite racks05..07 unchanged.
 for j in [1,2,3]:remove(bpy.data.objects[f'AFTER Source Steelton rack {j:02d}'],'Three of the four sink-right north-wall racks replaced by complete source burner station')
@@ -182,7 +226,7 @@ for o in S.objects:
   while par:par.hide_set(False);par.select_set(True);par=par.parent
 bpy.ops.export_scene.gltf(filepath=str(O/'model.glb'),export_format='GLB',use_selection=True,export_extras=False,export_apply=True,export_cameras=False,export_lights=False,export_animations=False)
 S.render.engine='CYCLES';S.cycles.device='CPU';S.cycles.samples=12;S.cycles.use_denoising=True;S.render.resolution_x=1400;S.render.resolution_y=900;S.render.resolution_percentage=100
-views=[('01-customer',(2.2,-4.15,1.7),(6.3,-2.7,.9),22,None),('02-employee',(6.4,-.85,1.8),(5.8,-2.65,1),22,None),('03-dining-overhead',(9,-4.6,18),(9,-4.6,0),24,14),('04-dining-eye',(2.7,-4.2,1.75),(11,-5.1,.7),22,None),('05-rear-sink-right',(13.8,-3.45,2.4),(13.8,-.05,1),22,10),('06-burner-station',(15.15,-1.65,1.8),(15.15,-.06,.9),24,None),('07-front-line-overhead',(6.2,-2.5,9),(6.2,-2.5,0),24,6.3),('08-tuck-detail',(4.65,-4.35,.52),(4.3,-5.3,.20),22,None)]
+views=[('01-customer',(2.2,-4.15,1.7),(6.3,-2.7,.9),22,None),('02-employee',(6.4,-.85,1.8),(5.8,-2.65,1),22,None),('03-dining-overhead',(9,-4.6,18),(9,-4.6,0),24,14),('04-dining-eye',(2.7,-4.2,1.75),(11,-5.1,.7),22,None),('05-rear-sink-right',(13.8,-1.25,1.5),(13.8,0,1.5),22,10),('06-burner-station',(15.15,-1.65,1.8),(15.15,-.06,.9),24,None),('07-front-line-overhead',(6.2,-2.5,9),(6.2,-2.5,0),24,6.3),('08-tuck-detail',(4.65,-4.35,.52),(4.3,-5.3,.20),22,None)]
 for name,loc,target,lens,ortho in views:
  d=bpy.data.cameras.new(name);o=bpy.data.objects.new(name,d);S.collection.objects.link(o);o.location=loc;o.rotation_euler=(Vector(target)-o.location).to_track_quat('-Z','Y').to_euler();d.lens=lens;d.clip_start=.02
  if ortho:d.type='ORTHO';d.ortho_scale=ortho
