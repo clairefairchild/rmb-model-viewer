@@ -1,0 +1,50 @@
+name: Subway AFTER finishes equipment and seating v006
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        type: choice
+        options: [inspect, build, review]
+        default: build
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fitout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare immutable source
+        run: |
+          mkdir -p input output
+          curl -fL --retry 2 https://models.ronismacbar.com/models/roll-em-up-la-vista-floorplan-v001/aa3ef8536e5f.glb -o input/taquitos.glb
+          echo 'aa3ef8536e5f35ccb6b2ba5494852f4bf67b89d17a751fb4b20fd611c9b2a916  input/taquitos.glb' | sha256sum --check
+          cd "$RUNNER_TEMP"
+          curl -fL --retry 2 https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz -o blender.tar.xz
+          echo '975c58fcb244273838534bba771e64ad87739216b0f9b39a888531a49a72d845  blender.tar.xz' | sha256sum --check
+          tar -xf blender.tar.xz
+      - name: Headless inspection or revision
+        env:
+          FITOUT_STAGE: ${{ inputs.stage }}
+        run: |
+          "$RUNNER_TEMP/blender-4.5.3-linux-x64/blender" --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 --python "reconstructions/subway-metro-centre-after-v006/$FITOUT_STAGE.py" > output/blender.log 2>&1
+      - name: Validate generated GLB
+        if: inputs.stage == 'build'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/fitout-validator" --no-audit --no-fund gltf-validator@2.0.0-dev.3.10
+          NODE_PATH="$RUNNER_TEMP/fitout-validator/node_modules" node - <<'JS'
+          const fs=require('fs'),v=require('gltf-validator');
+          (async()=>{const r=await v.validateBytes(new Uint8Array(fs.readFileSync('output/model.glb')),{uri:'model.glb'});fs.writeFileSync('output/gltf-validation.json',JSON.stringify(r,null,2));if(r.issues.numErrors)process.exitCode=1;})();
+          JS
+      - name: Diagnostics
+        if: failure()
+        run: tail -n 80 output/blender.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: subway-fitout-${{ inputs.stage }}-${{ github.run_id }}
+          path: output/
+          retention-days: 14
