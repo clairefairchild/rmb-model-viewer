@@ -206,4 +206,6 @@ body.aiming .fps-reticle{transform:translate(-50%,-50%) scale(.78)}
 #compare-toggle{display:flex;align-items:center;gap:4px;border:1px solid #d8d8d8;border-radius:12px;padding:4px;background:white;color:#171717;min-height:44px;box-shadow:0 2px 8px #0002;cursor:pointer}
 #compare-toggle span{padding:7px 12px;border-radius:8px;font-weight:700}#compare-toggle .selected{background:#fdb431;color:#111}#compare-toggle kbd{padding:0 8px;font-size:12px}#compare-toggle:disabled{cursor:wait;opacity:.7}#compare-toggle:focus-visible{outline:3px solid #111;outline-offset:3px}
 #comparison-status{background:white;border-radius:8px;padding:8px;max-width:240px;font-size:12px}
-@media(max-width:600px){#comparison{top:52px;right:12px}#compare-toggle kbd{display:none}#compare-toggle span{padding:7px 9px}}
+@media(max-width:600px){#comparison{top:112px;left:12px;right:auto}#compare-toggle kbd{display:none}#compare-toggle span{padding:7px 9px}}
+
+@media(max-width:374px){#comparison{top:170px}}
