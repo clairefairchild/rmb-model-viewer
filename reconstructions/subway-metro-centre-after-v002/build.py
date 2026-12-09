@@ -21,10 +21,12 @@ def fingerprint(o):
 bpy.ops.wm.open_mainfile(filepath=str(AFTER.resolve()));S=bpy.context.scene;bpy.context.view_layer.update();baseline={o.name:fingerprint(o) for o in S.objects};sourcecount=len(baseline)
 # Spatially scoped removal: original front-line cabinetry and the opposite two
 # stainless back counters. The low end pony wall and all its devices stay exact.
-removegroups=['ASSET_ServiceLine','ASSET_BackCounters','ASSET_SinkBank','ASSET_VegetableSink'];removed=[]
+removegroups=['ASSET_ServiceLine','ASSET_BackCounters','ASSET_SinkBank'];removed=[]
 for n in removegroups:
  for o in groupobs(bpy.data.objects[n]):
   removed.append(o.name)
+# Exact adjacent sink left of three-comp bank, not the separate vegetable sink.
+removed.extend(['Wall hand sink','Hand sink basin','Hand wash faucet'])
 for n in removed:bpy.data.objects.remove(bpy.data.objects[n],do_unlink=True)
 # Preserve the original bank's wall water filters, which shared its parent but
 # are not sink equipment. Restore these exact objects from the source below.
@@ -59,7 +61,7 @@ for name in assetnames:
 for o in imported:bpy.data.objects.remove(o,do_unlink=True)
 # Discard unlinked source-group duplicates automatically appended with menu meshes.
 for o in list(bpy.data.objects):
- if o not in S.objects and o.name not in baseline:bpy.data.objects.remove(o,do_unlink=True)
+ if o.name not in S.objects and o.name not in baseline:bpy.data.objects.remove(o,do_unlink=True)
 added=[];inventory={};placements=[]
 def empty(name):
  o=bpy.data.objects.new(name,None);S.collection.objects.link(o);added.append(o.name);return o
@@ -128,7 +130,7 @@ assert cursor-.0508<=end-.03,(cursor,end)
 sink=locate(instantiate('ThreeComp_Regency_01','AFTER Three compartment sink',math.pi/2),10.71677017,-.08-21.5*I/2,0)
 # Explicit designed large single-basin sink, not inferred existing measurement.
 single=empty('AFTER Single basin prep sink DESIGN 30x24');single['dimension_basis']='Explicit design for this revision, not measured as-built or certified product';single['envelope_inches']=[30,24,44];single['basin_clear_inches']=[26,20,12]
-sx=12.5264654;sy=-.08-12*I;z=36*I;w=30*I;d=24*I;th=.003
+sx=9.282256173587191;sy=-.08-12*I;z=36*I;w=30*I;d=24*I;th=.003
 # Open, physically hollow bowl with visible stainless bottom and walls.
 box('DESIGN sink bowl bottom',(sx,sy,z-12*I),(26*I,20*I,th),steel,single,.002)
 for sign in [-1,1]:
@@ -213,5 +215,5 @@ camera('03-service-line',(2.8,-4.6,2.1),(6.3,-2.6,1.2))
 camera('04-sinks',(12,-3.0,2.2),(11.6,-.35,.65))
 camera('05-seating',(.8,-4.0,2.0),(8,-5.2,.65))
 camera('06-menu-support',(3.7,-2.3,1.6),(6.1,-1.45,2.3))
-report={'status':'success_with_explicit_equipment_hold','checks':checks,'source_hashes':{str(p):h for p,h in expected.items()},'removed_objects':removed,'restored_objects':restored,'added_objects':added,'inventory':inventory,'source_asset_bounds':assetbounds,'unintended_original_changes':changed,'preserved_groups':['WALL_Service low end wall','WALL_Kitchen furred west face','ASSET_HandAndMopSinks','ASSET_WalkIns','all other architecture/electrical/HVAC/plumbing'],'limits':['Lincoln oven31.25in minimum modeled depth cannot fit requested30in support without1.25in overhang; not installed.48x30 table reserved.','12/48/36x30 worktables are explicit design adaptations of existing AG-307, not manufacturer SKUs.','Single-basin30x24x44in sink is explicit design, not an inferred as-built measurement.','Existing menu header bottom80in and general ceiling120in derive from A-3. Original traced plan extents and approximate5in partition thickness retained. Existing soffit profile remains approximate; access opening/hardware details have no dimensions and are not invented.','Menu boards reused from BEFORE only by copying; their original approximate appearance remains. Mounting spacers close the modeled gap and are explicit design, not measured installed hardware.','No construction, service or health-code clearance certification. Source plan is2013 proposed coordination set.']}
+report={'status':'success_with_explicit_equipment_hold','checks':checks,'source_hashes':{str(p):h for p,h in expected.items()},'removed_objects':removed,'restored_objects':restored,'added_objects':added,'inventory':inventory,'source_asset_bounds':assetbounds,'unintended_original_changes':changed,'preserved_groups':['WALL_Service low end wall','WALL_Kitchen furred west face','other HandAndMopSinks fixtures','ASSET_VegetableSink','ASSET_WalkIns','all other architecture/electrical/HVAC/plumbing'],'limits':['Lincoln oven31.25in minimum modeled depth cannot fit requested30in support without1.25in overhang; not installed.48x30 table reserved.','12/48/36x30 worktables are explicit design adaptations of existing AG-307, not manufacturer SKUs.','Single-basin30x24x44in sink is explicit design, not an inferred as-built measurement.','Existing menu header bottom80in and general ceiling120in derive from A-3. Original traced plan extents and approximate5in partition thickness retained. Existing soffit profile remains approximate; access opening/hardware details have no dimensions and are not invented.','Menu boards reused from BEFORE only by copying; their original approximate appearance remains. Mounting spacers close the modeled gap and are explicit design, not measured installed hardware.','No construction, service or health-code clearance certification. Source plan is2013 proposed coordination set.']}
 report['files']={p.name:{'bytes':p.stat().st_size,'sha256':sha(p)} for p in O.iterdir() if p.is_file() and p.suffix in ['.blend','.glb','.png']};(O/'revision-manifest.json').write_text(json.dumps(report,indent=2));print('FITOUT_SUCCESS',json.dumps(checks))
