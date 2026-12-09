@@ -55,22 +55,32 @@ def remove(o):
 def box(n,lo,hi,m,parent=None):
  lo=Vector(lo);hi=Vector(hi);bpy.ops.mesh.primitive_cube_add(size=1,location=(lo+hi)/2);o=bpy.context.object;o.name=n;o.dimensions=hi-lo;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);o.data.materials.append(m if not isinstance(m,str) else bpy.data.materials[m]);o.parent=parent;added.append(o.name);return o
 def clone(r,n):
- bpy.context.view_layer.update();allobs=group(r);mapping={}
- for old in allobs:
-  cp=old.copy();cp.data=old.data.copy() if old.data else None;cp.name=n if old==r else n+' | '+old.name.split(' | ')[-1];S.collection.objects.link(cp);mapping[old]=cp;added.append(cp.name)
- for old,cp in mapping.items():
-  cp.parent=mapping.get(old.parent);cp.matrix_world=old.matrix_world.copy()
-  if old.type=='MESH':assert meshhash(cp)==meshhash(old);sourceCopies.append((old.name,cp.name,meshhash(cp)))
- return mapping[r]
+ bpy.context.view_layer.update();root=empty(n)
+ for k,v in r.items():root[k]=v
+ for old in group(r):
+  if old.type!='MESH':continue
+  cp=old.copy();cp.data=old.data.copy();cp.name=n+' | '+old.name;S.collection.objects.link(cp);cp.parent=root;cp.matrix_parent_inverse=Matrix.Identity(4);cp.matrix_world=old.matrix_world.copy();added.append(cp.name)
+  assert meshhash(cp)==meshhash(old);sourceCopies.append((old.name,cp.name,meshhash(cp)))
+ return root
 # Retain source names as private unlinked objects; copied assets only enter scene.
 with bpy.data.libraries.load(str((O/'source-assets.blend').resolve()),link=False) as (a,b):
  b.objects=list(a.objects);b.materials=[n for n in a.materials if n in sourceMats]
-src={o.name:o for o in b.objects};sm={m.name:m for m in b.materials if m};tile=sm[sourceMats[0]];seam=sm[sourceMats[1]];yellow=sm[sourceMats[2]]
+src={o.name:o for o in b.objects}
+for o in src.values():S.collection.objects.link(o)
+bpy.context.view_layer.update()
+sm={m.name:m for m in b.materials if m};tile=sm[sourceMats[0]];seam=sm[sourceMats[1]];yellow=sm[sourceMats[2]]
 # 1. Exact original service-rear-divider front face is food-line back boundary.
 ot=bpy.data.objects['AFTER Stainless table 60x30 oven and Nemco'];oven=bpy.data.objects['AFTER Lincoln V2500 1353 QS oven'];nemco=bpy.data.objects['AFTER Nemco 9020 chiller'];cold=bpy.data.objects['AFTER Cold prep well'];dt=bpy.data.objects['AFTER Stainless table 12x30 dip well'];dip=bpy.data.objects['AFTER Dip well'];steam=bpy.data.objects['AFTER Steam well'];screen=bpy.data.objects['AFTER Original Subway customer screen 206in x 4in'];endwall=bpy.data.objects['Service low end wall wall'];divider=bpy.data.objects['Service rear divider wall']
 for r in [ot,oven,nemco,cold,dt,dip,steam]:permit(r)
 rear=bounds([divider])[0].x;front=bb(screen)[0].x;shift=rear-bb(steam)[1].x
 for r in [ot,oven,nemco,cold,dt,dip,steam]:r.location.x+=shift
+# Preserve full36in kitchen doorway: offset only steam depth toward screen so
+# its front clears the fixed doorway jamb. Contiguous X-edge contact remains.
+steamDepthShift=bounds([divider])[1].y-bb(steam)[1].y
+steam.location.y+=min(0,steamDepthShift)
+checks['steam_depth_offset_to_preserve_door_inches']=min(0,steamDepthShift)/I
+checks['steam_to_screen_inches']=(bb(steam)[0].y-bb(screen)[1].y)/I
+assert checks['steam_to_screen_inches']>=0
 # Extend front end to the pony-screen edge; fixed wall and screen do not move.
 old=bb(ot);L=old[1].x-front;oldL=old[1].x-old[0].x;extension=L-oldL
 for o in group(ot):
@@ -84,10 +94,10 @@ for o in group(ot):
  ot['length_inches']=L/I;ot['depth_inches']=30;ot['dimension_basis']='Exact fitted custom length between fixed pony screen front edge and contiguous cold prep. Not a manufacturer SKU.'
 # Two extra midspan legs and collars, copied from existing structural geometry.
 for o in list(ot.children):
- if o.type=='MESH' and any(k in o.name.lower() for k in ['leg |','bullet foot','shelf clamp']):
+ if o.type=='MESH' and any(k in o.name.lower() for k in ['leg ','foot ','gusset ','shelf clamp']):
   ob=bounds([o])
   if (ob[0].x+ob[1].x)/2<front+.15:
-   cp=o.copy();cp.data=o.data.copy();cp.name='AFTER Midspan support | '+o.name.split(' | ')[-1];S.collection.objects.link(cp);cp.parent=ot;cp.matrix_world=o.matrix_world.copy();cp.location.x+=(L/2-.06);added.append(cp.name)
+   cp=o.copy();cp.data=o.data.copy();cp.name='AFTER Midspan support | '+o.name.split(' | ')[-1];S.collection.objects.link(cp);cp.parent=ot;cp.matrix_world=o.matrix_world.copy();mt=cp.matrix_world.copy();mt.translation.x+=(L/2-.06);cp.matrix_world=mt;added.append(cp.name)
 # 2. Oven envelope flush with back-kitchen end of shared table, native front +Y.
 oven.location.x+=bb(ot)[1].x-bb(oven)[1].x
 # Old manual requires24in from any equipment on right (-X); not broad both-side rule.
@@ -134,11 +144,14 @@ def surface(n,a,b,z0,z1,mat,uv=True):
 def finish(n,a,b,h=36*I,stripe=True):
  # Source0.036in seam dimension, actual physical18in course, no enlarged texture.
  surface('AFTER Tile '+n,a,b,0,h,tile);aa=Vector(a);bbv=Vector(b);length=(bbv-aa).length;t=(bbv-aa).normalized()
+ normal=Vector((0,1,0)) if n in ['Dining wall','Front alcove end','Rear return'] else Vector((1,0,0)) if n=='Rear step' else Vector((-1,0,0)) if n in ['Front alcove return','Front pony end'] else Vector((0,-1,0))
+ a=aa+normal*.00005;b=bbv+normal*.00005;aa=Vector(a);bbv=Vector(b)
  for z in [18*I]:
   if z<h:surface('AFTER Seam horizontal '+n,a,b,z-.018*I,z+.018*I,seam,False)
  for j in range(1,math.ceil(length/(18*I))):
   pos=aa+t*j*18*I;surface('AFTER Seam vertical '+n,pos-t*.018*I,pos+t*.018*I,0,h,seam,False)
- if stripe:surface('AFTER Yellow stripe '+n,a,b,36*I,37*I,yellow,False)
+ if stripe:
+  pts=[Vector(a),Vector(b),Vector(a)+normal*.25*I,Vector(b)+normal*.25*I];lo=[min(p[k] for p in pts) for k in range(2)]+[36*I];hi=[max(p[k] for p in pts) for k in range(2)]+[37*I];box('AFTER Yellow stripe '+n,lo,hi,yellow)
  finishInventory.append({'section':n,'start':list(a),'end':list(b),'height_inches':h/I,'stripe':stripe,'source_module_inches':18})
 # Existing decorative trim panels are finishes, not fixed shell geometry.
 for o in list(S.objects):
@@ -187,7 +200,7 @@ b=bb(coke);coke.location+=Vector((1.61-b[0].x,-.795-b[0].y,hi.z-b[0].z))
 for r,x in zip(teas,[.75,1.0]):
  b=bb(r);r.location+=Vector((x-b[0].x,-.59-b[0].y,bt[1].z-b[0].z))
 for r in teas:
- b=bb(r);assert b[0].x>=bt[0].x and b[1].x<=bt[1].x and b[0].y>=bt[0].y and b[1].y<=bt[1].y;assert abs(b[0].z-bt[1].z)<.00002
+ b=bb(r);assert abs((b[1].x-b[0].x)/I-6.2)<.001,(r.name,simple(b));assert b[0].x>=bt[0].x and b[1].x<=bt[1].x and b[0].y>=bt[0].y and b[1].y<=bt[1].y;assert abs(b[0].z-bt[1].z)<.00002
 cb=bb(coke);assert cb[0].x>=lo.x and cb[1].x<=hi.x and cb[0].y>=lo.y and cb[1].y<=hi.y and abs(cb[0].z-hi.z)<.00002
 checks['drinks']={'coke':simple(cb),'tea_count':2,'tea':[simple(bb(r)) for r in teas],'existing_top_inches':simple(bt)['inches'],'adapter_inches':simple(bounds([plate]))['inches'],'support':'Full native base footprint on new half-inch steel adapter, two front legs and braces. Original96in cabinet and top unchanged. Design support, not certified fabrication. No ice head copied.','front_direction':'-Y customer approach'}
 # 5. Seven-table proposal at native size, same90deg orientation. Back hallway is
@@ -253,8 +266,8 @@ assert all(matfinger(bpy.data.materials[n])==h for n,h in materials.items()),'ex
 S['revision']='Subway AFTER v005, seven-table feasibility proposal with source finishes and equipment';S['seating_status']=checks['seating_status'];S['trash_source_status']=checks['trash_source_blocker']
 # Remove the unlinked extraction source datablocks from the deliverable; copies retain data.
 for r in list(src.values()):
- if r.name in bpy.data.objects and r.name not in S.objects:bpy.data.objects.remove(r,do_unlink=True)
-bpy.ops.file.pack_all();saved={o.name:fingerprint(o) for o in S.objects};bpy.ops.wm.save_as_mainfile(filepath=str((O/'scene.blend').resolve()),compress=True);bpy.ops.wm.open_mainfile(filepath=str((O/'scene.blend').resolve()));S=bpy.context.scene;bpy.context.view_layer.update();assert all(fingerprint(bpy.data.objects[n])==h for n,h in saved.items());assert all(sha(p)==h for p,h in expected.items())
+ if r.name in bpy.data.objects:bpy.data.objects.remove(r,do_unlink=True)
+chairNames=[r.name for r in chairs];bpy.ops.file.pack_all();saved={o.name:fingerprint(o) for o in S.objects};bpy.ops.wm.save_as_mainfile(filepath=str((O/'scene.blend').resolve()),compress=True);bpy.ops.wm.open_mainfile(filepath=str((O/'scene.blend').resolve()));S=bpy.context.scene;bpy.context.view_layer.update();assert all(fingerprint(bpy.data.objects[n])==h for n,h in saved.items());assert all(sha(p)==h for p,h in expected.items())
 newWeb=(web-set(removed))|set(added)
 for o in S.objects:
  if o.type=='MESH':o.hide_render=o.name not in newWeb
@@ -276,7 +289,7 @@ for name,loc,target,lens,ortho in views:
  S.camera=o;S.render.filepath=str(O/(name+'.png'));bpy.ops.render.render(write_still=True)
 # Alternative screenshot, no publication of silently reduced furniture count.
 for j in range(7):
- t=bpy.data.objects[f'AFTER Dining table {j+1:02d} 48x30'];cs=[bpy.data.objects[n] for n in [r.name for r in chairs[j*4:j*4+4]]]
+ t=bpy.data.objects[f'AFTER Dining table {j+1:02d} 48x30'];cs=[bpy.data.objects[n] for n in chairNames[j*4:j*4+4]]
  if j>=3:
   for r in [t]+cs:
    for o in group(r):o.hide_render=True
