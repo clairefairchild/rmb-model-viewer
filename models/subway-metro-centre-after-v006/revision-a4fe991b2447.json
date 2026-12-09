@@ -1,0 +1,2430 @@
+{
+  "revision": "Subway AFTER v006",
+  "status": "Verified compact six-table twenty-chair design visualization",
+  "checks": {
+    "dining_base_design_adaptation": [
+      {
+        "table": "AFTER Dining table 02 48x30",
+        "floor_plate_width_inches": 14,
+        "source_width_inches": 16,
+        "reason": "Half-seat tuck clears front chair feet; no chair scaling or table-center/rotation change."
+      },
+      {
+        "table": "AFTER Dining table 03 48x30",
+        "floor_plate_width_inches": 14,
+        "source_width_inches": 16,
+        "reason": "Half-seat tuck clears front chair feet; no chair scaling or table-center/rotation change."
+      },
+      {
+        "table": "AFTER Dining table 04 48x30",
+        "floor_plate_width_inches": 14,
+        "source_width_inches": 16,
+        "reason": "Half-seat tuck clears front chair feet; no chair scaling or table-center/rotation change."
+      },
+      {
+        "table": "AFTER Dining table 05 48x30",
+        "floor_plate_width_inches": 14,
+        "source_width_inches": 16,
+        "reason": "Half-seat tuck clears front chair feet; no chair scaling or table-center/rotation change."
+      },
+      {
+        "table": "AFTER Dining table 06 48x30",
+        "floor_plate_width_inches": 14,
+        "source_width_inches": 16,
+        "reason": "Half-seat tuck clears front chair feet; no chair scaling or table-center/rotation change."
+      },
+      {
+        "table": "AFTER Dining table 07 48x30",
+        "floor_plate_width_inches": 14,
+        "source_width_inches": 16,
+        "reason": "Half-seat tuck clears front chair feet; no chair scaling or table-center/rotation change."
+      }
+    ],
+    "seating": {
+      "tables": 6,
+      "chairs": 20,
+      "anchor": {
+        "name": "AFTER Dining table 02 48x30",
+        "center": [
+          4.300000190734863,
+          -5.139999866485596,
+          0.3974750339984894
+        ],
+        "matrix": [
+          [
+            -4.371138828673793e-08,
+            -1.0,
+            0.0,
+            4.300000190734863
+          ],
+          [
+            1.0,
+            -4.371138828673793e-08,
+            0.0,
+            -5.139999866485596
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.026000000536441803
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      },
+      "anchor_unchanged": true,
+      "pre_tuck_back_contacts": [
+        {
+          "previous": "AFTER Dining table 02 48x30",
+          "next": "AFTER Dining table 03 48x30",
+          "shift_inches": -23.75371812835453,
+          "back_contact_gap_inches": 0.0
+        },
+        {
+          "previous": "AFTER Dining table 03 48x30",
+          "next": "AFTER Dining table 04 48x30",
+          "shift_inches": -47.50743625670906,
+          "back_contact_gap_inches": 0.0
+        },
+        {
+          "previous": "AFTER Dining table 04 48x30",
+          "next": "AFTER Dining table 05 48x30",
+          "shift_inches": -71.26117315818006,
+          "back_contact_gap_inches": 0.0
+        },
+        {
+          "previous": "AFTER Dining table 05 48x30",
+          "next": "AFTER Dining table 06 48x30",
+          "shift_inches": -95.01491005965106,
+          "back_contact_gap_inches": 0.0
+        },
+        {
+          "previous": "AFTER Dining table 06 48x30",
+          "next": "AFTER Dining table 07 48x30",
+          "shift_inches": -118.76864696112206,
+          "back_contact_gap_inches": 0.0
+        }
+      ],
+      "tuck": [
+        {
+          "chair": "AFTER Black four leg chair 02 -1",
+          "table": "AFTER Dining table 02 48x30",
+          "seat_depth_inches": 16.49999243067944,
+          "seat_overlap_inches": 8.24999621533972,
+          "fraction": 0.5,
+          "tuck_translation_inches": 10.249999564463698
+        },
+        {
+          "chair": "AFTER Black four leg chair 02 -1 second",
+          "table": "AFTER Dining table 02 48x30",
+          "seat_depth_inches": 16.49999243067944,
+          "seat_overlap_inches": 8.24999621533972,
+          "fraction": 0.5,
+          "tuck_translation_inches": 10.249999564463698
+        },
+        {
+          "chair": "AFTER Black four leg chair 02 1",
+          "table": "AFTER Dining table 02 48x30",
+          "seat_depth_inches": 16.49999243067944,
+          "seat_overlap_inches": 8.24999621533972,
+          "fraction": 0.5,
+          "tuck_translation_inches": 10.249990177905467
+        },
+        {
+          "chair": "AFTER Black four leg chair 02 1 second",
+          "table": "AFTER Dining table 02 48x30",
+          "seat_depth_inches": 16.49999243067944,
+          "seat_overlap_inches": 8.24999621533972,
+          "fraction": 0.5,
+          "tuck_translation_inches": 10.249990177905467
+        },
+        {
+          "chair": "AFTER Black four leg chair 03 -1",
+          "table": "AFTER Dining table 03 48x30",
+          "seat_depth_inches": 16.49999243067944,
+          "seat_overlap_inches": 8.24999621533972,
+          "fraction": 0.5,
+          "tuck_translation_inches": 10.249990177905467
+        },
+        {
+          "chair": "AFTER Black four leg chair 03 -1 second",
+          "table": "AFTER Dining table 03 48x30",
+          "seat_depth_inches": 16.49999243067944,
+          "seat_overlap_inches": 8.24999621533972,
+          "fraction": 0.5,
+          "tuck_translation_inches": 10.249990177905467
+        },
+        {
+          "chair": "AFTER Black four leg chair 03 1",
+          "table": "AFTER Dining table 03 48x30",
+          "seat_depth_inches": 16.49999243067944,
+          "seat_overlap_inches": 8.24999621533972,
+          "fraction": 0.5,
+          "tuck_translation_inches": 10.249990177905467
+        },
+        {
+          "chair": "AFTER Black four leg chair 03 1 second",
+          "table": "AFTER Dining table 03 48x30",
+          "seat_depth_inches": 16.49999243067944,
+          "seat_overlap_inches": 8.24999621533972,
+          "fraction": 0.5,
+          "tuck_translation_inches": 10.249990177905467
+        },
+        {
+          "chair": "AFTER Black four leg chair 04 -1",
+          "table": "AFTER Dining table 04 48x30",
+          "seat_depth_inches": 16.49999243067944,
+          "seat_overlap_inches": 8.24999621533972,
+          "fraction": 0.5,
+          "tuck_translation_inches": 10.249990177905467
+        },
+        {
+          "chair": "AFTER Black four leg chair 04 -1 second",
+          "table": "AFTER Dining table 04 48x30",
+          "seat_depth_inches": 16.49999243067944,
+          "seat_overlap_inches": 8.24999621533972,
+          "fraction": 0.5,
+          "tuck_translation_inches": 10.249990177905467
+        },
+        {
+          "chair": "AFTER Black four leg chair 04 1",
+          "table": "AFTER Dining table 04 48x30",
+          "seat_depth_inches": 16.49999243067944,
+          "seat_overlap_inches": 8.24999621533972,
+          "fraction": 0.5,
+          "tuck_translation_inches": 10.249971404789001
+        },
+        {
+          "chair": "AFTER Black four leg chair 04 1 second",
+          "table": "AFTER Dining table 04 48x30",
+          "seat_depth_inches": 16.49999243067944,
+          "seat_overlap_inches": 8.24999621533972,
+          "fraction": 0.5,
+          "tuck_translation_inches": 10.249971404789001
+        },
+        {
+          "chair": "AFTER Black four leg chair 05 0",
+          "table": "AFTER Dining table 05 48x30",
+          "seat_depth_inches": 16.49999243067944,
+          "seat_overlap_inches": 8.24999621533972,
+          "fraction": 0.5,
+          "tuck_translation_inches": 10.249971404789001
+        },
+        {
+          "chair": "AFTER Black four leg chair 05 1",
+          "table": "AFTER Dining table 05 48x30",
+          "seat_depth_inches": 16.49999243067944,
+          "seat_overlap_inches": 8.24999621533972,
+          "fraction": 0.5,
+          "tuck_translation_inches": 10.249971404789001
+        },
+        {
+          "chair": "AFTER Black four leg chair 05 2",
+          "table": "AFTER Dining table 05 48x30",
+          "seat_depth_inches": 16.49999243067944,
+          "seat_overlap_inches": 8.24999621533972,
+          "fraction": 0.5,
+          "tuck_translation_inches": 10.249971404789001
+        },
+        {
+          "chair": "AFTER Black four leg chair 05 3",
+          "table": "AFTER Dining table 05 48x30",
+          "seat_depth_inches": 16.49999243067944,
+          "seat_overlap_inches": 8.24999621533972,
+          "fraction": 0.5,
+          "tuck_translation_inches": 10.249971404789001
+        },
+        {
+          "chair": "AFTER Black four leg chair 06 0",
+          "table": "AFTER Dining table 06 48x30",
+          "seat_depth_inches": 16.49999243067944,
+          "seat_overlap_inches": 8.24999621533972,
+          "fraction": 0.5,
+          "tuck_translation_inches": 10.249971404789001
+        },
+        {
+          "chair": "AFTER Black four leg chair 06 2",
+          "table": "AFTER Dining table 06 48x30",
+          "seat_depth_inches": 16.49999243067944,
+          "seat_overlap_inches": 8.24999621533972,
+          "fraction": 0.5,
+          "tuck_translation_inches": 10.249971404789001
+        },
+        {
+          "chair": "AFTER Black four leg chair 07 0",
+          "table": "AFTER Dining table 07 48x30",
+          "seat_depth_inches": 16.49999243067944,
+          "seat_overlap_inches": 8.24999621533972,
+          "fraction": 0.5,
+          "tuck_translation_inches": 10.249971404789001
+        },
+        {
+          "chair": "AFTER Black four leg chair 07 2",
+          "table": "AFTER Dining table 07 48x30",
+          "seat_depth_inches": 16.49999243067944,
+          "seat_overlap_inches": 8.24999621533972,
+          "fraction": 0.5,
+          "tuck_translation_inches": 10.25000895102193
+        }
+      ],
+      "table_bounds": [
+        {
+          "min": [
+            3.9190001487731934,
+            -5.749599933624268,
+            0.026000000536441803
+          ],
+          "max": [
+            4.681000232696533,
+            -4.530399799346924,
+            0.7689500451087952
+          ],
+          "inches": [
+            30.000003814697266,
+            48.000003814697266,
+            29.250001907348633
+          ]
+        },
+        {
+          "min": [
+            5.615655422210693,
+            -5.749599933624268,
+            0.026000000536441803
+          ],
+          "max": [
+            6.377655506134033,
+            -4.530399799346924,
+            0.7689500451087952
+          ],
+          "inches": [
+            30.000003814697266,
+            48.000003814697266,
+            29.250001907348633
+          ]
+        },
+        {
+          "min": [
+            7.312310695648193,
+            -5.749599933624268,
+            0.026000000536441803
+          ],
+          "max": [
+            8.074311256408691,
+            -4.530399799346924,
+            0.7689500451087952
+          ],
+          "inches": [
+            30.000022888183594,
+            48.000003814697266,
+            29.250001907348633
+          ]
+        },
+        {
+          "min": [
+            9.008965492248535,
+            -5.749599933624268,
+            0.026000000536441803
+          ],
+          "max": [
+            9.770966529846191,
+            -4.530399799346924,
+            0.7689500451087952
+          ],
+          "inches": [
+            30.000041961669922,
+            48.000003814697266,
+            29.250001907348633
+          ]
+        },
+        {
+          "min": [
+            10.705620765686035,
+            -5.749599933624268,
+            0.026000000536441803
+          ],
+          "max": [
+            11.467621803283691,
+            -5.139999866485596,
+            0.7689500451087952
+          ],
+          "inches": [
+            30.000041961669922,
+            24.000001907348633,
+            29.250001907348633
+          ]
+        },
+        {
+          "min": [
+            12.402276039123535,
+            -5.749600410461426,
+            0.026000000536441803
+          ],
+          "max": [
+            13.164276123046875,
+            -5.139999866485596,
+            0.7689500451087952
+          ],
+          "inches": [
+            30.000003814697266,
+            24.00002098083496,
+            29.250001907348633
+          ]
+        }
+      ],
+      "table_centers": [
+        [
+          4.300000190734863,
+          -5.139999866485596,
+          0.3974750339984894
+        ],
+        [
+          5.996655464172363,
+          -5.139999866485596,
+          0.3974750339984894
+        ],
+        [
+          7.693310737609863,
+          -5.139999866485596,
+          0.3974750339984894
+        ],
+        [
+          9.389966011047363,
+          -5.139999866485596,
+          0.3974750339984894
+        ],
+        [
+          11.086621284484863,
+          -5.444799900054932,
+          0.3974750339984894
+        ],
+        [
+          12.783275604248047,
+          -5.44480037689209,
+          0.3974750339984894
+        ]
+      ],
+      "definition": "Half of actual padded-seat fore-aft mesh depth overlaps tabletop plan; backrest and overall chair envelope are excluded. Pre-tuck packing uses back/upright mesh outer X extents."
+    },
+    "line": {
+      "before": {
+        "AFTER Stainless table 60x30 oven and Nemco": {
+          "min": [
+            3.510197877883911,
+            -2.9174764156341553,
+            0.0
+          ],
+          "max": [
+            6.107348442077637,
+            -2.155475378036499,
+            0.9017000198364258
+          ],
+          "inches": [
+            102.2500228881836,
+            30.000041961669922,
+            35.5
+          ]
+        },
+        "AFTER Cold prep well": {
+          "min": [
+            6.107348442077637,
+            -2.9174764156341553,
+            0.0
+          ],
+          "max": [
+            7.637698173522949,
+            -2.1300761699676514,
+            1.0763249397277832
+          ],
+          "inches": [
+            60.2499885559082,
+            31.000009536743164,
+            42.374996185302734
+          ]
+        },
+        "AFTER Stainless table 12x30 dip well": {
+          "min": [
+            7.637698173522949,
+            -2.9174764156341553,
+            0.0
+          ],
+          "max": [
+            7.942498207092285,
+            -2.155475378036499,
+            0.9017000198364258
+          ],
+          "inches": [
+            12.000000953674316,
+            30.000041961669922,
+            35.5
+          ]
+        },
+        "AFTER Steam well": {
+          "min": [
+            7.942498207092285,
+            -3.1211023330688477,
+            0.0
+          ],
+          "max": [
+            8.755297660827637,
+            -2.308302402496338,
+            0.8636000156402588
+          ],
+          "inches": [
+            31.99997901916504,
+            31.999998092651367,
+            34.0
+          ]
+        },
+        "AFTER Lincoln V2500 1353 QS oven": {
+          "min": [
+            5.208823204040527,
+            -3.0048537254333496,
+            0.9017000198364258
+          ],
+          "max": [
+            6.107348442077637,
+            -2.211103677749634,
+            1.3589000701904297
+          ],
+          "inches": [
+            35.3750114440918,
+            31.250001907348633,
+            18.000001907348633
+          ]
+        },
+        "AFTER Nemco 9020 chiller": {
+          "min": [
+            4.218223571777344,
+            -2.9111263751983643,
+            0.9017000198364258
+          ],
+          "max": [
+            4.5992231369018555,
+            -2.6761763095855713,
+            1.2001500129699707
+          ],
+          "inches": [
+            14.999982833862305,
+            9.25000286102295,
+            11.75
+          ]
+        },
+        "AFTER Dip well": {
+          "min": [
+            7.718660354614258,
+            -2.541888475418091,
+            0.8173239827156067
+          ],
+          "max": [
+            7.861536026000977,
+            -2.2910635471343994,
+            0.9633740186691284
+          ],
+          "inches": [
+            5.625026702880859,
+            9.87499713897705,
+            5.750001430511475
+          ]
+        }
+      },
+      "after": {
+        "AFTER Stainless table 60x30 oven and Nemco": {
+          "min": [
+            3.510197877883911,
+            -3.1572537422180176,
+            0.0
+          ],
+          "max": [
+            6.107348442077637,
+            -2.155475378036499,
+            0.9017000198364258
+          ],
+          "inches": [
+            102.2500228881836,
+            39.440093994140625,
+            35.5
+          ]
+        },
+        "AFTER Cold prep well": {
+          "min": [
+            6.107348442077637,
+            -3.0556538105010986,
+            0.0
+          ],
+          "max": [
+            7.637698173522949,
+            -2.2682535648345947,
+            1.0763249397277832
+          ],
+          "inches": [
+            60.2499885559082,
+            31.000009536743164,
+            42.374996185302734
+          ]
+        },
+        "AFTER Stainless table 12x30 dip well": {
+          "min": [
+            7.637698173522949,
+            -3.1572537422180176,
+            0.0
+          ],
+          "max": [
+            7.942498207092285,
+            -2.3952527046203613,
+            0.9017000198364258
+          ],
+          "inches": [
+            12.000000953674316,
+            30.000041961669922,
+            35.5
+          ]
+        },
+        "AFTER Steam well": {
+          "min": [
+            7.942498207092285,
+            -3.1572537422180176,
+            0.0
+          ],
+          "max": [
+            8.755297660827637,
+            -2.344453811645508,
+            0.8636000156402588
+          ],
+          "inches": [
+            31.99997901916504,
+            31.999998092651367,
+            34.0
+          ]
+        },
+        "AFTER Lincoln V2500 1353 QS oven": {
+          "min": [
+            5.208823204040527,
+            -3.0048537254333496,
+            0.9017000198364258
+          ],
+          "max": [
+            6.107348442077637,
+            -2.211103677749634,
+            1.3589000701904297
+          ],
+          "inches": [
+            35.3750114440918,
+            31.250001907348633,
+            18.000001907348633
+          ]
+        },
+        "AFTER Nemco 9020 chiller": {
+          "min": [
+            4.218223571777344,
+            -2.9111263751983643,
+            0.9017000198364258
+          ],
+          "max": [
+            4.5992231369018555,
+            -2.6761763095855713,
+            1.2001500129699707
+          ],
+          "inches": [
+            14.999982833862305,
+            9.25000286102295,
+            11.75
+          ]
+        },
+        "AFTER Dip well": {
+          "min": [
+            7.718660354614258,
+            -2.781665802001953,
+            0.8173239827156067
+          ],
+          "max": [
+            7.861536026000977,
+            -2.5308408737182617,
+            0.9633740186691284
+          ],
+          "inches": [
+            5.625026702880859,
+            9.87499713897705,
+            5.750001430511475
+          ]
+        }
+      },
+      "wall_interior_y_m": -3.1572537422180176,
+      "rear_gaps_inches": {
+        "AFTER Stainless table 60x30 oven and Nemco": 0.0,
+        "AFTER Cold prep well": 3.9999973116897225,
+        "AFTER Stainless table 12x30 dip well": 0.0,
+        "AFTER Steam well": 0.0,
+        "AFTER Lincoln V2500 1353 QS oven": 6.0000006608137,
+        "AFTER Nemco 9020 chiller": 9.690053819671391
+      },
+      "shared_table_shift_inches": 0.0,
+      "shared_table_depth_inches": 39.440093078012545,
+      "flush_table_depth_needed_preserving_current_front_edge_inches": 39.440093078012545,
+      "source_table_depth_inches": 30,
+      "support_depth_extension_inches": 9.440052227711115,
+      "support_x_gaps_inches": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "manufacturer_constraints": [
+        "Nemco9020 manual requires1in behind unit.",
+        "Avantco APT/SCL2 manual requires3in around vented panels and recommends4in behind; brackets prevent wall contact.",
+        "Lincoln6in combustible allowance retained because fixed pony construction combustibility is not verified. Oven already at6in."
+      ],
+      "flush_supports_satisfied": true,
+      "appliance_wall_exception": "Cold prep retains4in rear air space; oven/Nemco pair retains v005 fore-aft relation; oven6in to unverified-combustibility pony. Zero gap would contradict manufacturer constraints."
+    },
+    "shelf_retention": {
+      "original_sink_right_row": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "removed": [
+        1,
+        2,
+        3
+      ],
+      "retained_same_row": [
+        4
+      ],
+      "elsewhere_preserved": [
+        5,
+        6,
+        7
+      ],
+      "remaining_total": 4
+    },
+    "station": {
+      "source_roots": [
+        "Front_AG307_01",
+        "Front_DIC20DC_01",
+        "Front_DIC20DC_02",
+        "Front_DIC20DC_03",
+        "Front_DIC20DC_04",
+        "Front_DIC20DC_05",
+        "Wall_Yooyist_01",
+        "Wall_DewellHook_01",
+        "Wall_DewellHook_02"
+      ],
+      "root_bounds": {
+        "AFTER Burner station 00 Front_AG307_01": {
+          "min": [
+            14.050000190734863,
+            -0.7619993090629578,
+            0.0
+          ],
+          "max": [
+            16.1835994720459,
+            1.2395438488965738e-06,
+            0.9017000198364258
+          ],
+          "inches": [
+            83.99996948242188,
+            30.000022888183594,
+            35.5
+          ]
+        },
+        "AFTER Burner station 01 Front_DIC20DC_01": {
+          "min": [
+            14.147632598876953,
+            -0.5768573880195618,
+            0.9017000198364258
+          ],
+          "max": [
+            14.457195281982422,
+            -0.18514080345630646,
+            0.9667875170707703
+          ],
+          "inches": [
+            12.187507629394531,
+            15.421913146972656,
+            2.5625
+          ]
+        },
+        "AFTER Burner station 02 Front_DIC20DC_02": {
+          "min": [
+            14.554825782775879,
+            -0.5768573880195618,
+            0.9017000198364258
+          ],
+          "max": [
+            14.864388465881348,
+            -0.18514077365398407,
+            0.9667875170707703
+          ],
+          "inches": [
+            12.187507629394531,
+            15.421913146972656,
+            2.5625
+          ]
+        },
+        "AFTER Burner station 03 Front_DIC20DC_03": {
+          "min": [
+            14.962018966674805,
+            -0.576857328414917,
+            0.9017000198364258
+          ],
+          "max": [
+            15.271581649780273,
+            -0.18514074385166168,
+            0.9667875170707703
+          ],
+          "inches": [
+            12.187507629394531,
+            15.421913146972656,
+            2.5625
+          ]
+        },
+        "AFTER Burner station 04 Front_DIC20DC_04": {
+          "min": [
+            15.369213104248047,
+            -0.576857328414917,
+            0.9017000198364258
+          ],
+          "max": [
+            15.678775787353516,
+            -0.1851407140493393,
+            0.9667875170707703
+          ],
+          "inches": [
+            12.187507629394531,
+            15.421913146972656,
+            2.5625
+          ]
+        },
+        "AFTER Burner station 05 Front_DIC20DC_05": {
+          "min": [
+            15.776407241821289,
+            -0.5768572688102722,
+            0.9017000198364258
+          ],
+          "max": [
+            16.085969924926758,
+            -0.1851406842470169,
+            0.9667875170707703
+          ],
+          "inches": [
+            12.187507629394531,
+            15.421913146972656,
+            2.5625
+          ]
+        },
+        "AFTER Burner station 06 Wall_Yooyist_01": {
+          "min": [
+            15.25562858581543,
+            -0.03505108505487442,
+            1.4912974834442139
+          ],
+          "max": [
+            15.385168075561523,
+            1.0510711945244111e-06,
+            1.6614775657653809
+          ],
+          "inches": [
+            5.099979877471924,
+            1.3800053596496582,
+            6.700003147125244
+          ]
+        },
+        "AFTER Burner station 07 Wall_DewellHook_01": {
+          "min": [
+            15.917688369750977,
+            -0.299998939037323,
+            1.3713874816894531
+          ],
+          "max": [
+            15.94468879699707,
+            1.03636580206512e-06,
+            1.6213874816894531
+          ],
+          "inches": [
+            1.0630089044570923,
+            11.811022758483887,
+            9.842519760131836
+          ]
+        },
+        "AFTER Burner station 08 Wall_DewellHook_02": {
+          "min": [
+            15.510494232177734,
+            -0.2999989986419678,
+            1.3713874816894531
+          ],
+          "max": [
+            15.537494659423828,
+            1.0056321571028093e-06,
+            1.6213874816894531
+          ],
+          "inches": [
+            1.0630089044570923,
+            11.811023712158203,
+            9.842519760131836
+          ]
+        }
+      },
+      "burners": 5,
+      "timer": 1,
+      "hooks": 2,
+      "hanging_items": "Exact source spatial inventory contains two bare brackets and timer, no hanging pots/utensils. No accessory invented.",
+      "working_front": "-Y",
+      "table_native_inches": [
+        84,
+        30,
+        35.5
+      ]
+    },
+    "menu_boards_remaining": 0,
+    "chair_table_mesh_intersections": [],
+    "dining_base_actual_bounds": {
+      "AFTER Dining table 02 48x30": [
+        {
+          "min": [
+            4.122200012207031,
+            -5.495599746704102,
+            0.03361999988555908
+          ],
+          "max": [
+            4.477799892425537,
+            -4.78439998626709,
+            0.04123999923467636
+          ],
+          "inches": [
+            13.999995231628418,
+            27.999990463256836,
+            0.29999998211860657
+          ]
+        }
+      ],
+      "AFTER Dining table 03 48x30": [
+        {
+          "min": [
+            5.818855285644531,
+            -5.495599746704102,
+            0.03361999988555908
+          ],
+          "max": [
+            6.174455165863037,
+            -4.78439998626709,
+            0.04123999923467636
+          ],
+          "inches": [
+            13.999995231628418,
+            27.999990463256836,
+            0.29999998211860657
+          ]
+        }
+      ],
+      "AFTER Dining table 04 48x30": [
+        {
+          "min": [
+            7.515510559082031,
+            -5.495599746704102,
+            0.03361999988555908
+          ],
+          "max": [
+            7.871110916137695,
+            -4.78439998626709,
+            0.04123999923467636
+          ],
+          "inches": [
+            14.000014305114746,
+            27.999990463256836,
+            0.29999998211860657
+          ]
+        }
+      ],
+      "AFTER Dining table 05 48x30": [
+        {
+          "min": [
+            9.212165832519531,
+            -5.495599746704102,
+            0.03361999988555908
+          ],
+          "max": [
+            9.567766189575195,
+            -4.78439998626709,
+            0.04123999923467636
+          ],
+          "inches": [
+            14.000014305114746,
+            27.999990463256836,
+            0.29999998211860657
+          ]
+        }
+      ],
+      "AFTER Dining table 06 48x30": [
+        {
+          "min": [
+            10.908821105957031,
+            -5.6479997634887695,
+            0.03361999988555908
+          ],
+          "max": [
+            11.264421463012695,
+            -5.241600036621094,
+            0.04123999923467636
+          ],
+          "inches": [
+            14.000014305114746,
+            15.99998950958252,
+            0.29999998211860657
+          ]
+        }
+      ],
+      "AFTER Dining table 07 48x30": [
+        {
+          "min": [
+            12.605476379394531,
+            -5.648000717163086,
+            0.03361999988555908
+          ],
+          "max": [
+            12.961076736450195,
+            -5.241600513458252,
+            0.04123999923467636
+          ],
+          "inches": [
+            14.000014305114746,
+            16.00000762939453,
+            0.29999998211860657
+          ]
+        }
+      ]
+    },
+    "architecture_mesh_intersections": [],
+    "station_retained_mesh_intersections": [],
+    "appliance_foot_support": [
+      {
+        "foot": "AFTER Oven | Foot",
+        "corners_supported": 4
+      },
+      {
+        "foot": "AFTER Oven | Foot.001",
+        "corners_supported": 4
+      },
+      {
+        "foot": "AFTER Oven | Foot.002",
+        "corners_supported": 4
+      },
+      {
+        "foot": "AFTER Oven | Foot.003",
+        "corners_supported": 4
+      },
+      {
+        "foot": "AFTER Nemco 9020 chiller | Qualitative rubber foot",
+        "corners_supported": 4
+      },
+      {
+        "foot": "AFTER Nemco 9020 chiller | Qualitative rubber foot.001",
+        "corners_supported": 4
+      },
+      {
+        "foot": "AFTER Nemco 9020 chiller | Qualitative rubber foot.002",
+        "corners_supported": 4
+      },
+      {
+        "foot": "AFTER Nemco 9020 chiller | Qualitative rubber foot.003",
+        "corners_supported": 4
+      }
+    ],
+    "routes": {
+      "front_aisle_inches": 50.05117320263479,
+      "rear_normal_table_pinch_inches": 26.29920469869779,
+      "rear_two_seater_route_inches": 50.29920734195259,
+      "last_furniture_x_m": 13.373826026916504,
+      "first_bathroom_door_start_x_m": 14.92695,
+      "burner_to_opposite_rack_inches": 43.61985001977035,
+      "source": "Static tucked envelopes and fixed partition faces, not occupied-seat or door-swing certification."
+    },
+    "removed_inventory": [
+      {
+        "root": "AFTER Dining table 01 48x30",
+        "reason": "Entire dining set closest to front door",
+        "bounds": {
+          "min": [
+            1.61899995803833,
+            -5.749599933624268,
+            0.026000000536441803
+          ],
+          "max": [
+            2.38100004196167,
+            -4.530399799346924,
+            0.7689500451087952
+          ],
+          "inches": [
+            30.000003814697266,
+            48.000003814697266,
+            29.250001907348633
+          ]
+        },
+        "objects": [
+          "AFTER Dining table 01 48x30",
+          "AFTER Dining table 01 48x30 | Base floor plate",
+          "AFTER Dining table 01 48x30 | Floor glide",
+          "AFTER Dining table 01 48x30 | Floor glide.001",
+          "AFTER Dining table 01 48x30 | Floor glide.002",
+          "AFTER Dining table 01 48x30 | Floor glide.003",
+          "AFTER Dining table 01 48x30 | Natural solid beech top 48x30x1.2",
+          "AFTER Dining table 01 48x30 | Twin upright one rectangular ",
+          "AFTER Dining table 01 48x30 | Twin upright one rectangular .001",
+          "AFTER Dining table 01 48x30 | Twin upright one rectangular .002",
+          "AFTER Dining table 01 48x30 | Twin upright one rectangular .003",
+          "AFTER Dining table 01 48x30 | Twin upright one rectangular b",
+          "AFTER Dining table 01 48x30 | Twin upright one rectangular ba",
+          "AFTER Dining table 01 48x30 | Twin upright one rectangular bas",
+          "AFTER Dining table 01 48x30 | Twin upright one rectangular base",
+          "AFTER Dining table 01 48x30 | Upper attachment plate",
+          "AFTER Dining table 01 48x30 | Upper attachment plate.001"
+        ]
+      },
+      {
+        "root": "AFTER Black four leg chair 01 -1",
+        "reason": "Entire dining set closest to front door",
+        "bounds": {
+          "min": [
+            1.1490999460220337,
+            -5.651175022125244,
+            0.026000000536441803
+          ],
+          "max": [
+            1.5681999921798706,
+            -5.238424777984619,
+            0.8261000514030457
+          ],
+          "inches": [
+            16.500001907348633,
+            16.250009536743164,
+            31.500001907348633
+          ]
+        },
+        "objects": [
+          "AFTER Black four leg chair 01 -1",
+          "AFTER Black four leg chair 01 -1 | Front apron",
+          "AFTER Black four leg chair 01 -1 | Front leg - qualitative pro",
+          "AFTER Black four leg chair 01 -1 | Front leg - qualitative prof",
+          "AFTER Black four leg chair 01 -1 | Illustrative floor glide",
+          "AFTER Black four leg chair 01 -1 | Illustrative floor glide.001",
+          "AFTER Black four leg chair 01 -1 | Illustrative floor glide.002",
+          "AFTER Black four leg chair 01 -1 | Illustrative floor glide.003",
+          "AFTER Black four leg chair 01 -1 | Ladder back slat - illust",
+          "AFTER Black four leg chair 01 -1 | Ladder back slat - illustr",
+          "AFTER Black four leg chair 01 -1 | Ladder back slat - illustra",
+          "AFTER Black four leg chair 01 -1 | Ladder back slat - illustrat",
+          "AFTER Black four leg chair 01 -1 | Padded seat - documented 16.",
+          "AFTER Black four leg chair 01 -1 | Rear upright - qualitative ",
+          "AFTER Black four leg chair 01 -1 | Rear upright - qualitative b",
+          "AFTER Black four leg chair 01 -1 | Splayed rear lower leg - qu",
+          "AFTER Black four leg chair 01 -1 | Splayed rear lower leg - qua",
+          "AFTER Black four leg chair 01 -1 | Support hoop - illustrative",
+          "AFTER Black four leg chair 01 -1 | Top upright cap",
+          "AFTER Black four leg chair 01 -1 | Top upright cap.001",
+          "AFTER Black four leg chair 01 -1 | Underseat side support",
+          "AFTER Black four leg chair 01 -1 | Underseat side support.001"
+        ]
+      },
+      {
+        "root": "AFTER Black four leg chair 01 -1 second",
+        "reason": "Entire dining set closest to front door",
+        "bounds": {
+          "min": [
+            1.1490999460220337,
+            -5.041574954986572,
+            0.026000000536441803
+          ],
+          "max": [
+            1.5681999921798706,
+            -4.628824710845947,
+            0.8261000514030457
+          ],
+          "inches": [
+            16.500001907348633,
+            16.250009536743164,
+            31.500001907348633
+          ]
+        },
+        "objects": [
+          "AFTER Black four leg chair 01 -1 second",
+          "AFTER Black four leg chair 01 -1 second | Front apron",
+          "AFTER Black four leg chair 01 -1 second | Front leg - qualitat",
+          "AFTER Black four leg chair 01 -1 second | Front leg - qualitati",
+          "AFTER Black four leg chair 01 -1 second | Illustrative floor",
+          "AFTER Black four leg chair 01 -1 second | Illustrative floor ",
+          "AFTER Black four leg chair 01 -1 second | Illustrative floor g",
+          "AFTER Black four leg chair 01 -1 second | Illustrative floor gl",
+          "AFTER Black four leg chair 01 -1 second | Ladder back slat -",
+          "AFTER Black four leg chair 01 -1 second | Ladder back slat - ",
+          "AFTER Black four leg chair 01 -1 second | Ladder back slat - i",
+          "AFTER Black four leg chair 01 -1 second | Ladder back slat - il",
+          "AFTER Black four leg chair 01 -1 second | Padded seat - documen",
+          "AFTER Black four leg chair 01 -1 second | Rear upright - quali",
+          "AFTER Black four leg chair 01 -1 second | Rear upright - qualit",
+          "AFTER Black four leg chair 01 -1 second | Splayed rear lower l",
+          "AFTER Black four leg chair 01 -1 second | Splayed rear lower le",
+          "AFTER Black four leg chair 01 -1 second | Support hoop - illust",
+          "AFTER Black four leg chair 01 -1 second | Top upright cap",
+          "AFTER Black four leg chair 01 -1 second | Top upright cap.001",
+          "AFTER Black four leg chair 01 -1 second | Underseat side suppo",
+          "AFTER Black four leg chair 01 -1 second | Underseat side suppor"
+        ]
+      },
+      {
+        "root": "AFTER Black four leg chair 01 1",
+        "reason": "Entire dining set closest to front door",
+        "bounds": {
+          "min": [
+            2.431800127029419,
+            -5.651175022125244,
+            0.026000000536441803
+          ],
+          "max": [
+            2.8508999347686768,
+            -5.238424777984619,
+            0.8261000514030457
+          ],
+          "inches": [
+            16.49999237060547,
+            16.250009536743164,
+            31.500001907348633
+          ]
+        },
+        "objects": [
+          "AFTER Black four leg chair 01 1",
+          "AFTER Black four leg chair 01 1 | Front apron",
+          "AFTER Black four leg chair 01 1 | Front leg - qualitative prof",
+          "AFTER Black four leg chair 01 1 | Front leg - qualitative profi",
+          "AFTER Black four leg chair 01 1 | Illustrative floor glide",
+          "AFTER Black four leg chair 01 1 | Illustrative floor glide.001",
+          "AFTER Black four leg chair 01 1 | Illustrative floor glide.002",
+          "AFTER Black four leg chair 01 1 | Illustrative floor glide.003",
+          "AFTER Black four leg chair 01 1 | Ladder back slat - illustr",
+          "AFTER Black four leg chair 01 1 | Ladder back slat - illustra",
+          "AFTER Black four leg chair 01 1 | Ladder back slat - illustrat",
+          "AFTER Black four leg chair 01 1 | Ladder back slat - illustrati",
+          "AFTER Black four leg chair 01 1 | Padded seat - documented 16.2",
+          "AFTER Black four leg chair 01 1 | Rear upright - qualitative b",
+          "AFTER Black four leg chair 01 1 | Rear upright - qualitative ba",
+          "AFTER Black four leg chair 01 1 | Splayed rear lower leg - qua",
+          "AFTER Black four leg chair 01 1 | Splayed rear lower leg - qual",
+          "AFTER Black four leg chair 01 1 | Support hoop - illustrative",
+          "AFTER Black four leg chair 01 1 | Top upright cap",
+          "AFTER Black four leg chair 01 1 | Top upright cap.001",
+          "AFTER Black four leg chair 01 1 | Underseat side support",
+          "AFTER Black four leg chair 01 1 | Underseat side support.001"
+        ]
+      },
+      {
+        "root": "AFTER Black four leg chair 01 1 second",
+        "reason": "Entire dining set closest to front door",
+        "bounds": {
+          "min": [
+            2.431800127029419,
+            -5.041574954986572,
+            0.026000000536441803
+          ],
+          "max": [
+            2.8508999347686768,
+            -4.628824710845947,
+            0.8261000514030457
+          ],
+          "inches": [
+            16.49999237060547,
+            16.250009536743164,
+            31.500001907348633
+          ]
+        },
+        "objects": [
+          "AFTER Black four leg chair 01 1 second",
+          "AFTER Black four leg chair 01 1 second | Front apron",
+          "AFTER Black four leg chair 01 1 second | Front leg - qualitati",
+          "AFTER Black four leg chair 01 1 second | Front leg - qualitativ",
+          "AFTER Black four leg chair 01 1 second | Illustrative floor ",
+          "AFTER Black four leg chair 01 1 second | Illustrative floor g",
+          "AFTER Black four leg chair 01 1 second | Illustrative floor gl",
+          "AFTER Black four leg chair 01 1 second | Illustrative floor gli",
+          "AFTER Black four leg chair 01 1 second | Ladder back slat - ",
+          "AFTER Black four leg chair 01 1 second | Ladder back slat - i",
+          "AFTER Black four leg chair 01 1 second | Ladder back slat - il",
+          "AFTER Black four leg chair 01 1 second | Ladder back slat - ill",
+          "AFTER Black four leg chair 01 1 second | Padded seat - document",
+          "AFTER Black four leg chair 01 1 second | Rear upright - qualit",
+          "AFTER Black four leg chair 01 1 second | Rear upright - qualita",
+          "AFTER Black four leg chair 01 1 second | Splayed rear lower le",
+          "AFTER Black four leg chair 01 1 second | Splayed rear lower leg",
+          "AFTER Black four leg chair 01 1 second | Support hoop - illustr",
+          "AFTER Black four leg chair 01 1 second | Top upright cap",
+          "AFTER Black four leg chair 01 1 second | Top upright cap.001",
+          "AFTER Black four leg chair 01 1 second | Underseat side suppor",
+          "AFTER Black four leg chair 01 1 second | Underseat side support"
+        ]
+      },
+      {
+        "root": "AFTER Black four leg chair 06 1",
+        "reason": "Two-seater: remove aisle-side opposing chair pair",
+        "bounds": {
+          "min": [
+            12.649100303649902,
+            -5.041574954986572,
+            0.026000000536441803
+          ],
+          "max": [
+            13.06820011138916,
+            -4.628824710845947,
+            0.8261000514030457
+          ],
+          "inches": [
+            16.49999237060547,
+            16.250009536743164,
+            31.500001907348633
+          ]
+        },
+        "objects": [
+          "AFTER Black four leg chair 06 1",
+          "AFTER Black four leg chair 06 1 | AFTER Black four leg chai",
+          "AFTER Black four leg chair 06 1 | AFTER Black four leg chai.001",
+          "AFTER Black four leg chair 06 1 | AFTER Black four leg chai.002",
+          "AFTER Black four leg chair 06 1 | AFTER Black four leg chai.003",
+          "AFTER Black four leg chair 06 1 | AFTER Black four leg chai.004",
+          "AFTER Black four leg chair 06 1 | AFTER Black four leg chai.005",
+          "AFTER Black four leg chair 06 1 | AFTER Black four leg chai.006",
+          "AFTER Black four leg chair 06 1 | AFTER Black four leg chai.007",
+          "AFTER Black four leg chair 06 1 | AFTER Black four leg chai.008",
+          "AFTER Black four leg chair 06 1 | AFTER Black four leg chai.009",
+          "AFTER Black four leg chair 06 1 | AFTER Black four leg chai.010",
+          "AFTER Black four leg chair 06 1 | AFTER Black four leg chai.011",
+          "AFTER Black four leg chair 06 1 | AFTER Black four leg chai.012",
+          "AFTER Black four leg chair 06 1 | AFTER Black four leg chai.013",
+          "AFTER Black four leg chair 06 1 | AFTER Black four leg chai.014",
+          "AFTER Black four leg chair 06 1 | AFTER Black four leg chai.015",
+          "AFTER Black four leg chair 06 1 | AFTER Black four leg chai.016",
+          "AFTER Black four leg chair 06 1 | AFTER Black four leg chair",
+          "AFTER Black four leg chair 06 1 | AFTER Black four leg chair ",
+          "AFTER Black four leg chair 06 1 | AFTER Black four leg chair 0",
+          "AFTER Black four leg chair 06 1 | AFTER Black four leg chair 01"
+        ]
+      },
+      {
+        "root": "AFTER Black four leg chair 06 3",
+        "reason": "Two-seater: remove aisle-side opposing chair pair",
+        "bounds": {
+          "min": [
+            13.93179988861084,
+            -5.041574954986572,
+            0.026000000536441803
+          ],
+          "max": [
+            14.350899696350098,
+            -4.628824710845947,
+            0.8261000514030457
+          ],
+          "inches": [
+            16.49999237060547,
+            16.250009536743164,
+            31.500001907348633
+          ]
+        },
+        "objects": [
+          "AFTER Black four leg chair 06 3",
+          "AFTER Black four leg chair 06 3 | AFTER Black four leg chai",
+          "AFTER Black four leg chair 06 3 | AFTER Black four leg chai.001",
+          "AFTER Black four leg chair 06 3 | AFTER Black four leg chai.002",
+          "AFTER Black four leg chair 06 3 | AFTER Black four leg chai.003",
+          "AFTER Black four leg chair 06 3 | AFTER Black four leg chai.004",
+          "AFTER Black four leg chair 06 3 | AFTER Black four leg chai.005",
+          "AFTER Black four leg chair 06 3 | AFTER Black four leg chai.006",
+          "AFTER Black four leg chair 06 3 | AFTER Black four leg chai.007",
+          "AFTER Black four leg chair 06 3 | AFTER Black four leg chai.008",
+          "AFTER Black four leg chair 06 3 | AFTER Black four leg chai.009",
+          "AFTER Black four leg chair 06 3 | AFTER Black four leg chai.010",
+          "AFTER Black four leg chair 06 3 | AFTER Black four leg chai.011",
+          "AFTER Black four leg chair 06 3 | AFTER Black four leg chai.012",
+          "AFTER Black four leg chair 06 3 | AFTER Black four leg chai.013",
+          "AFTER Black four leg chair 06 3 | AFTER Black four leg chai.014",
+          "AFTER Black four leg chair 06 3 | AFTER Black four leg chai.015",
+          "AFTER Black four leg chair 06 3 | AFTER Black four leg chai.016",
+          "AFTER Black four leg chair 06 3 | AFTER Black four leg chair",
+          "AFTER Black four leg chair 06 3 | AFTER Black four leg chair ",
+          "AFTER Black four leg chair 06 3 | AFTER Black four leg chair 0",
+          "AFTER Black four leg chair 06 3 | AFTER Black four leg chair 01"
+        ]
+      },
+      {
+        "root": "AFTER Black four leg chair 07 1",
+        "reason": "Two-seater: remove aisle-side opposing chair pair",
+        "bounds": {
+          "min": [
+            14.949100494384766,
+            -5.041574954986572,
+            0.026000000536441803
+          ],
+          "max": [
+            15.368200302124023,
+            -4.628824710845947,
+            0.8261000514030457
+          ],
+          "inches": [
+            16.49999237060547,
+            16.250009536743164,
+            31.500001907348633
+          ]
+        },
+        "objects": [
+          "AFTER Black four leg chair 07 1",
+          "AFTER Black four leg chair 07 1 | AFTER Black four leg chai",
+          "AFTER Black four leg chair 07 1 | AFTER Black four leg chai.001",
+          "AFTER Black four leg chair 07 1 | AFTER Black four leg chai.002",
+          "AFTER Black four leg chair 07 1 | AFTER Black four leg chai.003",
+          "AFTER Black four leg chair 07 1 | AFTER Black four leg chai.004",
+          "AFTER Black four leg chair 07 1 | AFTER Black four leg chai.005",
+          "AFTER Black four leg chair 07 1 | AFTER Black four leg chai.006",
+          "AFTER Black four leg chair 07 1 | AFTER Black four leg chai.007",
+          "AFTER Black four leg chair 07 1 | AFTER Black four leg chai.008",
+          "AFTER Black four leg chair 07 1 | AFTER Black four leg chai.009",
+          "AFTER Black four leg chair 07 1 | AFTER Black four leg chai.010",
+          "AFTER Black four leg chair 07 1 | AFTER Black four leg chai.011",
+          "AFTER Black four leg chair 07 1 | AFTER Black four leg chai.012",
+          "AFTER Black four leg chair 07 1 | AFTER Black four leg chai.013",
+          "AFTER Black four leg chair 07 1 | AFTER Black four leg chai.014",
+          "AFTER Black four leg chair 07 1 | AFTER Black four leg chai.015",
+          "AFTER Black four leg chair 07 1 | AFTER Black four leg chai.016",
+          "AFTER Black four leg chair 07 1 | AFTER Black four leg chair",
+          "AFTER Black four leg chair 07 1 | AFTER Black four leg chair ",
+          "AFTER Black four leg chair 07 1 | AFTER Black four leg chair 0",
+          "AFTER Black four leg chair 07 1 | AFTER Black four leg chair 01"
+        ]
+      },
+      {
+        "root": "AFTER Black four leg chair 07 3",
+        "reason": "Two-seater: remove aisle-side opposing chair pair",
+        "bounds": {
+          "min": [
+            16.231800079345703,
+            -5.041574954986572,
+            0.026000000536441803
+          ],
+          "max": [
+            16.650901794433594,
+            -4.628824710845947,
+            0.8261000514030457
+          ],
+          "inches": [
+            16.50006675720215,
+            16.250009536743164,
+            31.500001907348633
+          ]
+        },
+        "objects": [
+          "AFTER Black four leg chair 07 3",
+          "AFTER Black four leg chair 07 3 | AFTER Black four leg chai",
+          "AFTER Black four leg chair 07 3 | AFTER Black four leg chai.001",
+          "AFTER Black four leg chair 07 3 | AFTER Black four leg chai.002",
+          "AFTER Black four leg chair 07 3 | AFTER Black four leg chai.003",
+          "AFTER Black four leg chair 07 3 | AFTER Black four leg chai.004",
+          "AFTER Black four leg chair 07 3 | AFTER Black four leg chai.005",
+          "AFTER Black four leg chair 07 3 | AFTER Black four leg chai.006",
+          "AFTER Black four leg chair 07 3 | AFTER Black four leg chai.007",
+          "AFTER Black four leg chair 07 3 | AFTER Black four leg chai.008",
+          "AFTER Black four leg chair 07 3 | AFTER Black four leg chai.009",
+          "AFTER Black four leg chair 07 3 | AFTER Black four leg chai.010",
+          "AFTER Black four leg chair 07 3 | AFTER Black four leg chai.011",
+          "AFTER Black four leg chair 07 3 | AFTER Black four leg chai.012",
+          "AFTER Black four leg chair 07 3 | AFTER Black four leg chai.013",
+          "AFTER Black four leg chair 07 3 | AFTER Black four leg chai.014",
+          "AFTER Black four leg chair 07 3 | AFTER Black four leg chai.015",
+          "AFTER Black four leg chair 07 3 | AFTER Black four leg chai.016",
+          "AFTER Black four leg chair 07 3 | AFTER Black four leg chair",
+          "AFTER Black four leg chair 07 3 | AFTER Black four leg chair ",
+          "AFTER Black four leg chair 07 3 | AFTER Black four leg chair 0",
+          "AFTER Black four leg chair 07 3 | AFTER Black four leg chair 01"
+        ]
+      },
+      {
+        "root": "AFTER Seven table proposal label",
+        "reason": "Superseded seven-table fit-test label",
+        "bounds": {
+          "min": [
+            0.6058800220489502,
+            -2.321079969406128,
+            0.03500000014901161
+          ],
+          "max": [
+            2.136240005493164,
+            -2.117079973220825,
+            0.03500000014901161
+          ],
+          "inches": [
+            60.25039291381836,
+            8.031496047973633,
+            0.0
+          ]
+        },
+        "objects": [
+          "AFTER Seven table proposal label"
+        ]
+      },
+      {
+        "root": "ASSET_VegetableSink",
+        "reason": "Immediate sink-right fixture cluster between retained3comp sink and first north-wall rack, employee-facing right+X; model-only removal",
+        "bounds": {
+          "min": [
+            12.201465606689453,
+            -0.699999988079071,
+            0.0
+          ],
+          "max": [
+            12.851465225219727,
+            0.0,
+            0.9120000004768372
+          ],
+          "inches": [
+            25.59053611755371,
+            27.55905532836914,
+            35.905513763427734
+          ]
+        },
+        "objects": [
+          "ASSET_VegetableSink",
+          "Vegetable sink basin",
+          "Vegetable sink cabinet"
+        ]
+      },
+      {
+        "root": "Wall water filter",
+        "reason": "Immediate sink-right fixture cluster between retained3comp sink and first north-wall rack, employee-facing right+X; model-only removal",
+        "bounds": {
+          "min": [
+            12.694999694824219,
+            -0.11100000143051147,
+            1.4249999523162842
+          ],
+          "max": [
+            12.805000305175781,
+            -0.0010000020265579224,
+            1.875
+          ],
+          "inches": [
+            4.330732822418213,
+            4.3307085037231445,
+            17.716537475585938
+          ]
+        },
+        "objects": [
+          "Wall water filter"
+        ]
+      },
+      {
+        "root": "Wall water filter.001",
+        "reason": "Immediate sink-right fixture cluster between retained3comp sink and first north-wall rack, employee-facing right+X; model-only removal",
+        "bounds": {
+          "min": [
+            12.864999771118164,
+            -0.11100000143051147,
+            1.4249999523162842
+          ],
+          "max": [
+            12.975000381469727,
+            -0.0010000020265579224,
+            1.875
+          ],
+          "inches": [
+            4.330732822418213,
+            4.3307085037231445,
+            17.716537475585938
+          ]
+        },
+        "objects": [
+          "Wall water filter.001"
+        ]
+      },
+      {
+        "root": "Wall water filter.002",
+        "reason": "Immediate sink-right fixture cluster between retained3comp sink and first north-wall rack, employee-facing right+X; model-only removal",
+        "bounds": {
+          "min": [
+            13.03499984741211,
+            -0.11100000143051147,
+            1.4249999523162842
+          ],
+          "max": [
+            13.145000457763672,
+            -0.0010000020265579224,
+            1.875
+          ],
+          "inches": [
+            4.330732822418213,
+            4.3307085037231445,
+            17.716537475585938
+          ]
+        },
+        "objects": [
+          "Wall water filter.002"
+        ]
+      },
+      {
+        "root": "Fire extinguisher",
+        "reason": "Immediate sink-right fixture cluster between retained3comp sink and first north-wall rack, employee-facing right+X; model-only removal",
+        "bounds": {
+          "min": [
+            13.430000305175781,
+            -0.14100000262260437,
+            0.9399999976158142
+          ],
+          "max": [
+            13.569999694824219,
+            -0.0010000020265579224,
+            1.3600000143051147
+          ],
+          "inches": [
+            5.511786937713623,
+            5.511811256408691,
+            16.53543472290039
+          ]
+        },
+        "objects": [
+          "Fire extinguisher"
+        ]
+      },
+      {
+        "root": "Gas cylinder",
+        "reason": "Immediate sink-right fixture cluster between retained3comp sink and first north-wall rack, employee-facing right+X; model-only removal",
+        "bounds": {
+          "min": [
+            13.559999465942383,
+            -0.5400000214576721,
+            0.09999996423721313
+          ],
+          "max": [
+            13.84000015258789,
+            -0.25999999046325684,
+            1.2000000476837158
+          ],
+          "inches": [
+            11.023649215698242,
+            11.0236234664917,
+            43.307090759277344
+          ]
+        },
+        "objects": [
+          "Gas cylinder"
+        ]
+      },
+      {
+        "root": "ASSET_BackSafetyFixtures",
+        "reason": "Empty cluster wrapper after model-only removal",
+        "bounds": null,
+        "objects": [
+          "ASSET_BackSafetyFixtures"
+        ]
+      },
+      {
+        "root": "AFTER Source Steelton rack 01",
+        "reason": "Three of the four sink-right north-wall racks replaced by complete source burner station",
+        "bounds": {
+          "min": [
+            14.050000190734863,
+            -0.5100003480911255,
+            0.0
+          ],
+          "max": [
+            15.250149726867676,
+            -0.05994406342506409,
+            1.8287999629974365
+          ],
+          "inches": [
+            47.24998092651367,
+            17.718751907348633,
+            72.0
+          ]
+        },
+        "objects": [
+          "AFTER Source Steelton rack 01",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Fo",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Fo.001",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Fo.002",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Fo.003",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Foo",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Foot",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Foot_",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Foot_0",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Po",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Po.001",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Po.002",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Po.003",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Po.004",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Po.005",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Po.006",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Po.007",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Pos",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Post",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Post_",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Post_0",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Sh",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Sh.001",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Sh.002",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Sh.003",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Sh.004",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Sh.005",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Sh.006",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Sh.007",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Sh.008",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Sh.009",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Sh.010",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__She",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Shel",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Shelf",
+          "AFTER Source Steelton rack 01 | CoolerSouth_Steelton_01__Shelf_"
+        ]
+      },
+      {
+        "root": "AFTER Source Steelton rack 02",
+        "reason": "Three of the four sink-right north-wall racks replaced by complete source burner station",
+        "bounds": {
+          "min": [
+            15.300000190734863,
+            -0.5100003480911255,
+            0.0
+          ],
+          "max": [
+            16.500150680541992,
+            -0.05994406342506409,
+            1.8287999629974365
+          ],
+          "inches": [
+            47.25001907348633,
+            17.718751907348633,
+            72.0
+          ]
+        },
+        "objects": [
+          "AFTER Source Steelton rack 02",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Fo",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Fo.001",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Fo.002",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Fo.003",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Foo",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Foot",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Foot_",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Foot_0",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Po",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Po.001",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Po.002",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Po.003",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Po.004",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Po.005",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Po.006",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Po.007",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Pos",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Post",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Post_",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Post_0",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Sh",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Sh.001",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Sh.002",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Sh.003",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Sh.004",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Sh.005",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Sh.006",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Sh.007",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Sh.008",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Sh.009",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Sh.010",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__She",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Shel",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Shelf",
+          "AFTER Source Steelton rack 02 | CoolerSouth_Steelton_01__Shelf_"
+        ]
+      },
+      {
+        "root": "AFTER Source Steelton rack 03",
+        "reason": "Three of the four sink-right north-wall racks replaced by complete source burner station",
+        "bounds": {
+          "min": [
+            16.549999237060547,
+            -0.5100003480911255,
+            0.0
+          ],
+          "max": [
+            17.75014877319336,
+            -0.05994406342506409,
+            1.8287999629974365
+          ],
+          "inches": [
+            47.24998092651367,
+            17.718751907348633,
+            72.0
+          ]
+        },
+        "objects": [
+          "AFTER Source Steelton rack 03",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Fo",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Fo.001",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Fo.002",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Fo.003",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Foo",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Foot",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Foot_",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Foot_0",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Po",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Po.001",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Po.002",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Po.003",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Po.004",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Po.005",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Po.006",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Po.007",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Pos",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Post",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Post_",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Post_0",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Sh",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Sh.001",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Sh.002",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Sh.003",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Sh.004",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Sh.005",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Sh.006",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Sh.007",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Sh.008",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Sh.009",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Sh.010",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__She",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Shel",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Shelf",
+          "AFTER Source Steelton rack 03 | CoolerSouth_Steelton_01__Shelf_"
+        ]
+      },
+      {
+        "root": "Menu category.004",
+        "reason": "Subway menu screen/content or dedicated spacer mount, architectural header preserved",
+        "bounds": {
+          "min": [
+            8.03575325012207,
+            -1.5811561346054077,
+            2.419370174407959
+          ],
+          "max": [
+            8.273122787475586,
+            -1.5795561075210571,
+            2.468370199203491
+          ],
+          "inches": [
+            9.345257759094238,
+            0.06299319118261337,
+            1.9291348457336426
+          ]
+        },
+        "objects": [
+          "Menu category.004"
+        ]
+      },
+      {
+        "root": "Menu category.003",
+        "reason": "Subway menu screen/content or dedicated spacer mount, architectural header preserved",
+        "bounds": {
+          "min": [
+            7.036647796630859,
+            -1.5811561346054077,
+            2.419370174407959
+          ],
+          "max": [
+            7.232017993927002,
+            -1.5795561075210571,
+            2.468370199203491
+          ],
+          "inches": [
+            7.691740036010742,
+            0.06299319118261337,
+            1.9291348457336426
+          ]
+        },
+        "objects": [
+          "Menu category.003"
+        ]
+      },
+      {
+        "root": "Menu category.002",
+        "reason": "Subway menu screen/content or dedicated spacer mount, architectural header preserved",
+        "bounds": {
+          "min": [
+            6.039153099060059,
+            -1.5811561346054077,
+            2.419370174407959
+          ],
+          "max": [
+            6.1872029304504395,
+            -1.5795561075210571,
+            2.468370199203491
+          ],
+          "inches": [
+            5.828733444213867,
+            0.06299319118261337,
+            1.9291348457336426
+          ]
+        },
+        "objects": [
+          "Menu category.002"
+        ]
+      },
+      {
+        "root": "Menu category.001",
+        "reason": "Subway menu screen/content or dedicated spacer mount, architectural header preserved",
+        "bounds": {
+          "min": [
+            4.949362754821777,
+            -1.5811561346054077,
+            2.419370174407959
+          ],
+          "max": [
+            5.237553119659424,
+            -1.5795561075210571,
+            2.468370199203491
+          ],
+          "inches": [
+            11.346077919006348,
+            0.06299319118261337,
+            1.9291348457336426
+          ]
+        },
+        "objects": [
+          "Menu category.001"
+        ]
+      },
+      {
+        "root": "Menu category",
+        "reason": "Subway menu screen/content or dedicated spacer mount, architectural header preserved",
+        "bounds": {
+          "min": [
+            3.9816179275512695,
+            -1.5811561346054077,
+            2.419370174407959
+          ],
+          "max": [
+            4.164177894592285,
+            -1.5795561075210571,
+            2.468370199203491
+          ],
+          "inches": [
+            7.1874003410339355,
+            0.06299319118261337,
+            1.9291348457336426
+          ]
+        },
+        "objects": [
+          "Menu category"
+        ]
+      },
+      {
+        "root": "Menu board cream face.004",
+        "reason": "Subway menu screen/content or dedicated spacer mount, architectural header preserved",
+        "bounds": {
+          "min": [
+            7.702898025512695,
+            -1.576356053352356,
+            2.0849997997283936
+          ],
+          "max": [
+            8.602897644042969,
+            -1.5683561563491821,
+            2.515000104904175
+          ],
+          "inches": [
+            35.43305587768555,
+            0.31495657563209534,
+            16.92914581298828
+          ]
+        },
+        "objects": [
+          "Menu board cream face.004"
+        ]
+      },
+      {
+        "root": "Menu board cream face.003",
+        "reason": "Subway menu screen/content or dedicated spacer mount, architectural header preserved",
+        "bounds": {
+          "min": [
+            6.682898044586182,
+            -1.576356053352356,
+            2.0849997997283936
+          ],
+          "max": [
+            7.582897663116455,
+            -1.5683561563491821,
+            2.515000104904175
+          ],
+          "inches": [
+            35.43305587768555,
+            0.31495657563209534,
+            16.92914581298828
+          ]
+        },
+        "objects": [
+          "Menu board cream face.003"
+        ]
+      },
+      {
+        "root": "Menu board cream face.002",
+        "reason": "Subway menu screen/content or dedicated spacer mount, architectural header preserved",
+        "bounds": {
+          "min": [
+            5.662898063659668,
+            -1.576356053352356,
+            2.0849997997283936
+          ],
+          "max": [
+            6.562897682189941,
+            -1.5683561563491821,
+            2.515000104904175
+          ],
+          "inches": [
+            35.43305587768555,
+            0.31495657563209534,
+            16.92914581298828
+          ]
+        },
+        "objects": [
+          "Menu board cream face.002"
+        ]
+      },
+      {
+        "root": "Menu board cream face.001",
+        "reason": "Subway menu screen/content or dedicated spacer mount, architectural header preserved",
+        "bounds": {
+          "min": [
+            4.642898082733154,
+            -1.576356053352356,
+            2.0849997997283936
+          ],
+          "max": [
+            5.542897701263428,
+            -1.5683561563491821,
+            2.515000104904175
+          ],
+          "inches": [
+            35.43305587768555,
+            0.31495657563209534,
+            16.92914581298828
+          ]
+        },
+        "objects": [
+          "Menu board cream face.001"
+        ]
+      },
+      {
+        "root": "Menu board cream face",
+        "reason": "Subway menu screen/content or dedicated spacer mount, architectural header preserved",
+        "bounds": {
+          "min": [
+            3.6228978633880615,
+            -1.576356053352356,
+            2.0849997997283936
+          ],
+          "max": [
+            4.522897720336914,
+            -1.5683561563491821,
+            2.515000104904175
+          ],
+          "inches": [
+            35.433067321777344,
+            0.31495657563209534,
+            16.92914581298828
+          ]
+        },
+        "objects": [
+          "Menu board cream face"
+        ]
+      },
+      {
+        "root": "Menu board black frame.004",
+        "reason": "Subway menu screen/content or dedicated spacer mount, architectural header preserved",
+        "bounds": {
+          "min": [
+            7.672897815704346,
+            -1.5673561096191406,
+            2.059999942779541
+          ],
+          "max": [
+            8.63289737701416,
+            -1.5073561668395996,
+            2.5399999618530273
+          ],
+          "inches": [
+            37.795257568359375,
+            2.3622024059295654,
+            18.89763832092285
+          ]
+        },
+        "objects": [
+          "Menu board black frame.004"
+        ]
+      },
+      {
+        "root": "Menu board black frame.003",
+        "reason": "Subway menu screen/content or dedicated spacer mount, architectural header preserved",
+        "bounds": {
+          "min": [
+            6.652897834777832,
+            -1.5673561096191406,
+            2.059999942779541
+          ],
+          "max": [
+            7.612897872924805,
+            -1.5073561668395996,
+            2.5399999618530273
+          ],
+          "inches": [
+            37.7952766418457,
+            2.3622024059295654,
+            18.89763832092285
+          ]
+        },
+        "objects": [
+          "Menu board black frame.003"
+        ]
+      },
+      {
+        "root": "Menu board black frame.002",
+        "reason": "Subway menu screen/content or dedicated spacer mount, architectural header preserved",
+        "bounds": {
+          "min": [
+            5.632897853851318,
+            -1.5673561096191406,
+            2.059999942779541
+          ],
+          "max": [
+            6.592897891998291,
+            -1.5073561668395996,
+            2.5399999618530273
+          ],
+          "inches": [
+            37.7952766418457,
+            2.3622024059295654,
+            18.89763832092285
+          ]
+        },
+        "objects": [
+          "Menu board black frame.002"
+        ]
+      },
+      {
+        "root": "Menu board black frame.001",
+        "reason": "Subway menu screen/content or dedicated spacer mount, architectural header preserved",
+        "bounds": {
+          "min": [
+            4.612897872924805,
+            -1.5673561096191406,
+            2.059999942779541
+          ],
+          "max": [
+            5.572897911071777,
+            -1.5073561668395996,
+            2.5399999618530273
+          ],
+          "inches": [
+            37.7952766418457,
+            2.3622024059295654,
+            18.89763832092285
+          ]
+        },
+        "objects": [
+          "Menu board black frame.001"
+        ]
+      },
+      {
+        "root": "Menu board black frame",
+        "reason": "Subway menu screen/content or dedicated spacer mount, architectural header preserved",
+        "bounds": {
+          "min": [
+            3.592897891998291,
+            -1.5673561096191406,
+            2.059999942779541
+          ],
+          "max": [
+            4.552897930145264,
+            -1.5073561668395996,
+            2.5399999618530273
+          ],
+          "inches": [
+            37.7952766418457,
+            2.3622024059295654,
+            18.89763832092285
+          ]
+        },
+        "objects": [
+          "Menu board black frame"
+        ]
+      },
+      {
+        "root": "AFTER Menu mounting spacer 0",
+        "reason": "Subway menu screen/content or dedicated spacer mount, architectural header preserved",
+        "bounds": {
+          "min": [
+            7.832897663116455,
+            -1.5073561668395996,
+            2.2200000286102295
+          ],
+          "max": [
+            7.872897624969482,
+            -1.4908561706542969,
+            2.379999876022339
+          ],
+          "inches": [
+            1.5748016834259033,
+            0.6496061682701111,
+            6.299206733703613
+          ]
+        },
+        "objects": [
+          "AFTER Menu mounting spacer 0"
+        ]
+      },
+      {
+        "root": "AFTER Menu mounting spacer 0.001",
+        "reason": "Subway menu screen/content or dedicated spacer mount, architectural header preserved",
+        "bounds": {
+          "min": [
+            8.432897567749023,
+            -1.5073561668395996,
+            2.2200000286102295
+          ],
+          "max": [
+            8.472898483276367,
+            -1.4908561706542969,
+            2.379999876022339
+          ],
+          "inches": [
+            1.5748392343521118,
+            0.6496061682701111,
+            6.299206733703613
+          ]
+        },
+        "objects": [
+          "AFTER Menu mounting spacer 0.001"
+        ]
+      },
+      {
+        "root": "AFTER Menu mounting spacer 1",
+        "reason": "Subway menu screen/content or dedicated spacer mount, architectural header preserved",
+        "bounds": {
+          "min": [
+            6.812897682189941,
+            -1.5073561668395996,
+            2.2200000286102295
+          ],
+          "max": [
+            6.852897644042969,
+            -1.4908561706542969,
+            2.379999876022339
+          ],
+          "inches": [
+            1.5748016834259033,
+            0.6496061682701111,
+            6.299206733703613
+          ]
+        },
+        "objects": [
+          "AFTER Menu mounting spacer 1"
+        ]
+      },
+      {
+        "root": "AFTER Menu mounting spacer 1.001",
+        "reason": "Subway menu screen/content or dedicated spacer mount, architectural header preserved",
+        "bounds": {
+          "min": [
+            7.412898063659668,
+            -1.5073561668395996,
+            2.2200000286102295
+          ],
+          "max": [
+            7.452898025512695,
+            -1.4908561706542969,
+            2.379999876022339
+          ],
+          "inches": [
+            1.5748016834259033,
+            0.6496061682701111,
+            6.299206733703613
+          ]
+        },
+        "objects": [
+          "AFTER Menu mounting spacer 1.001"
+        ]
+      },
+      {
+        "root": "AFTER Menu mounting spacer 2",
+        "reason": "Subway menu screen/content or dedicated spacer mount, architectural header preserved",
+        "bounds": {
+          "min": [
+            5.792897701263428,
+            -1.5073561668395996,
+            2.2200000286102295
+          ],
+          "max": [
+            5.832897663116455,
+            -1.4908561706542969,
+            2.379999876022339
+          ],
+          "inches": [
+            1.5748016834259033,
+            0.6496061682701111,
+            6.299206733703613
+          ]
+        },
+        "objects": [
+          "AFTER Menu mounting spacer 2"
+        ]
+      },
+      {
+        "root": "AFTER Menu mounting spacer 2.001",
+        "reason": "Subway menu screen/content or dedicated spacer mount, architectural header preserved",
+        "bounds": {
+          "min": [
+            6.392898082733154,
+            -1.5073561668395996,
+            2.2200000286102295
+          ],
+          "max": [
+            6.432898044586182,
+            -1.4908561706542969,
+            2.379999876022339
+          ],
+          "inches": [
+            1.5748016834259033,
+            0.6496061682701111,
+            6.299206733703613
+          ]
+        },
+        "objects": [
+          "AFTER Menu mounting spacer 2.001"
+        ]
+      },
+      {
+        "root": "AFTER Menu mounting spacer 3",
+        "reason": "Subway menu screen/content or dedicated spacer mount, architectural header preserved",
+        "bounds": {
+          "min": [
+            4.772897720336914,
+            -1.5073561668395996,
+            2.2200000286102295
+          ],
+          "max": [
+            4.812897682189941,
+            -1.4908561706542969,
+            2.379999876022339
+          ],
+          "inches": [
+            1.5748016834259033,
+            0.6496061682701111,
+            6.299206733703613
+          ]
+        },
+        "objects": [
+          "AFTER Menu mounting spacer 3"
+        ]
+      },
+      {
+        "root": "AFTER Menu mounting spacer 3.001",
+        "reason": "Subway menu screen/content or dedicated spacer mount, architectural header preserved",
+        "bounds": {
+          "min": [
+            5.372898101806641,
+            -1.5073561668395996,
+            2.2200000286102295
+          ],
+          "max": [
+            5.412898063659668,
+            -1.4908561706542969,
+            2.379999876022339
+          ],
+          "inches": [
+            1.5748016834259033,
+            0.6496061682701111,
+            6.299206733703613
+          ]
+        },
+        "objects": [
+          "AFTER Menu mounting spacer 3.001"
+        ]
+      },
+      {
+        "root": "AFTER Menu mounting spacer 4",
+        "reason": "Subway menu screen/content or dedicated spacer mount, architectural header preserved",
+        "bounds": {
+          "min": [
+            3.7528979778289795,
+            -1.5073561668395996,
+            2.2200000286102295
+          ],
+          "max": [
+            3.792897939682007,
+            -1.4908561706542969,
+            2.379999876022339
+          ],
+          "inches": [
+            1.5748016834259033,
+            0.6496061682701111,
+            6.299206733703613
+          ]
+        },
+        "objects": [
+          "AFTER Menu mounting spacer 4"
+        ]
+      },
+      {
+        "root": "AFTER Menu mounting spacer 4.001",
+        "reason": "Subway menu screen/content or dedicated spacer mount, architectural header preserved",
+        "bounds": {
+          "min": [
+            4.352898120880127,
+            -1.5073561668395996,
+            2.2200000286102295
+          ],
+          "max": [
+            4.392898082733154,
+            -1.4908561706542969,
+            2.379999876022339
+          ],
+          "inches": [
+            1.5748016834259033,
+            0.6496061682701111,
+            6.299206733703613
+          ]
+        },
+        "objects": [
+          "AFTER Menu mounting spacer 4.001"
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "Static tucked design visualization, not occupied-seat circulation, accessibility, occupancy, fabrication or installation certification. Fourth full-sized table has26.299in rear-corridor pinch; compact rear tables leave50.299in.",
+    "Exact half-seat tuck requires same-style dining floor plates14in wide instead of source16in; the original plates actually intersect20chairs. Short tables use14x16in feet and compact twin-post attachment plates. Tabletop dimensions and anchored table center/rotation preserved; chairs unscaled.",
+    "Shared steel support custom depth39.4401in instead of30in closes the9.4401in gap while retaining original appliance positions, feet and aisle edge. Native oven/Nemco arrangement preserved, not blindly shifted through wall.",
+    "Cold prep remains4in from pony per exact-model airflow manual (3in required around vents,4in rear recommended and spacing brackets). Lincoln6in allowance to combustible surfaces retained because pony construction is not verified noncombustible. Nemco retains9.6901in due preserved pair relation, exceeding1in manual requirement.",
+    "Source station has5induction units, timer and2bare brackets. No hanging pots/utensils exist in that source cluster. Source approximate details and manufacturer-model identity conflicts remain, no installation certification.",
+    "Immediate sink-right cluster removal is model-only: separate small vegetable sink/cabinet,3filters,extinguisher,cylinder. Retained3comp sink/plumbing, wall alarm, architecture and utilities elsewhere are unchanged.",
+    "Earlier exact-source bins remain unresolved separately; no substitute installed."
+  ],
+  "native_reopen_fingerprint_match": true,
+  "existing_materials_unchanged": true,
+  "unintended_original_changes": [],
+  "glb_validation": {
+    "errors": 0,
+    "warnings": 6
+  },
+  "files": {
+    "scene.blend": {
+      "bytes": 18499251,
+      "sha256": "4f7e64906885f700bd495e2544f7e8015e26c7a85e1c8fb929433524abef723f"
+    },
+    "model.glb": {
+      "bytes": 42323952,
+      "sha256": "291086ace32711ef356bb06fdb15720977af41f52b7abb389e00551bed8c00b3"
+    }
+  }
+}
