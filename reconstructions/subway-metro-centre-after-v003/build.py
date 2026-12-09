@@ -37,9 +37,11 @@ for old,m in copies:
 b=bb(root);shift=Vector((-(b[0].x+b[1].x)/2,-(b[0].y+b[1].y)/2,-b[0].z))
 for o in root.children:o.data.transform(Matrix.Translation(shift))
 tb=bb(table);ob=bb(root);depth=ob[1].y-ob[0].y
-# Rear body aligns with table rear; 1.25in front-body projection, all four feet inset.
-root.location=(table.location.x,tb[0].y+depth/2,tb[1].z);bpy.context.view_layer.update();ob=bb(root)
-root['source_group']='Lineup_05_V2500-1353-QS';root['model_number']='V2500/1353-QS';root['source_sha256']=expected[T];root['geometry_policy']='Exact source mesh copies with rigid placement only; no scaling';root['support_basis']='Lincoln spec7854A 08/24 p2:18.25in lateral and19in fore-aft leg centers. Operator manual p6:legs required; p7:rear leg mounting rings secured to countertop. Body envelope is not support footprint.';root['installation_note']='Mount rear leg rings to steel top per manufacturer. Rings/fasteners not dimensioned in source, not fabricated here. Placement visualization, not installation certification.';root['front_body_projection_inches']=1.25;root['working_front_world']='+Y employee aisle';table['oven_support_revision']='v003:30in depth preserved; source oven four feet fully supported, front enclosure projection permitted by leg-supported mounting geometry'
+# The reused approximate-layout asset has asymmetric body/leg offsets.
+# Center the actual four-leg envelope on the30in top, never center by enclosure.
+legLocal=bounds([o for o in root.children if 'Adjustable leg' in o.name]);legCenterY=(legLocal[0].y+legLocal[1].y)/2
+root.location=(table.location.x,(tb[0].y+tb[1].y)/2-legCenterY,tb[1].z);bpy.context.view_layer.update();ob=bb(root)
+root['source_group']='Lineup_05_V2500-1353-QS';root['model_number']='V2500/1353-QS';root['source_sha256']=expected[T];root['geometry_policy']='Exact source mesh copies with rigid placement only; no scaling';root['support_basis']='Lincoln spec7854A 08/24 p2:18.25in lateral and19in fore-aft leg centers. Operator manual p6:legs required; p7:rear leg mounting rings secured to countertop. Body envelope is not support footprint.';root['installation_note']='Mount rear leg rings to steel top per manufacturer. Rings/fasteners not dimensioned in source, not fabricated here. Placement visualization, not installation certification.';root['support_placement']='Four modeled leg envelopes centered fore-aft on30in top; asymmetric housing projection retained from approximate source asset';root['working_front_world']='+Y employee aisle';table['oven_support_revision']='v003:30in depth preserved; source oven four feet fully supported, enclosure projection separated from leg-support footprint'
 legs=[o for o in root.children if 'Adjustable leg' in o.name];assert len(legs)==4,len(legs)
 feet=[bounds([o]) for o in legs];legEnvelope=bounds(legs);margins={'left':(legEnvelope[0].x-tb[0].x)/I,'right':(tb[1].x-legEnvelope[1].x)/I,'rear':(legEnvelope[0].y-tb[0].y)/I,'front':(tb[1].y-legEnvelope[1].y)/I};assert min(margins.values())>1,margins
 supportgaps=[(f[0].z-tb[1].z)/I for f in feet];assert max(abs(x) for x in supportgaps)<.001,supportgaps
@@ -68,9 +70,10 @@ changed=[n for n,h in baseline.items() if fingerprint(bpy.data.objects[n])!=h];a
 # Shapes/materials and non-transform data unchanged except cleared table hold.
 shapeChanges=[n for n,h in shape.items() if fingerprint(bpy.data.objects[n],False)!=h];assert shapeChanges==[table.name],shapeChanges
 checks={'oven_installed':True,'source_oven_meshes_copied':len(copies),'oven_envelope_inches':simple(ob)['inches'],'support_table_inches':simple(tb)['inches'],'four_feet_fully_supported':True,'foot_envelope_inches':simple(legEnvelope)['inches'],'foot_edge_margins_inches':margins,'foot_support_gaps_inches':supportgaps,'front_body_projection_inches':(ob[1].y-tb[1].y)/I,'rear_body_projection_inches':max(0,(tb[0].y-ob[0].y)/I),'nemco_side_gap_inches':nemcoGap,'cold_side_gap_inches':coldGap,'steam_side_gap_inches':steamGap,'right_wall_gap_inches':wallGap,'rear_service_space_inches':rearGap,'min_architecture_envelope_clearance_inches':min(x['envelope_separation_inches'] for x in clear),'fixture_collisions':fixtureCollisions,'unchanged_v002_objects':len(baseline)-len(changed),'seating_tables':4,'seating_chairs':8}
-movedGroupNames=[nt.name,table.name,nemco.name];S['revision']='Subway AFTER fitout v003 with supported Lincoln oven';bpy.ops.wm.save_as_mainfile(filepath=str((O/'scene.blend').resolve()),compress=True)
+movedGroupNames=[nt.name,table.name,nemco.name];S['revision']='Subway AFTER fitout v003 with supported Lincoln oven';savedSignatures={o.name:fingerprint(o) for o in S.objects};bpy.ops.wm.save_as_mainfile(filepath=str((O/'scene.blend').resolve()),compress=True)
 bpy.ops.wm.open_mainfile(filepath=str((O/'scene.blend').resolve()));S=bpy.context.scene;bpy.context.view_layer.update()
 assert all(fingerprint(bpy.data.objects[n])==h for n,h in baseline.items() if n not in moved)
+assert all(fingerprint(bpy.data.objects[n])==h for n,h in savedSignatures.items())
 for p,h in expected.items():assert sha(p)==h,str(p)
 for o in S.objects:
  if o.type=='MESH':o.hide_render=o.name not in web and o.name not in added
