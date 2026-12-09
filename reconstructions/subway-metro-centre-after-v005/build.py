@@ -166,7 +166,7 @@ for o in list(S.objects):
   permit(o,True);o.data=o.data.copy();idx=len(o.data.materials);o.data.materials.append(white);count=0
   for p in o.data.polygons:
    norm=o.matrix_world.to_3x3()@p.normal
-   if (o.name.startswith('Service rear divider') and (norm.x<-.9 or norm.y<-.9)) or (o.name.startswith('Rear return') and norm.y>.9) or (not o.name.startswith(('Service rear divider','Rear return')) and norm.y<-.9):p.material_index=idx;count+=1
+   if (o.name.startswith('Service rear divider') and (norm.x<-.9 or norm.y<-.9)) or (o.name.startswith('Rear return') and norm.y>.9) or (not o.name.startswith(('Service rear divider','Rear return')) and (norm.y<-.9 or abs(norm.x)>.9)):p.material_index=idx;count+=1
   whiteFaces.append({'object':o.name,'faces':count})
 finish('Dining wall',(0.960021,-5.7545,0),(18.776226,-5.7545,0))
 finish('Front alcove end',(-.15628,-7.650,0),(.89652,-7.650,0))
