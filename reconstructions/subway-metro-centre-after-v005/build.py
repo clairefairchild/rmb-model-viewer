@@ -73,7 +73,7 @@ sm={m.name:m for m in b.materials if m};tile=sm[sourceMats[0]];seam=sm[sourceMat
 # 1. Exact original service-rear-divider front face is food-line back boundary.
 ot=bpy.data.objects['AFTER Stainless table 60x30 oven and Nemco'];oven=bpy.data.objects['AFTER Lincoln V2500 1353 QS oven'];nemco=bpy.data.objects['AFTER Nemco 9020 chiller'];cold=bpy.data.objects['AFTER Cold prep well'];dt=bpy.data.objects['AFTER Stainless table 12x30 dip well'];dip=bpy.data.objects['AFTER Dip well'];steam=bpy.data.objects['AFTER Steam well'];screen=bpy.data.objects['AFTER Original Subway customer screen 206in x 4in'];endwall=bpy.data.objects['Service low end wall wall'];divider=bpy.data.objects['Service rear divider wall']
 for r in [ot,oven,nemco,cold,dt,dip,steam]:permit(r)
-rear=bounds([divider])[0].x;front=bb(screen)[0].x;shift=rear-bb(steam)[1].x
+rear=bounds([divider])[0].x;screenFront=bb(screen)[0].x;front=bounds([endwall])[1].x;shift=rear-bb(steam)[1].x
 for r in [ot,oven,nemco,cold,dt,dip,steam]:r.location.x+=shift
 # Preserve full36in kitchen doorway: offset only steam depth toward screen so
 # its front clears the fixed doorway jamb. Contiguous X-edge contact remains.
@@ -92,7 +92,7 @@ for o in group(ot):
   if w.x<old[0].x+.14:w.x-=extension
   elif w.x<old[1].x-.14:w.x-=extension*(old[1].x-.14-w.x)/(oldL-.28)
   v.co=inv@w
- ot['length_inches']=L/I;ot['depth_inches']=30;ot['dimension_basis']='Exact fitted custom length between fixed pony screen front edge and contiguous cold prep. Not a manufacturer SKU.'
+ ot['length_inches']=L/I;ot['depth_inches']=30;ot['dimension_basis']='Exact fitted custom length between fixed perpendicular pony-wall employee face and contiguous cold prep. Not a manufacturer SKU.'
 # Two extra midspan legs and collars, copied from existing structural geometry.
 for o in list(ot.children):
  if o.type=='MESH' and any(k in o.name.lower() for k in ['leg ','foot ','gusset ','shelf clamp']):
@@ -105,7 +105,7 @@ oven.location.x+=bb(ot)[1].x-bb(oven)[1].x
 nemco.location.x+=bb(oven)[0].x-24*I-bb(nemco)[1].x
 oven['support_placement']='v005 oven back-kitchen X edge flush shared table edge; exact source four feet supported; Nemco on front/right with24in clear.'
 oven['clearance_basis']='Lincoln spec7854A08/24:6in combustibles,24in other cooking equipment both sides; older manualp6:24in any equipment on RIGHT. Controls/front+Y; right-X. Rear24in obtainable for service.'
-checks['food_line_shift_inches']=shift/I;checks['fixed_boundary']='Service rear divider wall, front X='+str(rear);checks['custom_table_inches']=simple(bb(ot))['inches'];checks['food_line_boundary_contact_inches']=(rear-bb(steam)[1].x)/I;checks['table_front_pony_edge_gap_inches']=(bb(ot)[0].x-front)/I;checks['oven_table_back_edge_gap_inches']=(bb(ot)[1].x-bb(oven)[1].x)/I
+checks['front_table_boundary']='Service low end wall wall, employee-facing X='+str(front);checks['long_screen_start_offset_inches']=(screenFront-front)/I;checks['food_line_shift_inches']=shift/I;checks['fixed_boundary']='Service rear divider wall, front X='+str(rear);checks['custom_table_inches']=simple(bb(ot))['inches'];checks['food_line_boundary_contact_inches']=(rear-bb(steam)[1].x)/I;checks['table_front_pony_edge_gap_inches']=(bb(ot)[0].x-front)/I;checks['oven_table_back_edge_gap_inches']=(bb(ot)[1].x-bb(oven)[1].x)/I
 line=[ot,cold,dt,steam];checks['support_edge_gaps_inches']=[(bb(b)[0].x-bb(a)[1].x)/I for a,b in zip(line,line[1:])]
 assert max(abs(x) for x in checks['support_edge_gaps_inches']+[checks['food_line_boundary_contact_inches'],checks['table_front_pony_edge_gap_inches'],checks['oven_table_back_edge_gap_inches']])<.001
 checks['nemco_on_oven_right_clearance_inches']=(bb(oven)[0].x-bb(nemco)[1].x)/I;assert checks['nemco_on_oven_right_clearance_inches']>=24-.001
@@ -187,7 +187,7 @@ finish('Beverage front side',(2.5251,-.0032,0),(3.39589,-.0032,0))
 for o in group(screen):
  if o.type=='MESH':
   permit(o,True);o.data=o.data.copy();o.data.materials.clear();o.data.materials.append(white)
-finish('Long pony screen',(front,-3.2591,0),(rear,-3.2591,0),stripe=False)
+finish('Long pony screen',(screenFront,-3.2591,0),(rear,-3.2591,0),stripe=False)
 wallb=bounds([endwall]);finish('Front pony end',(wallb[0].x-.0003,wallb[0].y,0),(wallb[0].x-.0003,wallb[1].y,0),stripe=False)
 checks['finishes']=finishInventory;checks['white_customer_wall_objects']=whiteFaces;checks['white_wall_section_count']=len(whiteFaces);checks['source_tile_interpretation']='Source is18x18in UV tiles, two courses to36in AFF, yellow36..37in.32in is not source tile or source wainscot dimension; exact source treatment followed.'
 # 4. Exact source Coke and TWO exact source tea urns, preserve existing96in base.
