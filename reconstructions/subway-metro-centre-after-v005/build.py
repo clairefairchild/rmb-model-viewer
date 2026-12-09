@@ -145,7 +145,7 @@ def surface(n,a,b,z0,z1,mat,uv=True):
 def finish(n,a,b,h=36*I,stripe=True):
  # Source0.036in seam dimension, actual physical18in course, no enlarged texture.
  surface('AFTER Tile '+n,a,b,0,h,tile);aa=Vector(a);bbv=Vector(b);length=(bbv-aa).length;t=(bbv-aa).normalized()
- normal=Vector((0,1,0)) if n in ['Dining wall','Front alcove end','Rear return'] else Vector((1,0,0)) if n=='Rear step' else Vector((-1,0,0)) if n in ['Front alcove return','Front pony end','Bathroom return','Service divider exposed front'] else Vector((0,-1,0))
+ normal=Vector((0,1,0)) if n in ['Dining wall','Front alcove end','Rear return'] else Vector((1,0,0)) if n in ['Rear step','Front storefront west','Front storefront east'] else Vector((-1,0,0)) if n in ['Front alcove return','Front pony end','Bathroom return','Service divider exposed front'] else Vector((0,-1,0))
  a=aa+normal*.00005;b=bbv+normal*.00005;aa=Vector(a);bbv=Vector(b)
  for z in [18*I]:
   if z<h:surface('AFTER Seam horizontal '+n,a,b,z-.018*I,z+.018*I,seam,False)
@@ -153,8 +153,8 @@ def finish(n,a,b,h=36*I,stripe=True):
   pos=aa+t*j*18*I;surface('AFTER Seam vertical '+n,pos-t*.018*I,pos+t*.018*I,0,h,seam,False)
  if stripe:
   normal=Vector((-(Vector(b)-Vector(a)).y,(Vector(b)-Vector(a)).x,0)).normalized() if n=='Rear return' else normal
-  pts=[Vector(a),Vector(b),Vector(b)+normal*.25*I,Vector(a)+normal*.25*I];verts=[(p.x,p.y,z*I) for z in [36,37] for p in pts];me=bpy.data.meshes.new('Source quarter-inch stripe');me.from_pydata(verts,[],[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]);me.materials.append(yellow);o=bpy.data.objects.new('AFTER Yellow stripe '+n,me);S.collection.objects.link(o);added.append(o.name)
- finishInventory.append({'section':n,'start':list(a),'end':list(b),'height_inches':h/I,'stripe':stripe,'source_module_inches':18})
+  pts=[Vector(a),Vector(b),Vector(b)+normal*.25*I,Vector(a)+normal*.25*I];stripeZ=[36,37] if h>=36*I else [h/I-1,h/I];verts=[(p.x,p.y,z*I) for z in stripeZ for p in pts];me=bpy.data.meshes.new('Source quarter-inch stripe');me.from_pydata(verts,[],[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]);me.materials.append(yellow);o=bpy.data.objects.new('AFTER Yellow stripe '+n,me);S.collection.objects.link(o);added.append(o.name)
+ finishInventory.append({'section':n,'start':list(a),'end':list(b),'height_inches':h/I,'stripe':stripe,'source_module_inches':18,'stripe_bottom_inches':(36 if h>=36*I else h/I-1) if stripe else None})
 # Existing decorative trim panels are finishes, not fixed shell geometry.
 for o in list(S.objects):
  if o.parent and o.parent.name in ['ASSET_WallFinishes','ASSET_RestroomWainscot']:remove(o)
@@ -171,6 +171,10 @@ for o in list(S.objects):
 finish('Dining wall',(0.960021,-5.7545,0),(18.776226,-5.7545,0))
 finish('Front alcove end',(-.15628,-7.650,0),(.89652,-7.650,0))
 finish('Front alcove return',(.89352,-7.65,0),(.89352,-5.84324,0))
+# Existing storefront sills are lower than source wainscot. Clip source tiles to
+# actual sill height and retain one-inch stripe at its top, never cover glazing.
+for name,obj in [('Front storefront west','Storefront sill'),('Front storefront east','Storefront sill.001')]:
+ sb=bounds([bpy.data.objects[obj]]);finish(name,(sb[1].x+.0003,sb[0].y,0),(sb[1].x+.0003,sb[1].y,0),h=sb[1].z)
 finish('Back kitchen corridor',(8.818798,-3.856,0),(14.92695,-3.856,0))
 for j,(a,b) in enumerate([(15.92135,16.38745),(17.38185,19.23225),(20.22665,20.33905)]):finish('Bathroom approach '+str(j),(a,-4.459,0),(b,-4.459,0))
 rw=bpy.data.objects['Rear return wall'];poly=max(rw.data.polygons,key=lambda p:(rw.matrix_world.to_3x3()@p.normal).y);pts=[rw.matrix_world@rw.data.vertices[k].co for k in poly.vertices];low=sorted([p for p in pts if p.z<.001],key=lambda p:p.x);assert len(low)==2
@@ -300,7 +304,7 @@ report={'status':'success','checks':checks,'source_hashes':{str(p):h for p,h in 
 (O/'revision-manifest.json').write_text(json.dumps(report,indent=2))
 # Inspection images only, overhead soffit cutaway after native/export.
 S.render.engine='CYCLES';S.cycles.device='CPU';S.cycles.samples=16;S.cycles.use_denoising=True;S.render.resolution_x=1440;S.render.resolution_y=900;S.render.resolution_percentage=100
-views=[('01-customer',(2.2,-4.15,1.7),(6.3,-2.7,.9),22,None),('02-employee',(6.4,-.85,1.8),(5.8,-2.65,1),22,None),('03-seven-table-proposal',(10,-3.5,22),(10,-3.5,0),24,22.5),('04-oven-support',(4.4,-1.4,1.6),(5.0,-2.6,1),26,None),('05-drinks',(1.3,-2.5,1.7),(1.6,-.3,1.3),30,None),('06-rear-shelves',(15.4,-1.2,2.2),(18,-1.4,1),23,None),('07-art-finishes',(11.5,-5.65,1.95),(11.5,-3.85,1.95),14,None),('08-entry',(2.9,-2.2,2.0),(.2,-2.8,1),22,None),('09-dining-proposal',(1,-4.2,1.75),(12,-5.1,.7),22,None),('11-shelves-overhead',(16.8,-1.8,10),(16.8,-1.8,0),24,7.8)]
+views=[('01-customer',(2.2,-4.15,1.7),(6.3,-2.7,.9),22,None),('02-employee',(6.4,-.85,1.8),(5.8,-2.65,1),22,None),('03-seven-table-proposal',(10,-3.5,22),(10,-3.5,0),24,22.5),('04-oven-support',(4.4,-1.4,1.6),(5.0,-2.6,1),26,None),('05-drinks',(1.3,-2.5,1.7),(1.6,-.3,1.3),30,None),('06-rear-shelves',(15.4,-1.2,2.2),(18,-1.4,1),23,None),('07-art-finishes',(11.5,-5.65,1.95),(11.5,-3.85,1.95),12,None),('08-entry',(2.9,-2.2,2.0),(.2,-2.8,1),22,None),('09-dining-proposal',(1,-4.2,1.75),(12,-5.1,.7),22,None),('11-shelves-overhead',(16.8,-1.8,10),(16.8,-1.8,0),24,7.8)]
 for name,loc,target,lens,ortho in views:
  d=bpy.data.cameras.new(name);o=bpy.data.objects.new(name,d);S.collection.objects.link(o);o.location=loc;o.rotation_euler=(Vector(target)-o.location).to_track_quat('-Z','Y').to_euler();d.lens=lens;d.clip_start=.02
  if ortho:d.type='ORTHO';d.ortho_scale=ortho
