@@ -246,7 +246,7 @@ for o in list(S.objects):
 arts=[]
 for j,(n,x) in enumerate(zip([sourceNames[4],sourceNames[5],sourceNames[4]],[9.5,11.5,13.4]),1):
  r=clone(src[n],f'AFTER Roni canvas {j:02d}')
- if 'cheesecake' in n:r.matrix_world=Matrix.Rotation(math.pi/2,4,'Z')@r.matrix_world
+ r.matrix_world=Matrix.Rotation(math.pi/2 if 'cheesecake' in n else math.pi,4,'Z')@r.matrix_world
  b=bb(r);r.location+=Vector((x-center(r).x,-3.842612-b[1].y,1.48-b[0].z));arts.append(r)
 checks['artwork']={'count':3,'source_designs':['cheese-pull','cheesecake','cheese-pull'],'dimensions_inches':[simple(bb(r))['inches'] for r in arts],'spacing_center_inches':[(center(arts[j+1]).x-center(arts[j]).x)/I for j in range(2)]}
 # Scope assertions and native reopen.
