@@ -68,3 +68,18 @@ for a,b in zip(tables,tables[1:]):
 report['pre_tuck_actual_back_mesh_min_distances_m']=contacts
 assert hashlib.sha256(N.read_bytes()).hexdigest()==h;report['candidate_native_hash_unchanged']=h;report['status']='passed' if not any(x['actual_obstructions'] for x in ventTests) else 'vent_support_adjustment_needed'
 (O/'native-independent-verification.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
+# Reconcile inherited provenance only after restoring untouched candidate state.
+# Native metadata changes do not alter the already-validated GLB or any geometry.
+bpy.ops.wm.open_mainfile(filepath=str(N.resolve()));S=bpy.context.scene;D=bpy.data.objects;bpy.context.view_layer.update()
+before={o.name:fingerprint(o) for o in S.objects}
+def physical(o):return hashjson({'mesh':meshhash(o) if o.type=='MESH' else None,'matrix':[list(r) for r in o.matrix_world],'parent':o.parent.name if o.parent else None,'visible':[o.hide_render,o.hide_viewport]})
+physicalBefore={o.name:physical(o) for o in S.objects};meta=[]
+for j,t in enumerate(sorted([o for o in S.objects if o.type=='EMPTY' and o.name.startswith('AFTER Dining table')],key=lambda o:center(o).x)):
+ t['provenance']='Derived from immutable Taquitos v036 table style; v006 explicit owner dimensions and same-style compact base accommodation for half-seat tuck. Not unchanged manufacturer geometry.';t['length_inches']=48 if j<4 else 24;t['depth_inches']=30;t['chairs']=4 if j<4 else 2;t['base_floor_plate_width_inches']=14;t['base_floor_plate_length_inches']=28 if j<4 else 16;t['stable_identifier_note']='Object name retains historical48x30 identifier; numeric dimensions describe current geometry.';meta.append(t.name)
+ot=D['AFTER Stainless table 60x30 oven and Nemco'];ot['provenance']='Custom fitted support derived from Taquitos steel-table style, not unchanged manufacturer geometry.';ot['oven_support_revision']='v006 custom102.25in length; rear edge flush pony, depth'+str(round((bb(ot)[1].y-bb(ot)[0].y)/I,5))+'in. Original aisle edge and all8appliance feet retained. Appliances unscaled.';meta.append(ot.name)
+D['AFTER Lincoln V2500 1353 QS oven']['support_placement']='v006 oven/Nemco positions and longitudinal arrangement preserved; shared custom support extended rearward to pony wall; all8foot pads supported.';meta.append('AFTER Lincoln V2500 1353 QS oven')
+assert all(physical(o)==physicalBefore[o.name] for o in S.objects)
+changed=[o.name for o in S.objects if fingerprint(o)!=before[o.name]];assert set(changed)<=set(meta)
+bpy.ops.wm.save_as_mainfile(filepath=str((O/'scene.blend').resolve()),compress=True);saved={o.name:fingerprint(o) for o in S.objects};bpy.ops.wm.open_mainfile(filepath=str((O/'scene.blend').resolve()));bpy.context.view_layer.update();assert all(fingerprint(bpy.data.objects[n])==v for n,v in saved.items());assert all(physical(bpy.data.objects[n])==v for n,v in physicalBefore.items())
+report['metadata_reconciled_objects']=changed;report['metadata_physical_fingerprints_unchanged']=True;report['final_native_sha256']=hashlib.sha256((O/'scene.blend').read_bytes()).hexdigest();report['validated_glb_sha256_unchanged']=hashlib.sha256((C/'model.glb').read_bytes()).hexdigest();R['files']['scene.blend']={'bytes':(O/'scene.blend').stat().st_size,'sha256':report['final_native_sha256']};R['independent_native_verification']=report;R['status']='success' if report['status']=='passed' else 'review_candidate';R['metadata_reconciled_objects']=changed
+(O/'revision-manifest.json').write_text(json.dumps(R,indent=2));(O/'native-independent-verification.json').write_text(json.dumps(report,indent=2));print('METADATA_REOPEN_OK')
