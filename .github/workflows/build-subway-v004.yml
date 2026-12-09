@@ -4,7 +4,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: [inspect, build]
+        options: [inspect, build, review]
         default: build
 permissions:
   contents: read
@@ -26,6 +26,11 @@ jobs:
           curl -fL --retry 2 https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz -o blender.tar.xz
           echo '975c58fcb244273838534bba771e64ad87739216b0f9b39a888531a49a72d845  blender.tar.xz' | sha256sum --check
           tar -xf blender.tar.xz
+      - name: Retrieve immutable candidate for cutaway review
+        if: inputs.stage == 'review'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 48231822936 --repo "$GITHUB_REPOSITORY" --name subway-fitout-build-48231822936 --dir input/candidate
       - name: Headless inspection or revision
         env:
           FITOUT_STAGE: ${{ inputs.stage }}

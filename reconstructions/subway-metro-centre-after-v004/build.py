@@ -33,7 +33,7 @@ for o in group(bpy.data.objects['ASSET_ServiceLine']):
 # only the longitudinal offset, never individual mesh handedness/orientation.
 bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath=str(T.resolve()))
 so=bpy.data.objects['Lineup_05_V2500-1353-QS'];sn=bpy.data.objects['Lineup_06_9020'];R=Matrix.Rotation(-math.pi/2,4,'Z')
-sourceOffset=R.to_3x3()@(center(sn)-center(so));targetOffset=Vector((-sourceOffset.x,sourceOffset.y,0))
+sourceOffset=R.to_3x3()@(center(sn)-center(so));targetOffset=Vector((-sourceOffset.x,sourceOffset.y,sourceOffset.z))
 sourcePair={'oven':simple(bb(so)),'nemco':simple(bb(sn)),'rotated_offset_inches':list(sourceOffset/I),'reversed_offset_inches':list(targetOffset/I),'operation':'Reverse X arrangement only, preserve +Y appliance fronts and geometry. Nemco is on oven left as viewed from its front.'}
 bpy.ops.wm.open_mainfile(filepath=str(N.resolve()));S=bpy.context.scene;bpy.context.view_layer.update()
 baseline={o.name:fingerprint(o) for o in S.objects};shapes={o.name:meshhash(o) for o in S.objects if o.type=='MESH'};beforeNames=set(baseline)
