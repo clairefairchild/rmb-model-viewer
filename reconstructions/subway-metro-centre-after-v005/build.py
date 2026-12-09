@@ -44,7 +44,7 @@ for n in sourceNames:
 for n in sourceMats:assets.add(bpy.data.materials[n])
 bpy.data.libraries.write(str((O/'source-assets.blend').resolve()),assets,compress=True)
 bpy.ops.wm.open_mainfile(filepath=str(N.resolve()));S=bpy.context.scene;bpy.context.view_layer.update()
-baseline={o.name:fingerprint(o) for o in S.objects};shapes={o.name:meshhash(o) for o in S.objects if o.type=='MESH'};materials={m.name:matfinger(m) for m in bpy.data.materials}
+baseline={o.name:fingerprint(o) for o in S.objects};geometry={o.name:hashjson([list(v.co) for v in o.data.vertices]) for o in S.objects if o.type=='MESH'};shapes={o.name:meshhash(o) for o in S.objects if o.type=='MESH'};materials={m.name:matfinger(m) for m in bpy.data.materials}
 raw=G.read_bytes();doc=json.loads(raw[20:20+struct.unpack_from('<I',raw,12)[0]]);web={n.get('name') for n in doc['nodes']};allowed=set();shapeAllowed=set();added=[];removed=[];checks={};limits=[];sourceCopies=[]
 def permit(r,shape=False):
  allowed.update(o.name for o in group(r))
@@ -145,14 +145,15 @@ def surface(n,a,b,z0,z1,mat,uv=True):
 def finish(n,a,b,h=36*I,stripe=True):
  # Source0.036in seam dimension, actual physical18in course, no enlarged texture.
  surface('AFTER Tile '+n,a,b,0,h,tile);aa=Vector(a);bbv=Vector(b);length=(bbv-aa).length;t=(bbv-aa).normalized()
- normal=Vector((0,1,0)) if n in ['Dining wall','Front alcove end','Rear return'] else Vector((1,0,0)) if n=='Rear step' else Vector((-1,0,0)) if n in ['Front alcove return','Front pony end'] else Vector((0,-1,0))
+ normal=Vector((0,1,0)) if n in ['Dining wall','Front alcove end','Rear return'] else Vector((1,0,0)) if n=='Rear step' else Vector((-1,0,0)) if n in ['Front alcove return','Front pony end','Bathroom return','Service divider exposed front'] else Vector((0,-1,0))
  a=aa+normal*.00005;b=bbv+normal*.00005;aa=Vector(a);bbv=Vector(b)
  for z in [18*I]:
   if z<h:surface('AFTER Seam horizontal '+n,a,b,z-.018*I,z+.018*I,seam,False)
  for j in range(1,math.ceil(length/(18*I))):
   pos=aa+t*j*18*I;surface('AFTER Seam vertical '+n,pos-t*.018*I,pos+t*.018*I,0,h,seam,False)
  if stripe:
-  pts=[Vector(a),Vector(b),Vector(a)+normal*.25*I,Vector(b)+normal*.25*I];lo=[min(p[k] for p in pts) for k in range(2)]+[36*I];hi=[max(p[k] for p in pts) for k in range(2)]+[37*I];box('AFTER Yellow stripe '+n,lo,hi,yellow)
+  normal=Vector((-(Vector(b)-Vector(a)).y,(Vector(b)-Vector(a)).x,0)).normalized() if n=='Rear return' else normal
+  pts=[Vector(a),Vector(b),Vector(b)+normal*.25*I,Vector(a)+normal*.25*I];verts=[(p.x,p.y,z*I) for z in [36,37] for p in pts];me=bpy.data.meshes.new('Source quarter-inch stripe');me.from_pydata(verts,[],[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]);me.materials.append(yellow);o=bpy.data.objects.new('AFTER Yellow stripe '+n,me);S.collection.objects.link(o);added.append(o.name)
  finishInventory.append({'section':n,'start':list(a),'end':list(b),'height_inches':h/I,'stripe':stripe,'source_module_inches':18})
 # Existing decorative trim panels are finishes, not fixed shell geometry.
 for o in list(S.objects):
@@ -165,14 +166,20 @@ for o in list(S.objects):
   permit(o,True);o.data=o.data.copy();idx=len(o.data.materials);o.data.materials.append(white);count=0
   for p in o.data.polygons:
    norm=o.matrix_world.to_3x3()@p.normal
-   if (o.name.startswith('Service rear divider') and norm.x<-.9) or (o.name.startswith('Rear return') and norm.y>.9) or (not o.name.startswith(('Service rear divider','Rear return')) and norm.y<-.9):p.material_index=idx;count+=1
+   if (o.name.startswith('Service rear divider') and (norm.x<-.9 or norm.y<-.9)) or (o.name.startswith('Rear return') and norm.y>.9) or (not o.name.startswith(('Service rear divider','Rear return')) and norm.y<-.9):p.material_index=idx;count+=1
   whiteFaces.append({'object':o.name,'faces':count})
 finish('Dining wall',(0.960021,-5.7545,0),(18.776226,-5.7545,0))
 finish('Front alcove end',(-.15628,-7.650,0),(.89652,-7.650,0))
 finish('Front alcove return',(.89352,-7.65,0),(.89352,-5.84324,0))
 finish('Back kitchen corridor',(8.818798,-3.856,0),(14.92695,-3.856,0))
 for j,(a,b) in enumerate([(15.92135,16.38745),(17.38185,19.23225),(20.22665,20.33905)]):finish('Bathroom approach '+str(j),(a,-4.459,0),(b,-4.459,0))
-finish('Rear return',(18.83972,-8.1629,0),(20.33905,-8.1629,0))
+rw=bpy.data.objects['Rear return wall'];poly=max(rw.data.polygons,key=lambda p:(rw.matrix_world.to_3x3()@p.normal).y);pts=[rw.matrix_world@rw.data.vertices[k].co for k in poly.vertices];low=sorted([p for p in pts if p.z<.001],key=lambda p:p.x);assert len(low)==2
+finish('Rear return',low[0]+Vector((0,.0003,0)),low[1]+Vector((0,.0003,0)))
+finish('Bathroom return',(15.81755,-4.37128,0),(15.81755,-3.83261,0))
+surface('AFTER White bathroom return',(15.81755,-4.37128,0),(15.81755,-3.83261,0),37*I,3.048,white,False)
+whiteFaces.append({'object':'AFTER White bathroom return','faces':1})
+finish('Service divider exposed front',(8.75499,-3.76911,0),(8.75499,-3.2591,0))
+finish('Service divider end',(8.75529,-3.7694,0),(8.88229,-3.7694,0))
 finish('Rear step',(18.8429,-8.16615,0),(18.8429,-5.84324,0))
 # Front beverage wall is public; preserve countertop contact, expose finish to sides.
 finish('Beverage front side',(2.5251,-.0032,0),(3.39589,-.0032,0))
@@ -219,7 +226,7 @@ for j,x in enumerate(centers,1):
 checks['seating_tables']=7;checks['seating_chairs']=28;checks['seating_status']='PROPOSAL ONLY, not usable with current rear corridor. Seven shown exactly as requested, no furniture scaling.'
 checks['table_dimensions_inches']=[simple(bb(t))['inches'] for t in tables]
 checks['between_chair_backs_inches']=[(bb(chairs[(j+1)*4])[0].x-bb(chairs[j*4+2])[1].x)/I for j in range(6)]
-checks['rear_corridor_aisle_inches']=(-3.856-max(bb(t)[1].y for t in tables))/I;checks['bathroom_approach_aisle_inches']=(-4.459-max(bb(t)[1].y for t in tables))/I
+checks['rear_corridor_aisle_inches']=(-3.8624-max(bb(t)[1].y for t in tables))/I;checks['bathroom_approach_aisle_inches']=(-4.4654-max(bb(t)[1].y for t in tables))/I
 checks['front_customer_aisle_inches']=(-3.2591-max(bb(t)[1].y for t in tables))/I
 checks['best_verified_layout']={'between_chair_backs_inches':(2.7-1.7018)/I,'front_customer_aisle_inches':checks['front_customer_aisle_inches'],'tables':3,'seats':12,'table_centers_x_m':[2.2,4.9,7.6],'rule':'36in clear circulation route and36in between chair backs with same side/orientation, fixed walls. Best verified, not code certification. Rear corridor width~75.6in cannot hold48in table depth plus36in aisle.'}
 # A visible geometric annotation prevents live seven-seat test being mistaken for
@@ -272,6 +279,8 @@ for r in independent:
 assert not ac,ac;checks['architecture_intersections']=ac;checks['architecture_aabb_resolved']=aabbResolved
 changed=[n for n,h in baseline.items() if n not in removed and fingerprint(bpy.data.objects[n])!=h];assert set(changed)<=allowed,set(changed)-allowed
 shapeChanges=[n for n,h in shapes.items() if n not in removed and meshhash(bpy.data.objects[n])!=h];assert set(shapeChanges)<=shapeAllowed,set(shapeChanges)-shapeAllowed
+geometryChanges=[n for n,h in geometry.items() if n not in removed and hashjson([list(v.co) for v in bpy.data.objects[n].data.vertices])!=h];assert all(n.startswith('AFTER Stainless table 60x30 oven and Nemco') for n in geometryChanges),geometryChanges
+checks['original_vertex_geometry_changes']=geometryChanges
 assert all(matfinger(bpy.data.materials[n])==h for n,h in materials.items()),'existing shared material changed'
 S['revision']='Subway AFTER v005, seven-table feasibility proposal with source finishes and equipment';S['seating_status']=checks['seating_status'];S['trash_source_status']=checks['trash_source_blocker']
 # Remove the unlinked extraction source datablocks from the deliverable; copies retain data.
@@ -291,7 +300,7 @@ report={'status':'success','checks':checks,'source_hashes':{str(p):h for p,h in 
 (O/'revision-manifest.json').write_text(json.dumps(report,indent=2))
 # Inspection images only, overhead soffit cutaway after native/export.
 S.render.engine='CYCLES';S.cycles.device='CPU';S.cycles.samples=16;S.cycles.use_denoising=True;S.render.resolution_x=1440;S.render.resolution_y=900;S.render.resolution_percentage=100
-views=[('01-customer',(2.2,-4.15,1.7),(6.3,-2.7,.9),22,None),('02-employee',(6.4,-.85,1.8),(5.8,-2.65,1),22,None),('03-seven-table-proposal',(10,-3.5,22),(10,-3.5,0),24,22.5),('04-oven-support',(4.4,-1.4,1.6),(5.0,-2.6,1),26,None),('05-drinks',(1.3,-2.5,1.7),(1.6,-.3,1.3),30,None),('06-rear-shelves',(15.4,-1.2,2.2),(18,-1.4,1),23,None),('07-art-finishes',(10.6,-5.4,1.9),(11.5,-3.85,1.6),24,None),('08-entry',(2.9,-2.2,2.0),(.2,-2.8,1),22,None),('09-dining-proposal',(1,-4.2,1.75),(12,-5.1,.7),22,None)]
+views=[('01-customer',(2.2,-4.15,1.7),(6.3,-2.7,.9),22,None),('02-employee',(6.4,-.85,1.8),(5.8,-2.65,1),22,None),('03-seven-table-proposal',(10,-3.5,22),(10,-3.5,0),24,22.5),('04-oven-support',(4.4,-1.4,1.6),(5.0,-2.6,1),26,None),('05-drinks',(1.3,-2.5,1.7),(1.6,-.3,1.3),30,None),('06-rear-shelves',(15.4,-1.2,2.2),(18,-1.4,1),23,None),('07-art-finishes',(11.5,-5.65,1.95),(11.5,-3.85,1.95),14,None),('08-entry',(2.9,-2.2,2.0),(.2,-2.8,1),22,None),('09-dining-proposal',(1,-4.2,1.75),(12,-5.1,.7),22,None),('11-shelves-overhead',(16.8,-1.8,10),(16.8,-1.8,0),24,7.8)]
 for name,loc,target,lens,ortho in views:
  d=bpy.data.cameras.new(name);o=bpy.data.objects.new(name,d);S.collection.objects.link(o);o.location=loc;o.rotation_euler=(Vector(target)-o.location).to_track_quat('-Z','Y').to_euler();d.lens=lens;d.clip_start=.02
  if ortho:d.type='ORTHO';d.ortho_scale=ortho
