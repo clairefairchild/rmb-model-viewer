@@ -39,10 +39,10 @@ for o in root.children:o.data.transform(Matrix.Translation(shift))
 tb=bb(table);ob=bb(root);depth=ob[1].y-ob[0].y
 # The reused approximate-layout asset has asymmetric body/leg offsets.
 # Center the actual four-leg envelope on the30in top, never center by enclosure.
-legLocal=bounds([o for o in root.children if 'Adjustable leg' in o.name]);legCenterY=(legLocal[0].y+legLocal[1].y)/2
+legLocal=bounds([o for o in root.children if o.name.split(' | ')[-1].startswith('Foot')]);legCenterY=(legLocal[0].y+legLocal[1].y)/2
 root.location=(table.location.x,(tb[0].y+tb[1].y)/2-legCenterY,tb[1].z);bpy.context.view_layer.update();ob=bb(root)
 root['source_group']='Lineup_05_V2500-1353-QS';root['model_number']='V2500/1353-QS';root['source_sha256']=expected[T];root['geometry_policy']='Exact source mesh copies with rigid placement only; no scaling';root['support_basis']='Lincoln spec7854A 08/24 p2:18.25in lateral and19in fore-aft leg centers. Operator manual p6:legs required; p7:rear leg mounting rings secured to countertop. Body envelope is not support footprint.';root['installation_note']='Mount rear leg rings to steel top per manufacturer. Rings/fasteners not dimensioned in source, not fabricated here. Placement visualization, not installation certification.';root['support_placement']='Four modeled leg envelopes centered fore-aft on30in top; asymmetric housing projection retained from approximate source asset';root['working_front_world']='+Y employee aisle';table['oven_support_revision']='v003:30in depth preserved; source oven four feet fully supported, enclosure projection separated from leg-support footprint'
-legs=[o for o in root.children if 'Adjustable leg' in o.name];assert len(legs)==4,len(legs)
+legs=[o for o in root.children if o.name.split(' | ')[-1].startswith('Foot')];assert len(legs)==4,len(legs)
 feet=[bounds([o]) for o in legs];legEnvelope=bounds(legs);margins={'left':(legEnvelope[0].x-tb[0].x)/I,'right':(tb[1].x-legEnvelope[1].x)/I,'rear':(legEnvelope[0].y-tb[0].y)/I,'front':(tb[1].y-legEnvelope[1].y)/I};assert min(margins.values())>1,margins
 legCenters=[(f[0]+f[1])/2 for f in feet];legCenterSpans=[(max(c[k] for c in legCenters)-min(c[k] for c in legCenters))/I for k in [0,1]];assert abs(legCenterSpans[0]-18.25)<.001 and abs(legCenterSpans[1]-19)<.001,legCenterSpans
 supportgaps=[(f[0].z-tb[1].z)/I for f in feet];assert max(abs(x) for x in supportgaps)<.001,supportgaps
