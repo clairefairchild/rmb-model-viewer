@@ -1,0 +1,866 @@
+{
+  "revision": "Subway AFTER v005",
+  "status": "Verified design visualization with seating/source limitations",
+  "checks": {
+    "steam_depth_offset_to_preserve_door_inches": -8.016768402940645,
+    "steam_to_screen_inches": 1.4232838247704693,
+    "front_table_boundary": "Service low end wall wall, employee-facing X=3.510197877883911",
+    "long_screen_start_offset_inches": 0.4999937973623201,
+    "food_line_shift_inches": 40.28151354451818,
+    "fixed_boundary": "Service rear divider wall, front X=8.755297660827637",
+    "custom_table_inches": [
+      102.2500228881836,
+      30.000041961669922,
+      35.5
+    ],
+    "food_line_boundary_contact_inches": 0.0,
+    "table_front_pony_edge_gap_inches": 0.0,
+    "oven_table_back_edge_gap_inches": 0.0,
+    "support_edge_gaps_inches": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "nemco_on_oven_right_clearance_inches": 24.0000026432548,
+    "oven_to_steam_inches": 72.24999074860821,
+    "oven_to_customer_screen_inches": 6.0000006608137,
+    "employee_aisle_inches": 65.42224231762407,
+    "service_aisle_inches": 47.42224231762407,
+    "foot_support": {
+      "AFTER Lincoln V2500 1353 QS oven": [
+        {
+          "foot": "AFTER Oven | Foot",
+          "margins_inches": [
+            95.36500052204282,
+            5.965026344839982,
+            26.849949453759383,
+            2.23009605107345
+          ],
+          "four_corner_hits": 4
+        },
+        {
+          "foot": "AFTER Oven | Foot.001",
+          "margins_inches": [
+            95.36501929515929,
+            5.965007571723517,
+            7.84995049003541,
+            21.23009501479742
+          ],
+          "four_corner_hits": 4
+        },
+        {
+          "foot": "AFTER Oven | Foot.002",
+          "margins_inches": [
+            77.11499694764144,
+            24.215029919241356,
+            26.849949453759383,
+            2.23009605107345
+          ],
+          "four_corner_hits": 4
+        },
+        {
+          "foot": "AFTER Oven | Foot.003",
+          "margins_inches": [
+            77.11501572075791,
+            24.215011146124894,
+            7.84995049003541,
+            21.23009501479742
+          ],
+          "four_corner_hits": 4
+        }
+      ],
+      "AFTER Nemco 9020 chiller": [
+        {
+          "foot": "AFTER Nemco 9020 chiller | Qualitative rubber foot",
+          "margins_inches": [
+            40.99501399543342,
+            60.49499736996148,
+            7.851762095774253,
+            21.39480095210038
+          ],
+          "four_corner_hits": 4
+        },
+        {
+          "foot": "AFTER Nemco 9020 chiller | Qualitative rubber foot.001",
+          "margins_inches": [
+            40.99501399543342,
+            60.49499736996148,
+            1.0654494518370141,
+            28.181104209479386
+          ],
+          "four_corner_hits": 4
+        },
+        {
+          "foot": "AFTER Nemco 9020 chiller | Qualitative rubber foot.002",
+          "margins_inches": [
+            28.99501267380602,
+            72.49499869158888,
+            7.85175270921602,
+            21.39480095210038
+          ],
+          "four_corner_hits": 4
+        },
+        {
+          "foot": "AFTER Nemco 9020 chiller | Qualitative rubber foot.003",
+          "margins_inches": [
+            28.99501267380602,
+            72.49499869158888,
+            1.0654494518370141,
+            28.181104209479386
+          ],
+          "four_corner_hits": 4
+        }
+      ]
+    },
+    "four_feet_fully_supported": true,
+    "finishes": [
+      {
+        "section": "Dining wall",
+        "start": [
+          0.9600210189819336,
+          -5.754449844360352,
+          0.0
+        ],
+        "end": [
+          18.776226043701172,
+          -5.754449844360352,
+          0.0
+        ],
+        "height_inches": 36.0,
+        "stripe": true,
+        "source_module_inches": 18,
+        "stripe_bottom_inches": 36
+      },
+      {
+        "section": "Front alcove end",
+        "start": [
+          -0.15627999603748322,
+          -7.64995002746582,
+          0.0
+        ],
+        "end": [
+          0.8965200185775757,
+          -7.64995002746582,
+          0.0
+        ],
+        "height_inches": 36.0,
+        "stripe": true,
+        "source_module_inches": 18,
+        "stripe_bottom_inches": 36
+      },
+      {
+        "section": "Front alcove return",
+        "start": [
+          0.8934699892997742,
+          -7.650000095367432,
+          0.0
+        ],
+        "end": [
+          0.8934699892997742,
+          -5.843239784240723,
+          0.0
+        ],
+        "height_inches": 36.0,
+        "stripe": true,
+        "source_module_inches": 18,
+        "stripe_bottom_inches": 36
+      },
+      {
+        "section": "Front storefront west",
+        "start": [
+          -0.029649993404746056,
+          -3.233853578567505,
+          0.0
+        ],
+        "end": [
+          -0.029649993404746056,
+          0.0,
+          0.0
+        ],
+        "height_inches": 23.622048182750312,
+        "stripe": true,
+        "source_module_inches": 18,
+        "stripe_bottom_inches": 22.622048182750312
+      },
+      {
+        "section": "Front storefront east",
+        "start": [
+          -0.029649993404746056,
+          -7.720000267028809,
+          0.0
+        ],
+        "end": [
+          -0.029649993404746056,
+          -5.062653541564941,
+          0.0
+        ],
+        "height_inches": 23.622048182750312,
+        "stripe": true,
+        "source_module_inches": 18,
+        "stripe_bottom_inches": 22.622048182750312
+      },
+      {
+        "section": "Back kitchen corridor",
+        "start": [
+          8.818798065185547,
+          -3.8560500144958496,
+          0.0
+        ],
+        "end": [
+          14.926950454711914,
+          -3.8560500144958496,
+          0.0
+        ],
+        "height_inches": 36.0,
+        "stripe": true,
+        "source_module_inches": 18,
+        "stripe_bottom_inches": 36
+      },
+      {
+        "section": "Bathroom approach 0",
+        "start": [
+          15.92134952545166,
+          -4.459050178527832,
+          0.0
+        ],
+        "end": [
+          16.387449264526367,
+          -4.459050178527832,
+          0.0
+        ],
+        "height_inches": 36.0,
+        "stripe": true,
+        "source_module_inches": 18,
+        "stripe_bottom_inches": 36
+      },
+      {
+        "section": "Bathroom approach 1",
+        "start": [
+          17.38184928894043,
+          -4.459050178527832,
+          0.0
+        ],
+        "end": [
+          19.232250213623047,
+          -4.459050178527832,
+          0.0
+        ],
+        "height_inches": 36.0,
+        "stripe": true,
+        "source_module_inches": 18,
+        "stripe_bottom_inches": 36
+      },
+      {
+        "section": "Bathroom approach 2",
+        "start": [
+          20.22665023803711,
+          -4.459050178527832,
+          0.0
+        ],
+        "end": [
+          20.33905029296875,
+          -4.459050178527832,
+          0.0
+        ],
+        "height_inches": 36.0,
+        "stripe": true,
+        "source_module_inches": 18,
+        "stripe_bottom_inches": 36
+      },
+      {
+        "section": "Rear return",
+        "start": [
+          18.77869987487793,
+          -8.165799140930176,
+          0.0
+        ],
+        "end": [
+          20.405025482177734,
+          -8.229299545288086,
+          0.0
+        ],
+        "height_inches": 36.0,
+        "stripe": true,
+        "source_module_inches": 18,
+        "stripe_bottom_inches": 36
+      },
+      {
+        "section": "Bathroom return",
+        "start": [
+          15.817500114440918,
+          -4.371280193328857,
+          0.0
+        ],
+        "end": [
+          15.817500114440918,
+          -3.8326098918914795,
+          0.0
+        ],
+        "height_inches": 36.0,
+        "stripe": true,
+        "source_module_inches": 18,
+        "stripe_bottom_inches": 36
+      },
+      {
+        "section": "Service divider exposed front",
+        "start": [
+          8.754940032958984,
+          -3.7691099643707275,
+          0.0
+        ],
+        "end": [
+          8.754940032958984,
+          -3.2590999603271484,
+          0.0
+        ],
+        "height_inches": 36.0,
+        "stripe": true,
+        "source_module_inches": 18,
+        "stripe_bottom_inches": 36
+      },
+      {
+        "section": "Service divider end",
+        "start": [
+          8.755290031433105,
+          -3.7694499492645264,
+          0.0
+        ],
+        "end": [
+          8.88228988647461,
+          -3.7694499492645264,
+          0.0
+        ],
+        "height_inches": 36.0,
+        "stripe": true,
+        "source_module_inches": 18,
+        "stripe_bottom_inches": 36
+      },
+      {
+        "section": "Rear step",
+        "start": [
+          18.84294891357422,
+          -8.166150093078613,
+          0.0
+        ],
+        "end": [
+          18.84294891357422,
+          -5.843239784240723,
+          0.0
+        ],
+        "height_inches": 36.0,
+        "stripe": true,
+        "source_module_inches": 18,
+        "stripe_bottom_inches": 36
+      },
+      {
+        "section": "Beverage front side",
+        "start": [
+          2.525099992752075,
+          -0.0032499998342245817,
+          0.0
+        ],
+        "end": [
+          3.3958899974823,
+          -0.0032499998342245817,
+          0.0
+        ],
+        "height_inches": 36.0,
+        "stripe": true,
+        "source_module_inches": 18,
+        "stripe_bottom_inches": 36
+      },
+      {
+        "section": "Long pony screen",
+        "start": [
+          3.522897720336914,
+          -3.2591500282287598,
+          0.0
+        ],
+        "end": [
+          8.755297660827637,
+          -3.2591500282287598,
+          0.0
+        ],
+        "height_inches": 36.0,
+        "stripe": false,
+        "source_module_inches": 18,
+        "stripe_bottom_inches": null
+      },
+      {
+        "section": "Front pony end",
+        "start": [
+          3.408247709274292,
+          -3.233853578567505,
+          0.0
+        ],
+        "end": [
+          3.408247709274292,
+          2.220538641850567e-09,
+          0.0
+        ],
+        "height_inches": 36.0,
+        "stripe": false,
+        "source_module_inches": 18,
+        "stripe_bottom_inches": null
+      }
+    ],
+    "white_customer_wall_objects": [
+      {
+        "object": "Rear return wall",
+        "faces": 1
+      },
+      {
+        "object": "Service rear divider pier",
+        "faces": 2
+      },
+      {
+        "object": "Service rear divider door head",
+        "faces": 2
+      },
+      {
+        "object": "Service rear divider wall",
+        "faces": 2
+      },
+      {
+        "object": "Back room corridor partition pier",
+        "faces": 3
+      },
+      {
+        "object": "Back room corridor partition door head",
+        "faces": 3
+      },
+      {
+        "object": "Restroom front pier",
+        "faces": 3
+      },
+      {
+        "object": "Restroom front door head",
+        "faces": 3
+      },
+      {
+        "object": "Restroom front pier.001",
+        "faces": 3
+      },
+      {
+        "object": "Restroom front door head.001",
+        "faces": 3
+      },
+      {
+        "object": "Restroom front wall",
+        "faces": 3
+      },
+      {
+        "object": "AFTER White bathroom return",
+        "faces": 1
+      }
+    ],
+    "white_wall_section_count": 12,
+    "source_tile_interpretation": "Source is18x18in UV tiles, two courses to36in AFF, yellow36..37in.32in is not source tile or source wainscot dimension; exact source treatment followed.",
+    "drinks": {
+      "coke": {
+        "min": [
+          1.609999179840088,
+          -0.7949999570846558,
+          0.9827000498771667
+        ],
+        "max": [
+          2.3719992637634277,
+          -0.015537284314632416,
+          1.9923499822616577
+        ],
+        "inches": [
+          30.000003814697266,
+          30.68750762939453,
+          39.75
+        ]
+      },
+      "tea_count": 2,
+      "tea": [
+        {
+          "min": [
+            0.7500000596046448,
+            -0.5899999141693115,
+            0.9700000286102295
+          ],
+          "max": [
+            0.9074801802635193,
+            -0.11501987278461456,
+            1.5237200260162354
+          ],
+          "inches": [
+            6.200004577636719,
+            18.700002670288086,
+            21.799999237060547
+          ]
+        },
+        {
+          "min": [
+            1.0000001192092896,
+            -0.5899999141693115,
+            0.9700000286102295
+          ],
+          "max": [
+            1.1574801206588745,
+            -0.11501987278461456,
+            1.5237200260162354
+          ],
+          "inches": [
+            6.200000286102295,
+            18.700002670288086,
+            21.799999237060547
+          ]
+        }
+      ],
+      "existing_top_inches": [
+        97.37796020507812,
+        25.968503952026367,
+        1.9685020446777344
+      ],
+      "adapter_inches": [
+        32.283470153808594,
+        31.10236358642578,
+        0.5000031590461731
+      ],
+      "support": "Full native base footprint on new half-inch steel adapter, two front legs and braces. Original96in cabinet and top unchanged. Design support, not certified fabrication. No ice head copied.",
+      "front_direction": "-Y customer approach"
+    },
+    "seating_tables": 7,
+    "seating_chairs": 28,
+    "seating_status": "PROPOSAL ONLY, not usable with current rear corridor. Seven shown exactly as requested, no furniture scaling.",
+    "table_dimensions_inches": [
+      [
+        30.000003814697266,
+        48.000003814697266,
+        29.250001907348633
+      ],
+      [
+        30.000003814697266,
+        48.000003814697266,
+        29.250001907348633
+      ],
+      [
+        30.000003814697266,
+        48.000003814697266,
+        29.250001907348633
+      ],
+      [
+        30.000041961669922,
+        48.000003814697266,
+        29.250001907348633
+      ],
+      [
+        30.000041961669922,
+        48.000003814697266,
+        29.250001907348633
+      ],
+      [
+        30.000041961669922,
+        48.000003814697266,
+        29.250001907348633
+      ],
+      [
+        30.000003814697266,
+        48.000003814697266,
+        29.250001907348633
+      ]
+    ],
+    "between_chair_backs_inches": [
+      23.551193747933457,
+      23.551193747933457,
+      23.551193747933457,
+      23.55121252104992,
+      23.55121252104992,
+      23.55121252104992
+    ],
+    "rear_corridor_aisle_inches": 26.29920469869779,
+    "bathroom_approach_aisle_inches": 2.5590472183828354,
+    "front_customer_aisle_inches": 50.05117320263479,
+    "best_verified_layout": {
+      "between_chair_backs_inches": 39.29921259842521,
+      "front_customer_aisle_inches": 50.05117320263479,
+      "tables": 3,
+      "seats": 12,
+      "table_centers_x_m": [
+        2.2,
+        4.9,
+        7.6
+      ],
+      "rule": "36in clear circulation route and36in between chair backs with same side/orientation, fixed walls. Best verified, not code certification. Rear corridor width~75.6in cannot hold48in table depth plus36in aisle."
+    },
+    "trash_bins": 0,
+    "trash_source_blocker": "No trash-bin assets exist in exact Taquitos v036 native object inventory or live GLB; only unrelated Waukee library bins found. No substitute copied.",
+    "west_basis": "PLAN_COORDINATE_FRAME owner convention North=+X, East=-Y, West=+Y; not surveyed geographic north. Requested zone west of entry isY>-3.23385.",
+    "shelves": {
+      "count": 7,
+      "bounds": [
+        {
+          "min": [
+            14.050000190734863,
+            -0.5100003480911255,
+            0.0
+          ],
+          "max": [
+            15.250149726867676,
+            -0.05994406342506409,
+            1.8287999629974365
+          ],
+          "inches": [
+            47.24998092651367,
+            17.718751907348633,
+            72.0
+          ]
+        },
+        {
+          "min": [
+            15.300000190734863,
+            -0.5100003480911255,
+            0.0
+          ],
+          "max": [
+            16.500150680541992,
+            -0.05994406342506409,
+            1.8287999629974365
+          ],
+          "inches": [
+            47.25001907348633,
+            17.718751907348633,
+            72.0
+          ]
+        },
+        {
+          "min": [
+            16.549999237060547,
+            -0.5100003480911255,
+            0.0
+          ],
+          "max": [
+            17.75014877319336,
+            -0.05994406342506409,
+            1.8287999629974365
+          ],
+          "inches": [
+            47.24998092651367,
+            17.718751907348633,
+            72.0
+          ]
+        },
+        {
+          "min": [
+            17.799999237060547,
+            -0.5100003480911255,
+            0.0
+          ],
+          "max": [
+            19.00014877319336,
+            -0.05994406342506409,
+            1.8287999629974365
+          ],
+          "inches": [
+            47.24998092651367,
+            17.718751907348633,
+            72.0
+          ]
+        },
+        {
+          "min": [
+            15.350000381469727,
+            -2.3199996948242188,
+            0.0
+          ],
+          "max": [
+            16.55014991760254,
+            -1.8699434995651245,
+            1.8287999629974365
+          ],
+          "inches": [
+            47.24998092651367,
+            17.718748092651367,
+            72.0
+          ]
+        },
+        {
+          "min": [
+            16.600000381469727,
+            -2.3199996948242188,
+            0.0
+          ],
+          "max": [
+            17.80014991760254,
+            -1.8699434995651245,
+            1.8287999629974365
+          ],
+          "inches": [
+            47.24998092651367,
+            17.718748092651367,
+            72.0
+          ]
+        },
+        {
+          "min": [
+            17.850000381469727,
+            -2.3199996948242188,
+            0.0
+          ],
+          "max": [
+            19.05014991760254,
+            -1.8699434995651245,
+            1.8287999629974365
+          ],
+          "inches": [
+            47.24998092651367,
+            17.718748092651367,
+            72.0
+          ]
+        }
+      ],
+      "minimum_cross_aisle_inches": 53.54106895566925,
+      "utility_side_gap_inches": 20.267005980215018,
+      "finish": "Exact source chrome-plated wire, not solid stainless. Native47.25in length, no4ft scaling."
+    },
+    "artwork": {
+      "count": 3,
+      "source_designs": [
+        "cheese-pull",
+        "cheesecake",
+        "cheese-pull"
+      ],
+      "dimensions_inches": [
+        [
+          24.000001907348633,
+          1.500009536743164,
+          36.00001525878906
+        ],
+        [
+          24.000001907348633,
+          1.500009536743164,
+          35.999996185302734
+        ],
+        [
+          24.000001907348633,
+          1.500009536743164,
+          36.00001525878906
+        ]
+      ],
+      "spacing_center_inches": [
+        78.74015748031496,
+        74.80313458780604
+      ]
+    },
+    "independent_fixture_intersections": [],
+    "architecture_intersections": [],
+    "architecture_aabb_resolved": [
+      [
+        "AFTER Stainless table 60x30 oven and Nemco",
+        "Low wall-1 faceplate",
+        "No evaluated mesh intersections; open table volume is not solid."
+      ],
+      [
+        "AFTER Stainless table 60x30 oven and Nemco",
+        "Low wall-1 socket",
+        "No evaluated mesh intersections; open table volume is not solid."
+      ],
+      [
+        "AFTER Stainless table 60x30 oven and Nemco",
+        "Low wall-1 socket.001",
+        "No evaluated mesh intersections; open table volume is not solid."
+      ],
+      [
+        "AFTER Stainless table 60x30 oven and Nemco",
+        "Low wall-1 socket.002",
+        "No evaluated mesh intersections; open table volume is not solid."
+      ],
+      [
+        "AFTER Stainless table 60x30 oven and Nemco",
+        "Low wall-1 socket.003",
+        "No evaluated mesh intersections; open table volume is not solid."
+      ],
+      [
+        "AFTER Stainless table 60x30 oven and Nemco",
+        "Low wall1 faceplate",
+        "No evaluated mesh intersections; open table volume is not solid."
+      ],
+      [
+        "AFTER Stainless table 60x30 oven and Nemco",
+        "Low wall1 socket",
+        "No evaluated mesh intersections; open table volume is not solid."
+      ],
+      [
+        "AFTER Stainless table 60x30 oven and Nemco",
+        "Low wall1 socket.001",
+        "No evaluated mesh intersections; open table volume is not solid."
+      ],
+      [
+        "AFTER Stainless table 60x30 oven and Nemco",
+        "Low wall1 socket.002",
+        "No evaluated mesh intersections; open table volume is not solid."
+      ],
+      [
+        "AFTER Stainless table 60x30 oven and Nemco",
+        "Low wall1 socket.003",
+        "No evaluated mesh intersections; open table volume is not solid."
+      ]
+    ],
+    "original_vertex_geometry_changes": [
+      "AFTER Stainless table 60x30 oven and Nemco | Clamp recessed ",
+      "AFTER Stainless table 60x30 oven and Nemco | Clamp recessed set",
+      "AFTER Stainless table 60x30 oven and Nemco | Clamp recessed se",
+      "AFTER Stainless table 60x30 oven and Nemco | Clamp recessed s",
+      "AFTER Stainless table 60x30 oven and Nemco | Foot LB | plastic ",
+      "AFTER Stainless table 60x30 oven and Nemco | Foot LF | plastic ",
+      "AFTER Stainless table 60x30 oven and Nemco | Foot RB | plastic ",
+      "AFTER Stainless table 60x30 oven and Nemco | Foot RF | plastic ",
+      "AFTER Stainless table 60x30 oven and Nemco | Gusset LB | galvan",
+      "AFTER Stainless table 60x30 oven and Nemco | Gusset LF | galvan",
+      "AFTER Stainless table 60x30 oven and Nemco | Gusset RB | galvan",
+      "AFTER Stainless table 60x30 oven and Nemco | Gusset RF | galvan",
+      "AFTER Stainless table 60x30 oven and Nemco | Leg LB | galvanize",
+      "AFTER Stainless table 60x30 oven and Nemco | Leg LF | galvanize",
+      "AFTER Stainless table 60x30 oven and Nemco | Leg RB | galvanize",
+      "AFTER Stainless table 60x30 oven and Nemco | Leg RF | galvanize",
+      "AFTER Stainless table 60x30 oven and Nemco | Shelf clamp LB | d",
+      "AFTER Stainless table 60x30 oven and Nemco | Shelf clamp LF | d",
+      "AFTER Stainless table 60x30 oven and Nemco | Shelf clamp RB | d",
+      "AFTER Stainless table 60x30 oven and Nemco | Shelf clamp RF | d",
+      "AFTER Stainless table 60x30 oven and Nemco | Top | 84in width s",
+      "AFTER Stainless table 60x30 oven and Nemco | Top | front 1-5/8i",
+      "AFTER Stainless table 60x30 oven and Nemco | Top | front unders",
+      "AFTER Stainless table 60x30 oven and Nemco | Top | rear 1-5/8in",
+      "AFTER Stainless table 60x30 oven and Nemco | Top | rear undersi",
+      "AFTER Stainless table 60x30 oven and Nemco | Top | square side",
+      "AFTER Stainless table 60x30 oven and Nemco | Top | square side ",
+      "AFTER Stainless table 60x30 oven and Nemco | Undershelf | 78.25",
+      "AFTER Stainless table 60x30 oven and Nemco | Undershelf | long",
+      "AFTER Stainless table 60x30 oven and Nemco | Undershelf | long ",
+      "AFTER Stainless table 60x30 oven and Nemco | Undershelf | shor",
+      "AFTER Stainless table 60x30 oven and Nemco | Undershelf | short",
+      "AFTER Stainless table 60x30 oven and Nemco | Undertop galvani",
+      "AFTER Stainless table 60x30 oven and Nemco | Undertop galvanize",
+      "AFTER Stainless table 60x30 oven and Nemco | Undertop galvaniz"
+    ]
+  },
+  "limitations": [
+    "Seven-table layout is a fit test, not a usable seating recommendation. Rear aisle and bathroom approach too narrow. Three-table12seat alternative verified separately.",
+    "Exact Taquitos source has no trash bins; no unrelated substitute invented.",
+    "Source tile18x18in to36in, not32in. Three pictures use2exact source designs, one repeated.",
+    "Coke station retains existing cabinet/top with a new reversible full-depth adapter and2front supports. No copied incompatible ice head. Adapter is design geometry, not structural certification.",
+    "Steelton racks are source47.25in chrome wire, not48in solid stainless.",
+    "Original soffit/access geometry limitations and unmodeled manufacturer mounting/vent/service details persist."
+  ],
+  "existing_materials_unchanged": true,
+  "native_reopen_fingerprint_match": true,
+  "unintended_original_changes": [],
+  "glb_validation": {
+    "errors": 0,
+    "warnings": 6
+  },
+  "files": {
+    "scene.blend": {
+      "bytes": 16321669,
+      "sha256": "ec951700ae65e68a24c26ded0283d3802e37b2e11728b005f12eed340ca30531"
+    },
+    "model.glb": {
+      "bytes": 43776588,
+      "sha256": "24572a9860031a93ab0e2002416d239d428099f4962661ba718464ab244ee29c"
+    }
+  }
+}

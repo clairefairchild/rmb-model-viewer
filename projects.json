@@ -48,13 +48,13 @@
       "dimensionLedger": "models/subway-metro-centre-existing-v001/source-dimensions.json",
       "comparison": {
         "after": {
-          "asset": "models/subway-metro-centre-after-v004/66d1ade7dcaa.glb",
-          "nativeSource": "models/subway-metro-centre-after-v004/scene-e096e2988f13.blend",
-          "removalManifest": "models/subway-metro-centre-after-v004/revision-71c726701b32.json",
-          "sha256": "66d1ade7dcaa9404b3c9e0b3068c1a52ea8b6a9b3397b8b55c8617e165181a74",
-          "nativeSha256": "e096e2988f1353478605885b0e033a23535babdb33a39dbab959c319858447ed",
-          "manifestSha256": "71c726701b32d5e530e2cc5e2f0b5c7ccfd9050b50bf7d5eb18e355e28525879",
-          "sizeBytes": 19486576
+          "asset": "models/subway-metro-centre-after-v005/24572a986003.glb",
+          "nativeSource": "models/subway-metro-centre-after-v005/scene-ec951700ae65.blend",
+          "removalManifest": "models/subway-metro-centre-after-v005/revision-5f28319848ff.json",
+          "sha256": "24572a9860031a93ab0e2002416d239d428099f4962661ba718464ab244ee29c",
+          "nativeSha256": "ec951700ae65e68a24c26ded0283d3802e37b2e11728b005f12eed340ca30531",
+          "manifestSha256": "5f28319848ff86f9e785d4f27d5554a164f7458aadd2d6b807e70810ba32baa6",
+          "sizeBytes": 43776588
         }
       }
     }
