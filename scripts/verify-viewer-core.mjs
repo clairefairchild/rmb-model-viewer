@@ -80,3 +80,14 @@ const boundedZoom=calculateWheelZoom({...zoomBase,target:[4,1,-7],focus:[8,4,0],
 for(const invalid of [{position:[NaN,0,0]},{target:[0,0,Infinity]},{focus:[0,NaN,0],hasModelHit:true},{minDistance:0},{maxDistance:0},{deltaY:NaN}])assert.equal(calculateWheelZoom({...zoomBase,hasModelHit:false,deltaY:1,...invalid}),null,'invalid math is rejected without a candidate state');
 
 console.log(JSON.stringify({passed:true,checks:['exact meter-to-inch conversion','vertex/edge/surface snap precedence and marker appearance','hover marker and locked A/live B lifecycle','completed endpoint marker persistence and selection/Delete cleanup','measurement cancel and reload reset','shooter state, caps, and cleanup lifecycle','wheel delta mode normalization and event cap','four-corner 100-event empty-canvas stability','model-hit cursor focus','distance saturation and target envelope','invalid wheel math leaves state untouched','download progress is bounded and 100% requires model completion']},null,2));
+
+const {comparisonShortcut}=await import('../src/viewer-core.js');
+const keyEvent={key:'e',target:{tagName:'CANVAS'}};
+assert.equal(comparisonShortcut(keyEvent,true),true);
+assert.equal(comparisonShortcut({...keyEvent,key:'E'},true),true);
+assert.equal(comparisonShortcut(keyEvent,false),false);
+for(const field of ['repeat','isComposing','ctrlKey','metaKey','altKey'])assert.equal(comparisonShortcut({...keyEvent,[field]:true},true),false);
+for(const tagName of ['INPUT','TEXTAREA','SELECT'])assert.equal(comparisonShortcut({...keyEvent,target:{tagName}},true),false);
+assert.equal(comparisonShortcut({...keyEvent,target:{isContentEditable:true}},true),false);
+for(const key of ['w','r','m','h'])assert.equal(comparisonShortcut({...keyEvent,key},true),false);
+console.log('Comparison shortcut guards passed');

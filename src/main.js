@@ -3,7 +3,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {calculateWheelZoom,chooseSnapCandidate,formatInches,initialMeasurementState,measurementMarkerState,reduceMeasurement,screenMarkerWorldSize,snapMarkerAppearance,initialShooterState,reduceShooter,METERS_TO_INCHES,modelLoadPercent} from './viewer-core.js';
+import {calculateWheelZoom,chooseSnapCandidate,formatInches,initialMeasurementState,measurementMarkerState,reduceMeasurement,screenMarkerWorldSize,snapMarkerAppearance,initialShooterState,reduceShooter,METERS_TO_INCHES,modelLoadPercent,comparisonShortcut} from './viewer-core.js';
 import './style.css';
 import {CheeseBlaster} from './cheese-blaster.js';
 
@@ -19,6 +19,7 @@ const pageType=route==='equipment'?'equipment-library':equipmentSlug?'equipment-
 const slug=pageType==='project'?route:'';
 
 let renderer,scene,camera,controls,model,bounds,center,radius,last=0,currentEquipment=null;
+let comparison=null;
 let walk=false,pointerLocked=false,pointerLockPending=false,yaw=0,pitch=0,walkFloorY=1.65,walkRestore=null,walkOverlayTimer=0;
 let navMode='orbit',navDrag=null,measureTap=null,hoverRequest=0,hoverEvent=null,hoverCandidate=null,measurementState=initialMeasurementState(),measurementId=0;
 let candidateMarker,draftStartMarker,draftLine,measurementGroup,snapMarkerMaterials;
@@ -79,15 +80,38 @@ try{
 }catch(error){$('viewer').hidden=false;$('library-footer').hidden=true;fail(error.message||'This browser could not start the 3D viewer. Try a recent version of Chrome.');}
 
 function loadViewer(record){
- initialize();const dracoLoader=new DRACOLoader();dracoLoader.setDecoderPath(new URL('draco/',base).href);const gltfLoader=new GLTFLoader();gltfLoader.setDRACOLoader(dracoLoader);
+ initialize();if(record.comparison?.after?.asset){comparison={active:'before',ready:false,before:null,after:null};$('comparison').hidden=false;$('compare-toggle').disabled=true;}const dracoLoader=new DRACOLoader();dracoLoader.setDecoderPath(new URL('draco/',base).href);const gltfLoader=new GLTFLoader();gltfLoader.setDRACOLoader(dracoLoader);
  gltfLoader.load(new URL(record.asset,base).href,gltf=>{
   model=gltf.scene;scene.add(model);bounds=new THREE.Box3().setFromObject(model);center=bounds.getCenter(new THREE.Vector3());radius=bounds.getSize(new THREE.Vector3()).length()/2;
   if(!Number.isFinite(radius)||radius<=0){fail('The model contains no viewable geometry.');return;}
   const size=bounds.getSize(new THREE.Vector3());const ground=new THREE.Mesh(new THREE.PlaneGeometry(radius*14,radius*14),new THREE.MeshStandardMaterial({color:0xe8e9df,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.set(center.x,bounds.min.y-.035,center.z);ground.receiveShadow=true;scene.add(ground);
   const sun=scene.getObjectByName('studio-sun');sun.position.copy(center).add(new THREE.Vector3(-radius,radius*2,radius));sun.target.position.copy(center);Object.assign(sun.shadow.camera,{left:-radius*1.4,right:radius*1.4,top:radius*1.4,bottom:-radius*1.4,near:.1,far:radius*6});sun.shadow.camera.updateProjectionMatrix();
   model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;state.meshes++;}});controls.minDistance=Math.max(.2,radius*.02);controls.maxDistance=radius*10;camera.near=.025;camera.far=Math.max(1000,radius*40);camera.updateProjectionMatrix();
-  state.ready=true;state.bounds={min:bounds.min.toArray(),max:bounds.max.toArray()};state.units=verifyUnitBasis(size,record,gltf.parser?.json?.asset?.extras);home();dracoLoader.dispose();showModelProgress(modelLoadPercent(0,0,true));requestAnimationFrame(()=>requestAnimationFrame(()=>{$('loading').hidden=true;}));
+  state.ready=true;state.bounds={min:bounds.min.toArray(),max:bounds.max.toArray()};state.units=verifyUnitBasis(size,record,gltf.parser?.json?.asset?.extras);home();if(comparison){comparison.before=model;preloadAfter(record.comparison.after,gltfLoader,dracoLoader);}else dracoLoader.dispose();showModelProgress(modelLoadPercent(0,0,true));requestAnimationFrame(()=>requestAnimationFrame(()=>{$('loading').hidden=true;}));
  },event=>{if(state.ready)return;const percent=modelLoadPercent(event.loaded,event.total);if(percent!==null)showModelProgress(percent);},()=>fail('The 3D model could not be downloaded. Check your connection and try again.'));
+}
+// Variants share their authored coordinate frame and the original model bounds.
+// Switching never touches camera, controls, gestures, pointer lock or walk state.
+function toggleComparison(){
+ if(!comparison?.ready)return;
+ comparison.active=comparison.active==='before'?'after':'before';
+ comparison.before.visible=comparison.active==='before';comparison.after.visible=comparison.active==='after';
+ model=comparison[comparison.active];
+ $('compare-toggle').setAttribute('aria-pressed',String(comparison.active==='after'));
+ $('compare-toggle').setAttribute('aria-label',`${comparison.active==='after'?'After':'Before'} shown. Show ${comparison.active==='after'?'Before':'After'} (E)`);
+ $('compare-before').classList.toggle('selected',comparison.active==='before');$('compare-after').classList.toggle('selected',comparison.active==='after');
+}
+function preloadAfter(record,loader,decoder){
+ loader.load(new URL(record.asset,base).href,gltf=>{
+  const candidate=gltf.scene,box=new THREE.Box3().setFromObject(candidate),size=box.getSize(new THREE.Vector3());
+  if(!Number.isFinite(size.length())||size.length()<=0){afterUnavailable();decoder.dispose();return;}
+  candidate.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+  scene.add(candidate);renderer.compile(scene,camera);candidate.visible=false;
+  comparison.after=candidate;comparison.ready=true;$('compare-toggle').disabled=false;decoder.dispose();
+ },undefined,()=>{afterUnavailable();decoder.dispose();});
+}
+function afterUnavailable(){
+ $('comparison-status').hidden=false;$('comparison-status').textContent='After could not load. Reload to retry. Before is still available.';
 }
 function verifyUnitBasis(size,record,extras){const result={basis:'meter',inchesPerUnit:METERS_TO_INCHES,evidence:extras?.unit||extras?.units||'Blender/glTF meter pipeline'};if(record.envelope?.unit==='in'){const actual=[size.x,size.y,size.z].sort((a,b)=>a-b).map(value=>value*METERS_TO_INCHES),expected=[record.envelope.width,record.envelope.depth,record.envelope.height].sort((a,b)=>a-b);const matches=actual.filter((value,index)=>Math.abs(value-expected[index])/expected[index]<.08).length;result.evidence=matches>=2?'Catalog envelope agrees with meter conversion':'Pipeline meter basis; catalog scope includes/excludes assembly details';result.envelopeAxesMatched=matches;}return result;}
 
@@ -97,7 +121,7 @@ function initialize(){
  const sun=new THREE.DirectionalLight(0xfff4dc,2.1);sun.name='studio-sun';sun.position.set(-8,18,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.00015;sun.shadow.normalBias=.025;scene.add(sun);scene.add(sun.target);
  camera=new THREE.PerspectiveCamera(45,1,.025,1000);controls=new OrbitControls(camera,$('canvas'));controls.enableDamping=true;controls.dampingFactor=.1;controls.maxPolarAngle=Math.PI/2-.01;controls.screenSpacePanning=true;navigation('orbit');
  blaster=new CheeseBlaster(scene.environment);setupMeasurementGraphics();new ResizeObserver(resize).observe($('viewer'));resize();wireControls();renderer.setAnimationLoop(animate);
- Object.defineProperty(window,'modelViewer',{value:()=>({...state,position:camera.position.toArray(),target:controls.target.toArray(),rotation:camera.rotation.toArray().slice(0,3),fov:camera.fov,walk,pointerLocked,zoomLimits:{minDistance:controls.minDistance,maxDistance:controls.maxDistance},measure:{active:measurementState.active,draft:!!measurementState.draft,completed:measurementState.measurements.length,selectedId:measurementState.selectedId,hover:!!hoverCandidate,hoverKind:hoverCandidate?.kind||null,markers:measurementMarkerState(measurementState,hoverCandidate?.kind),visuals:{hoverVisible:!!candidateMarker?.visible,draftVisible:!!draftStartMarker?.visible,savedVisible:[...measurementVisuals.values()].reduce((count,visual)=>count+visual.ends.filter(end=>end.visible).length,0)}},shooter:{...shooterState,blaster:blaster.snapshot(),effects:{projectiles:projectiles.length,splats:splats.length}}}),writable:false});
+ Object.defineProperty(window,'modelViewer',{value:()=>({...state,position:camera.position.toArray(),target:controls.target.toArray(),rotation:camera.rotation.toArray().slice(0,3),quaternion:camera.quaternion.toArray(),zoom:camera.zoom,comparison:comparison?{active:comparison.active,ready:comparison.ready,beforeVisible:comparison.before?.visible,afterVisible:comparison.after?.visible}:null,walkState:{yaw,pitch,walkFloorY,pointerLockPending,pressed:[...pressed],restore:walkRestore?{position:walkRestore.position.toArray(),quaternion:walkRestore.quaternion.toArray(),target:walkRestore.target.toArray(),fov:walkRestore.fov}:null},fov:camera.fov,walk,pointerLocked,zoomLimits:{minDistance:controls.minDistance,maxDistance:controls.maxDistance},measure:{active:measurementState.active,draft:!!measurementState.draft,completed:measurementState.measurements.length,selectedId:measurementState.selectedId,hover:!!hoverCandidate,hoverKind:hoverCandidate?.kind||null,markers:measurementMarkerState(measurementState,hoverCandidate?.kind),visuals:{hoverVisible:!!candidateMarker?.visible,draftVisible:!!draftStartMarker?.visible,savedVisible:[...measurementVisuals.values()].reduce((count,visual)=>count+visual.ends.filter(end=>end.visible).length,0)}},shooter:{...shooterState,blaster:blaster.snapshot(),effects:{projectiles:projectiles.length,splats:splats.length}}}),writable:false});
 }
 function createSnapMarkerMaterial(kind){
  const appearance=snapMarkerAppearance(kind),canvas=document.createElement('canvas');canvas.width=canvas.height=96;const context=canvas.getContext('2d');context.clearRect(0,0,96,96);
@@ -112,6 +136,7 @@ function hideSnapMarker(marker){if(marker)marker.visible=false;}
 function setupMeasurementGraphics(){measurementGroup=new THREE.Group();measurementGroup.name='viewer-measurements';scene.add(measurementGroup);snapMarkerMaterials={vertex:createSnapMarkerMaterial('vertex'),edge:createSnapMarkerMaterial('edge'),surface:createSnapMarkerMaterial('surface')};candidateMarker=createSnapMarker('hover');draftStartMarker=createSnapMarker('endpoint');measurementGroup.add(candidateMarker,draftStartMarker);draftLine=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0xfdb431,depthTest:false,depthWrite:false,transparent:true,opacity:.95}));draftLine.renderOrder=999;draftLine.visible=false;measurementGroup.add(draftLine);}
 
 function wireControls(){
+ $('compare-toggle').onclick=toggleComparison;
  $('canvas').addEventListener('webglcontextlost',e=>{e.preventDefault();fail('Graphics were interrupted. Reload to reopen this model.');});$('home').onclick=home;$('front').onclick=front;$('rear').onclick=rear;$('bird').onclick=bird;$('measure').onclick=()=>setMeasure(!measurementState.active);$('walk').onclick=enterWalkthrough;$('orbit-mode').onclick=()=>navigation('orbit');$('pan-mode').onclick=()=>navigation('pan');$('zoom-in').onclick=()=>buttonZoom(.8);$('zoom-out').onclick=()=>buttonZoom(1.25);
  $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if($('app').requestFullscreen)await $('app').requestFullscreen();else $('help').textContent='Use your browser’s full-screen option for this device.';}catch{$('help').textContent='Fullscreen is unavailable in this browser.';}};document.addEventListener('fullscreenchange',()=>{$('fullscreen').setAttribute('aria-pressed',String(!!document.fullscreenElement));resize();});
  const canvas=$('canvas');canvas.addEventListener('pointerdown',onPointerDown,true);canvas.addEventListener('pointermove',onPointerMove,true);canvas.addEventListener('pointerup',onPointerUp,true);canvas.addEventListener('pointercancel',cancelPointer,true);canvas.addEventListener('lostpointercapture',cancelPointer,true);canvas.addEventListener('pointerleave',()=>{if(measurementState.active&&!measureTap)clearHoverCandidate();},true);canvas.addEventListener('wheel',onWheel,{capture:true,passive:false});canvas.addEventListener('contextmenu',e=>{if(shooterState.enabled)e.preventDefault();});
@@ -214,7 +239,8 @@ function removeSplat(mesh){const index=splats.indexOf(mesh);if(index>=0)splats.s
 function clearShooter(){blaster?.setEnabled(false);for(const projectile of [...projectiles])removeProjectile(projectile,false);for(const splat of [...splats])removeSplat(splat);shooterState=reduceShooter(shooterState,{type:'CLEAR'});$('shooter-hud').hidden=true;$('shooter-hud').setAttribute('aria-hidden','true');document.body.classList.remove('cheesy','aiming');if(camera){camera.fov=walkRestore?.fov||normalFov||45;camera.updateProjectionMatrix();}}
 
 function onKeyDown(event){
- if(['INPUT','TEXTAREA'].includes(event.target.tagName)||event.ctrlKey||event.metaKey||event.altKey)return;const key=event.key.toLowerCase();if(key==='shift'&&navDrag?.kind==='navigate'){navDrag.shift=true;navDrag.mode=effectiveDragMode(true);delete navDrag.x;delete navDrag.y;return;}
+ if(comparisonShortcut(event,comparison?.ready)){event.preventDefault();toggleComparison();return;}
+ if(event.isComposing||event.target.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(event.target.tagName)||event.ctrlKey||event.metaKey||event.altKey)return;const key=event.key.toLowerCase();if(key==='shift'&&navDrag?.kind==='navigate'){navDrag.shift=true;navDrag.mode=effectiveDragMode(true);delete navDrag.x;delete navDrag.y;return;}
  if(measurementState.active&&(key==='delete'||key==='backspace')){event.preventDefault();deleteSelectedMeasurement();return;}if(key==='escape'){if(measurementState.active){event.preventDefault();if(measurementState.draft)cancelDraft();else setMeasure(false);return;}if(walk){event.preventDefault();exitWalk(true);return;}}
  if(walk&&pointerLocked&&key==='r'){event.preventDefault();toggleShooter();return;}if(walk&&['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift'].includes(key)){event.preventDefault();pressed.add(key);return;}
  if(key==='m')setMeasure(!measurementState.active);else if(key==='h')home();else if(currentEquipment&&key==='f')front();else if(currentEquipment&&key==='r')rear();else if(!currentEquipment&&key==='b')bird();else if(!currentEquipment&&key==='w')enterWalkthrough();

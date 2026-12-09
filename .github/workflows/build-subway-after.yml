@@ -1,0 +1,52 @@
+name: Build Subway after v001
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Verify exact original inputs
+        run: |
+          mkdir input output
+          cp public/models/subway-metro-centre-existing-v001/scene-72303f40f85d.blend input/scene.blend
+          cp public/models/subway-metro-centre-existing-v001/d1c6173b69c9.glb input/before.glb
+          echo '72303f40f85d9b2a8cf8d7f666ef5849374e41f3f43956603a2eadb0daa010e8  input/scene.blend' | sha256sum --check
+          echo 'd1c6173b69c91ae205b0dada646662ed49bbc8ed2e407d838815616e9700de06  input/before.glb' | sha256sum --check
+      - name: Verify official Blender
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 2 -o blender.tar.xz https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz
+          echo '975c58fcb244273838534bba771e64ad87739216b0f9b39a888531a49a72d845  blender.tar.xz' | sha256sum --check
+          tar -xf blender.tar.xz
+      - name: Copy, clear and reopen native scene
+        run: |
+          "$RUNNER_TEMP/blender-4.5.3-linux-x64/blender" --background --factory-startup --disable-autoexec --threads 2 --python-exit-code 1 --python reconstructions/subway-metro-centre-after-v001/build.py > output/build.log 2>&1
+      - name: Validate export and shared viewer
+        run: |
+          npm ci
+          node scripts/validate-glb.mjs output/model.glb
+          npm test
+          npm run build
+          mkdir output/viewer
+          cp site/index.html output/viewer/
+          cp site/assets/index-* output/viewer/
+      - name: Failure diagnostics
+        if: failure()
+        run: tail -n 70 output/build.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: subway-after-v001-${{ github.run_id }}
+          path: output/
+          retention-days: 14
+          if-no-files-found: error

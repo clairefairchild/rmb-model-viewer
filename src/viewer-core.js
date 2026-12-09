@@ -171,3 +171,10 @@ export function calculateWheelZoom({
   if (!Number.isFinite(verifiedDistance)||verifiedDistance<minDistance-1e-8||verifiedDistance>maxDistance+1e-8) return null;
   return {position:nextPosition,target:nextTarget,focus:[...actualFocus],normalizedDelta,requestedFactor,factor,distanceBefore:distance,distanceAfter:verifiedDistance,targetWasClamped,envelope};
 }
+
+// E is reserved for comparison and never changes movement or shooter state.
+export function comparisonShortcut(event,ready) {
+ return !!ready && event.key?.toLowerCase()==='e' && !event.repeat && !event.isComposing &&
+  !event.ctrlKey && !event.metaKey && !event.altKey && !event.target?.isContentEditable &&
+  !['INPUT','TEXTAREA','SELECT'].includes(event.target?.tagName);
+}
