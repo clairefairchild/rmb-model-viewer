@@ -52,6 +52,13 @@ for o in group(bpy.data.objects['AFTER Dining table 01 48x30']):
 for o in group(bpy.data.objects['AFTER Black four leg chair 01 -1']):
  if o.type=='MESH':roleHashes[meshhash(o)]=o.name.split(' | ')[-1]
 roles={o.name:roleHashes.get(meshhash(o),'') for o in S.objects if o.type=='MESH' and o.name.startswith(('AFTER Dining table','AFTER Black four leg chair'))}
+# Mirrored source chair variants can have distinct mesh/material hashes.
+# Resolve their actual seat slab and back/upright geometry by documented levels.
+for o in S.objects:
+ if o.type!='MESH' or not o.name.startswith('AFTER Black four leg chair'):continue
+ pb=bounds([o]);dz=pb[1].z-pb[0].z
+ if abs(dz-.0635)<.00002 and abs(pb[0].z-.4324)<.00002:roles[o.name]='Padded seat'
+ elif pb[1].z>.55:roles[o.name]='Rear upright and ladder back'
 def role(o):return roles.get(o.name,o.name)
 # Seating: delete front-door set, retain second table center/rotation verbatim.
 tables=[];groups=[]
@@ -191,6 +198,7 @@ for t,cs in zip(tables,groups):
   hits=[[a.name,b.name] for a in group(c) if a.type=='MESH' for b in group(t) if b.type=='MESH' and cross(a,b)]
   if hits:collisions.append({'chair':c.name,'table':t.name,'mesh_pairs':hits})
 checks['chair_table_mesh_intersections']=collisions
+checks['dining_base_actual_bounds']={t.name:[simple(bounds([p])) for p in group(t) if p.type=='MESH' and 'Base floor plate' in role(p)] for t in tables}
 independent=line+[oven,nemco]+tables+chairs+station
 arch=[o for o in S.objects if o.type=='MESH' and o.name in newWeb and not o.name.startswith('AFTER') and any(k in o.name.lower() for k in ['wall','door','walk-in','soffit','header'])]
 ac=[]
