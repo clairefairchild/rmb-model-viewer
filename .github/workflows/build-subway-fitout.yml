@@ -4,7 +4,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: [inspect, build, review]
+        options: [inspect, build, review, metadata]
         default: inspect
 permissions:
   contents: read
@@ -27,7 +27,7 @@ jobs:
           echo '975c58fcb244273838534bba771e64ad87739216b0f9b39a888531a49a72d845  blender.tar.xz' | sha256sum --check
           tar -xf blender.tar.xz
       - name: Retrieve immutable candidate for review
-        if: inputs.stage == 'review'
+        if: inputs.stage == 'review' || inputs.stage == 'metadata'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh run download 48218008889 --repo "$GITHUB_REPOSITORY" --name subway-fitout-build-48218008889 --dir input/candidate

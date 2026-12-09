@@ -129,7 +129,7 @@ assert cursor-.0508<=end-.03,(cursor,end)
 # Taquitos sink: exact70 x21.5 x43.75 inches, working front toward -Y.
 sink=locate(instantiate('ThreeComp_Regency_01','AFTER Three compartment sink',math.pi/2),10.71677017,-.08-21.5*I/2,0)
 # Explicit designed large single-basin sink, not inferred existing measurement.
-single=empty('AFTER Single basin prep sink DESIGN 30x24');single['dimension_basis']='Explicit design for this revision, not measured as-built or certified product';single['envelope_inches']=[30,24,44];single['basin_clear_inches']=[26,20,12]
+single=empty('AFTER Single basin prep sink DESIGN 30x24');single['dimension_basis']='Explicit design for this revision, not measured as-built or certified product';single['body_envelope_inches']=[30,24,44];single['envelope_inches']=[30,24,48.283465];single['basin_clear_inches']=[26,20,12]
 sx=9.282256173587191;sy=-.08-12*I;z=36*I;w=30*I;d=24*I;th=.003
 # Open, physically hollow bowl with visible stainless bottom and walls.
 box('DESIGN sink bowl bottom',(sx,sy,z-12*I),(26*I,20*I,th),steel,single,.002)
