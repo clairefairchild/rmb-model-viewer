@@ -1,0 +1,629 @@
+{
+  "status": "success",
+  "checks": {
+    "oven_installed": true,
+    "source_oven_meshes_copied": 182,
+    "oven_envelope_inches": [
+      35.3750114440918,
+      31.250001907348633,
+      18.000001907348633
+    ],
+    "support_table_inches": [
+      48.000003814697266,
+      30.000041961669922,
+      35.5
+    ],
+    "four_feet_fully_supported": true,
+    "documented_leg_center_spans_inches": [
+      18.250041120634304,
+      18.99999896372397
+    ],
+    "foot_envelope_inches": [
+      19.17001724243164,
+      19.919994354248047,
+      0.11999776214361191
+    ],
+    "foot_edge_margins_inches": {
+      "left": 16.552482064314717,
+      "right": 12.277505529208447,
+      "rear": 5.040027963833547,
+      "front": 5.040018577275314
+    },
+    "foot_support_gaps_inches": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "front_body_projection_inches": -5.00001306608906,
+    "rear_body_projection_inches": 6.249974093099279,
+    "nemco_side_gap_inches": 24.812503123846582,
+    "cold_side_gap_inches": 46.312508620615084,
+    "steam_side_gap_inches": 122.56250606747125,
+    "right_wall_gap_inches": 12.89318865678442,
+    "rear_service_space_inches": 58.125839458675834,
+    "min_architecture_envelope_clearance_inches": 13.70028247983437,
+    "fixture_collisions": [],
+    "unchanged_v002_objects": 1926,
+    "seating_tables": 4,
+    "seating_chairs": 8
+  },
+  "source_hashes": {
+    "public/models/subway-metro-centre-after-v002/scene-e59993f8a4ad.blend": "e59993f8a4ad6199ed832683a2a6cf30b7a7cf006df8254215f63bd13ac25f87",
+    "public/models/subway-metro-centre-after-v002/e4656f95d3f7.glb": "e4656f95d3f7195b626932a25303b2b29288a2e458af4e080ce54ff42435e3ec",
+    "input/taquitos.glb": "aa3ef8536e5f35ccb6b2ba5494852f4bf67b89d17a751fb4b20fd611c9b2a916",
+    "public/models/subway-metro-centre-existing-v001/scene-72303f40f85d.blend": "72303f40f85d9b2a8cf8d7f666ef5849374e41f3f43956603a2eadb0daa010e8",
+    "public/models/subway-metro-centre-existing-v001/d1c6173b69c9.glb": "d1c6173b69c91ae205b0dada646662ed49bbc8ed2e407d838815616e9700de06"
+  },
+  "source_identity": {
+    "model_number": "V2500/1353-QS",
+    "placement_order": "5",
+    "source_asset": "/Users/claire/.openclaw/workspace/blender-workspace/ronis-equipment-library/production-v003/lincoln-v2500-1353-qs-source28-v003/asset.blend",
+    "native_dimensions_inches": "<bpy id property array [3]>",
+    "yaw_degrees": "-90.0",
+    "working_front_world": "-X / west / employee side",
+    "working_front_local": "-Y, source controls/front metadata",
+    "source_fidelity": "Preserved source asset; see component provenance and source limitations",
+    "v026_reseat_inches": "2.749999384241775",
+    "counter_support_height_inches": "36.75"
+  },
+  "source_asset_bounds": {
+    "min": [
+      2.462785005569458,
+      5.562981605529785,
+      0.9334499835968018
+    ],
+    "max": [
+      3.256535053253174,
+      6.4615068435668945,
+      1.3906500339508057
+    ],
+    "inches": [
+      31.250001907348633,
+      35.3750114440918,
+      18.000001907348633
+    ]
+  },
+  "removed_objects": [],
+  "added_objects": [
+    "AFTER Lincoln V2500 1353 QS oven",
+    "AFTER Oven | Adjustable leg",
+    "AFTER Oven | Adjustable leg.001",
+    "AFTER Oven | Adjustable leg.002",
+    "AFTER Oven | Adjustable leg.003",
+    "AFTER Oven | Brand badge",
+    "AFTER Oven | Control +",
+    "AFTER Oven | Control -",
+    "AFTER Oven | Control 1",
+    "AFTER Oven | Control 2",
+    "AFTER Oven | Control 3",
+    "AFTER Oven | Control 4",
+    "AFTER Oven | Control panel face",
+    "AFTER Oven | Control panel inset",
+    "AFTER Oven | Control print +",
+    "AFTER Oven | Control print -",
+    "AFTER Oven | Control print 1",
+    "AFTER Oven | Control print 2",
+    "AFTER Oven | Control print 3",
+    "AFTER Oven | Control print 4",
+    "AFTER Oven | Control print S",
+    "AFTER Oven | Control print T",
+    "AFTER Oven | Control S",
+    "AFTER Oven | Control T",
+    "AFTER Oven | Conveyor crosswire 000",
+    "AFTER Oven | Conveyor crosswire 001",
+    "AFTER Oven | Conveyor crosswire 002",
+    "AFTER Oven | Conveyor crosswire 003",
+    "AFTER Oven | Conveyor crosswire 004",
+    "AFTER Oven | Conveyor crosswire 005",
+    "AFTER Oven | Conveyor crosswire 006",
+    "AFTER Oven | Conveyor crosswire 007",
+    "AFTER Oven | Conveyor crosswire 008",
+    "AFTER Oven | Conveyor crosswire 009",
+    "AFTER Oven | Conveyor crosswire 010",
+    "AFTER Oven | Conveyor crosswire 011",
+    "AFTER Oven | Conveyor crosswire 012",
+    "AFTER Oven | Conveyor crosswire 013",
+    "AFTER Oven | Conveyor crosswire 014",
+    "AFTER Oven | Conveyor crosswire 015",
+    "AFTER Oven | Conveyor crosswire 016",
+    "AFTER Oven | Conveyor crosswire 017",
+    "AFTER Oven | Conveyor crosswire 018",
+    "AFTER Oven | Conveyor crosswire 019",
+    "AFTER Oven | Conveyor crosswire 020",
+    "AFTER Oven | Conveyor crosswire 021",
+    "AFTER Oven | Conveyor crosswire 022",
+    "AFTER Oven | Conveyor crosswire 023",
+    "AFTER Oven | Conveyor crosswire 024",
+    "AFTER Oven | Conveyor crosswire 025",
+    "AFTER Oven | Conveyor crosswire 026",
+    "AFTER Oven | Conveyor crosswire 027",
+    "AFTER Oven | Conveyor crosswire 028",
+    "AFTER Oven | Conveyor crosswire 029",
+    "AFTER Oven | Conveyor crosswire 030",
+    "AFTER Oven | Conveyor crosswire 031",
+    "AFTER Oven | Conveyor crosswire 032",
+    "AFTER Oven | Conveyor crosswire 033",
+    "AFTER Oven | Conveyor crosswire 034",
+    "AFTER Oven | Conveyor crosswire 035",
+    "AFTER Oven | Conveyor crosswire 036",
+    "AFTER Oven | Conveyor crosswire 037",
+    "AFTER Oven | Conveyor crosswire 038",
+    "AFTER Oven | Conveyor crosswire 039",
+    "AFTER Oven | Conveyor crosswire 040",
+    "AFTER Oven | Conveyor crosswire 041",
+    "AFTER Oven | Conveyor crosswire 042",
+    "AFTER Oven | Conveyor crosswire 043",
+    "AFTER Oven | Conveyor crosswire 044",
+    "AFTER Oven | Conveyor crosswire 045",
+    "AFTER Oven | Conveyor crosswire 046",
+    "AFTER Oven | Conveyor crosswire 047",
+    "AFTER Oven | Conveyor crosswire 048",
+    "AFTER Oven | Conveyor crosswire 049",
+    "AFTER Oven | Conveyor crosswire 050",
+    "AFTER Oven | Conveyor crosswire 051",
+    "AFTER Oven | Conveyor crosswire 052",
+    "AFTER Oven | Conveyor crosswire 053",
+    "AFTER Oven | Conveyor crosswire 054",
+    "AFTER Oven | Conveyor crosswire 055",
+    "AFTER Oven | Conveyor crosswire 056",
+    "AFTER Oven | Conveyor crosswire 057",
+    "AFTER Oven | Conveyor crosswire 058",
+    "AFTER Oven | Conveyor crosswire 059",
+    "AFTER Oven | Conveyor crosswire 060",
+    "AFTER Oven | Conveyor crosswire 061",
+    "AFTER Oven | Conveyor crosswire 062",
+    "AFTER Oven | Conveyor crosswire 063",
+    "AFTER Oven | Conveyor crosswire 064",
+    "AFTER Oven | Conveyor crosswire 065",
+    "AFTER Oven | Conveyor crosswire 066",
+    "AFTER Oven | Conveyor crosswire 067",
+    "AFTER Oven | Conveyor crosswire 068",
+    "AFTER Oven | Conveyor crosswire 069",
+    "AFTER Oven | Conveyor crosswire 070",
+    "AFTER Oven | Conveyor crosswire 071",
+    "AFTER Oven | Conveyor crosswire 072",
+    "AFTER Oven | Conveyor crosswire 073",
+    "AFTER Oven | Conveyor crosswire 074",
+    "AFTER Oven | Conveyor crosswire 075",
+    "AFTER Oven | Conveyor crosswire 076",
+    "AFTER Oven | Conveyor crosswire 077",
+    "AFTER Oven | Conveyor crosswire 078",
+    "AFTER Oven | Conveyor crosswire 079",
+    "AFTER Oven | Conveyor crosswire 080",
+    "AFTER Oven | Conveyor crosswire 081",
+    "AFTER Oven | Conveyor crosswire 082",
+    "AFTER Oven | Conveyor crosswire 083",
+    "AFTER Oven | Conveyor crosswire 084",
+    "AFTER Oven | Conveyor crosswire 085",
+    "AFTER Oven | Conveyor crosswire 086",
+    "AFTER Oven | Conveyor crosswire 087",
+    "AFTER Oven | Conveyor crosswire 088",
+    "AFTER Oven | Conveyor crosswire 089",
+    "AFTER Oven | Conveyor crosswire 090",
+    "AFTER Oven | Conveyor crosswire 091",
+    "AFTER Oven | Conveyor crosswire 092",
+    "AFTER Oven | Conveyor crosswire 093",
+    "AFTER Oven | Conveyor crosswire 094",
+    "AFTER Oven | Conveyor crosswire 095",
+    "AFTER Oven | Conveyor crosswire 096",
+    "AFTER Oven | Conveyor crosswire 097",
+    "AFTER Oven | Conveyor crosswire 098",
+    "AFTER Oven | Conveyor crosswire 099",
+    "AFTER Oven | Conveyor crosswire 100",
+    "AFTER Oven | Conveyor crosswire 101",
+    "AFTER Oven | Conveyor crosswire 102",
+    "AFTER Oven | Conveyor crosswire 103",
+    "AFTER Oven | Conveyor crosswire 104",
+    "AFTER Oven | Conveyor crosswire 105",
+    "AFTER Oven | Conveyor direction marking",
+    "AFTER Oven | Conveyor longitudinal wire 00",
+    "AFTER Oven | Conveyor longitudinal wire 01",
+    "AFTER Oven | Conveyor longitudinal wire 02",
+    "AFTER Oven | Conveyor longitudinal wire 03",
+    "AFTER Oven | Conveyor longitudinal wire 04",
+    "AFTER Oven | Conveyor longitudinal wire 05",
+    "AFTER Oven | Conveyor longitudinal wire 06",
+    "AFTER Oven | Conveyor longitudinal wire 07",
+    "AFTER Oven | Conveyor longitudinal wire 08",
+    "AFTER Oven | Conveyor longitudinal wire 09",
+    "AFTER Oven | Conveyor longitudinal wire 10",
+    "AFTER Oven | Conveyor longitudinal wire 11",
+    "AFTER Oven | Conveyor longitudinal wire 12",
+    "AFTER Oven | Conveyor longitudinal wire 13",
+    "AFTER Oven | Conveyor longitudinal wire 14",
+    "AFTER Oven | Conveyor longitudinal wire 15",
+    "AFTER Oven | Conveyor longitudinal wire 16",
+    "AFTER Oven | Conveyor longitudinal wire 17",
+    "AFTER Oven | Conveyor longitudinal wire 18",
+    "AFTER Oven | Conveyor longitudinal wire 19",
+    "AFTER Oven | Conveyor longitudinal wire 20",
+    "AFTER Oven | Conveyor longitudinal wire 21",
+    "AFTER Oven | Conveyor longitudinal wire 22",
+    "AFTER Oven | Conveyor longitudinal wire 23",
+    "AFTER Oven | Conveyor longitudinal wire 24",
+    "AFTER Oven | Conveyor lower return",
+    "AFTER Oven | Conveyor support rail",
+    "AFTER Oven | Conveyor support rail.001",
+    "AFTER Oven | CTI marking",
+    "AFTER Oven | End roller",
+    "AFTER Oven | End roller.001",
+    "AFTER Oven | Fascia fastener",
+    "AFTER Oven | Fascia fastener.001",
+    "AFTER Oven | Fascia fastener.002",
+    "AFTER Oven | Fascia fastener.003",
+    "AFTER Oven | Fascia fastener.004",
+    "AFTER Oven | Fascia fastener.005",
+    "AFTER Oven | Foot",
+    "AFTER Oven | Foot.001",
+    "AFTER Oven | Foot.002",
+    "AFTER Oven | Foot.003",
+    "AFTER Oven | Front fascia",
+    "AFTER Oven | Front top folded seam",
+    "AFTER Oven | LCD",
+    "AFTER Oven | Lincoln badge",
+    "AFTER Oven | Lower chassis",
+    "AFTER Oven | Power rocker",
+    "AFTER Oven | Rear tunnel partition",
+    "AFTER Oven | Standard crumb tray",
+    "AFTER Oven | Standard crumb tray.001",
+    "AFTER Oven | UNRESOLVED rear service housing",
+    "AFTER Oven | Upper heating chamber"
+  ],
+  "changed_v002_objects": [
+    "AFTER Stainless table 48x30 reserved oven",
+    "AFTER Stainless table 48x30 reserved oven | Clamp recessed set ",
+    "AFTER Stainless table 48x30 reserved oven | Clamp recessed set",
+    "AFTER Stainless table 48x30 reserved oven | Clamp recessed se",
+    "AFTER Stainless table 48x30 reserved oven | Clamp recessed s",
+    "AFTER Stainless table 48x30 reserved oven | Foot LB | plastic b",
+    "AFTER Stainless table 48x30 reserved oven | Foot LF | plastic b",
+    "AFTER Stainless table 48x30 reserved oven | Foot RB | plastic b",
+    "AFTER Stainless table 48x30 reserved oven | Foot RF | plastic b",
+    "AFTER Stainless table 48x30 reserved oven | Gusset LB | galvani",
+    "AFTER Stainless table 48x30 reserved oven | Gusset LF | galvani",
+    "AFTER Stainless table 48x30 reserved oven | Gusset RB | galvani",
+    "AFTER Stainless table 48x30 reserved oven | Gusset RF | galvani",
+    "AFTER Stainless table 48x30 reserved oven | Leg LB | galvanized",
+    "AFTER Stainless table 48x30 reserved oven | Leg LF | galvanized",
+    "AFTER Stainless table 48x30 reserved oven | Leg RB | galvanized",
+    "AFTER Stainless table 48x30 reserved oven | Leg RF | galvanized",
+    "AFTER Stainless table 48x30 reserved oven | Shelf clamp LB | di",
+    "AFTER Stainless table 48x30 reserved oven | Shelf clamp LF | di",
+    "AFTER Stainless table 48x30 reserved oven | Shelf clamp RB | di",
+    "AFTER Stainless table 48x30 reserved oven | Shelf clamp RF | di",
+    "AFTER Stainless table 48x30 reserved oven | Top | 84in width sa",
+    "AFTER Stainless table 48x30 reserved oven | Top | front 1-5/8in",
+    "AFTER Stainless table 48x30 reserved oven | Top | front undersi",
+    "AFTER Stainless table 48x30 reserved oven | Top | rear 1-5/8in ",
+    "AFTER Stainless table 48x30 reserved oven | Top | rear undersid",
+    "AFTER Stainless table 48x30 reserved oven | Top | square side c",
+    "AFTER Stainless table 48x30 reserved oven | Top | square side ",
+    "AFTER Stainless table 48x30 reserved oven | Undershelf | 78.25 ",
+    "AFTER Stainless table 48x30 reserved oven | Undershelf | long f",
+    "AFTER Stainless table 48x30 reserved oven | Undershelf | long ",
+    "AFTER Stainless table 48x30 reserved oven | Undershelf | short ",
+    "AFTER Stainless table 48x30 reserved oven | Undershelf | short",
+    "AFTER Stainless table 48x30 reserved oven | Undertop galvanized",
+    "AFTER Stainless table 48x30 reserved oven | Undertop galvanize",
+    "AFTER Stainless table 48x30 reserved oven | Undertop galvaniz",
+    "AFTER Stainless table 36x30 finishing",
+    "AFTER Stainless table 36x30 finishing | Clamp recessed set scre",
+    "AFTER Stainless table 36x30 finishing | Clamp recessed set scr",
+    "AFTER Stainless table 36x30 finishing | Clamp recessed set sc",
+    "AFTER Stainless table 36x30 finishing | Clamp recessed set s",
+    "AFTER Stainless table 36x30 finishing | Foot LB | plastic bulle",
+    "AFTER Stainless table 36x30 finishing | Foot LF | plastic bulle",
+    "AFTER Stainless table 36x30 finishing | Foot RB | plastic bulle",
+    "AFTER Stainless table 36x30 finishing | Foot RF | plastic bulle",
+    "AFTER Stainless table 36x30 finishing | Gusset LB | galvanized ",
+    "AFTER Stainless table 36x30 finishing | Gusset LF | galvanized ",
+    "AFTER Stainless table 36x30 finishing | Gusset RB | galvanized ",
+    "AFTER Stainless table 36x30 finishing | Gusset RF | galvanized ",
+    "AFTER Stainless table 36x30 finishing | Leg LB | galvanized OD ",
+    "AFTER Stainless table 36x30 finishing | Leg LF | galvanized OD ",
+    "AFTER Stainless table 36x30 finishing | Leg RB | galvanized OD ",
+    "AFTER Stainless table 36x30 finishing | Leg RF | galvanized OD ",
+    "AFTER Stainless table 36x30 finishing | Shelf clamp LB | die-ca",
+    "AFTER Stainless table 36x30 finishing | Shelf clamp LF | die-ca",
+    "AFTER Stainless table 36x30 finishing | Shelf clamp RB | die-ca",
+    "AFTER Stainless table 36x30 finishing | Shelf clamp RF | die-ca",
+    "AFTER Stainless table 36x30 finishing | Top | 84in width satin ",
+    "AFTER Stainless table 36x30 finishing | Top | front 1-5/8in rol",
+    "AFTER Stainless table 36x30 finishing | Top | front underside r",
+    "AFTER Stainless table 36x30 finishing | Top | rear 1-5/8in roll",
+    "AFTER Stainless table 36x30 finishing | Top | rear underside re",
+    "AFTER Stainless table 36x30 finishing | Top | square side closu",
+    "AFTER Stainless table 36x30 finishing | Top | square side clos",
+    "AFTER Stainless table 36x30 finishing | Undershelf | 78.25 x 24",
+    "AFTER Stainless table 36x30 finishing | Undershelf | long folde",
+    "AFTER Stainless table 36x30 finishing | Undershelf | long fold",
+    "AFTER Stainless table 36x30 finishing | Undershelf | short fold",
+    "AFTER Stainless table 36x30 finishing | Undershelf | short fol",
+    "AFTER Stainless table 36x30 finishing | Undertop galvanized hat",
+    "AFTER Stainless table 36x30 finishing | Undertop galvanized ha",
+    "AFTER Stainless table 36x30 finishing | Undertop galvanized h",
+    "AFTER Nemco 9020 chiller",
+    "AFTER Nemco 9020 chiller | Black top rim",
+    "AFTER Nemco 9020 chiller | Black top rim.001",
+    "AFTER Nemco 9020 chiller | Black top side rim",
+    "AFTER Nemco 9020 chiller | Black top side rim.001",
+    "AFTER Nemco 9020 chiller | Control panel",
+    "AFTER Nemco 9020 chiller | Display inset",
+    "AFTER Nemco 9020 chiller | Empty well bottom - illustrative",
+    "AFTER Nemco 9020 chiller | Power switch",
+    "AFTER Nemco 9020 chiller | Qualitative rubber foot",
+    "AFTER Nemco 9020 chiller | Qualitative rubber foot.001",
+    "AFTER Nemco 9020 chiller | Qualitative rubber foot.002",
+    "AFTER Nemco 9020 chiller | Qualitative rubber foot.003",
+    "AFTER Nemco 9020 chiller | Stainless cooling enclosure",
+    "AFTER Nemco 9020 chiller | Well end - illustrative",
+    "AFTER Nemco 9020 chiller | Well end - illustrative.001",
+    "AFTER Nemco 9020 chiller | Well side - illustrative",
+    "AFTER Nemco 9020 chiller | Well side - illustrative.001"
+  ],
+  "permitted_moved_groups": [
+    "AFTER Stainless table 36x30 finishing",
+    "AFTER Stainless table 48x30 reserved oven",
+    "AFTER Nemco 9020 chiller"
+  ],
+  "unintended_original_changes": [],
+  "prior_positions": {
+    "AFTER Stainless table 36x30 finishing": [
+      8.110447883605957,
+      -2.852853775024414,
+      0.0
+    ],
+    "AFTER Stainless table 48x30 reserved oven": [
+      6.992847919464111,
+      -2.852853775024414,
+      0.0
+    ],
+    "AFTER Nemco 9020 chiller": [
+      8.110447883605957,
+      -2.852853775024414,
+      0.9017000198364258
+    ]
+  },
+  "architecture_clearances": [
+    {
+      "name": "North demising wall",
+      "envelope_separation_inches": 102.31707039780504
+    },
+    {
+      "name": "Rear exterior door head",
+      "envelope_separation_inches": 488.0081352439404
+    },
+    {
+      "name": "Rear exterior wall",
+      "envelope_separation_inches": 498.0690356743973
+    },
+    {
+      "name": "Rear return wall",
+      "envelope_separation_inches": 449.3189163063273
+    },
+    {
+      "name": "Front alcove return wall",
+      "envelope_separation_inches": 272.94643938341
+    },
+    {
+      "name": "Front alcove end wall",
+      "envelope_separation_inches": 307.58720585686007
+    },
+    {
+      "name": "Service rear divider door head",
+      "envelope_separation_inches": 31.949944872349672
+    },
+    {
+      "name": "Service rear divider wall",
+      "envelope_separation_inches": 13.70028247983437
+    },
+    {
+      "name": "Back room corridor partition door head",
+      "envelope_separation_inches": 259.90190795306665
+    },
+    {
+      "name": "Restroom rear wall",
+      "envelope_separation_inches": 294.2821679363796
+    },
+    {
+      "name": "Restroom left wall",
+      "envelope_separation_inches": 291.75349107877474
+    },
+    {
+      "name": "Restroom middle wall",
+      "envelope_separation_inches": 380.753569715605
+    },
+    {
+      "name": "Restroom front door head",
+      "envelope_separation_inches": 318.90553380555195
+    },
+    {
+      "name": "Restroom front door head.001",
+      "envelope_separation_inches": 430.0855292413156
+    },
+    {
+      "name": "Restroom front wall",
+      "envelope_separation_inches": 465.15105443743494
+    },
+    {
+      "name": "Swing door leaf",
+      "envelope_separation_inches": 19.650541798034997
+    },
+    {
+      "name": "Swing door window",
+      "envelope_separation_inches": 29.61608804233097
+    },
+    {
+      "name": "Service low end wall wall",
+      "envelope_separation_inches": 156.92469641918274
+    },
+    {
+      "name": "Kitchen furred west face wall",
+      "envelope_separation_inches": 83.8780461803196
+    },
+    {
+      "name": "Raised front shell upper wall",
+      "envelope_separation_inches": 198.78731430558486
+    },
+    {
+      "name": "Menu header actual source line",
+      "envelope_separation_inches": 51.04041657424025
+    },
+    {
+      "name": "Service front drywall soffit",
+      "envelope_separation_inches": 62.72046584782638
+    },
+    {
+      "name": "Beverage drywall soffit",
+      "envelope_separation_inches": 180.87585661032244
+    },
+    {
+      "name": "Beverage oak door",
+      "envelope_separation_inches": 280.33221329920013
+    },
+    {
+      "name": "Beverage oak door.001",
+      "envelope_separation_inches": 257.3547134205124
+    },
+    {
+      "name": "Beverage oak door.002",
+      "envelope_separation_inches": 234.58206442818866
+    },
+    {
+      "name": "Beverage oak door.003",
+      "envelope_separation_inches": 212.0802760503423
+    },
+    {
+      "name": "Walk-in 1 enclosure",
+      "envelope_separation_inches": 92.28526137945221
+    },
+    {
+      "name": "Walk-in 1 door",
+      "envelope_separation_inches": 115.49954331598616
+    },
+    {
+      "name": "Walk-in door jamb",
+      "envelope_separation_inches": 112.34299492088839
+    },
+    {
+      "name": "Walk-in door jamb.001",
+      "envelope_separation_inches": 149.1432372301441
+    },
+    {
+      "name": "Walk-in latch",
+      "envelope_separation_inches": 142.98682015803132
+    },
+    {
+      "name": "Walk-in 2 enclosure",
+      "envelope_separation_inches": 164.4019630011611
+    },
+    {
+      "name": "Walk-in 2 door",
+      "envelope_separation_inches": 186.2455755139153
+    },
+    {
+      "name": "Walk-in door jamb.002",
+      "envelope_separation_inches": 182.91298398204987
+    },
+    {
+      "name": "Walk-in door jamb.003",
+      "envelope_separation_inches": 220.29811132752553
+    },
+    {
+      "name": "Walk-in latch.001",
+      "envelope_separation_inches": 213.84032984491495
+    },
+    {
+      "name": "Wall water filter",
+      "envelope_separation_inches": 195.18215719405134
+    },
+    {
+      "name": "Wall water filter.001",
+      "envelope_separation_inches": 200.9987247799783
+    },
+    {
+      "name": "Wall water filter.002",
+      "envelope_separation_inches": 206.8682926381564
+    },
+    {
+      "name": "Wall hand sink.001",
+      "envelope_separation_inches": 156.2307681659568
+    },
+    {
+      "name": "Mop wall faucet",
+      "envelope_separation_inches": 453.8690206543996
+    },
+    {
+      "name": "Low wall-1 faceplate",
+      "envelope_separation_inches": 157.69188984207742
+    },
+    {
+      "name": "Low wall-1 socket",
+      "envelope_separation_inches": 157.98043656031453
+    },
+    {
+      "name": "Low wall-1 socket.001",
+      "envelope_separation_inches": 157.98043656031453
+    },
+    {
+      "name": "Low wall-1 socket.002",
+      "envelope_separation_inches": 157.66891684618264
+    },
+    {
+      "name": "Low wall-1 socket.003",
+      "envelope_separation_inches": 157.66891684618264
+    },
+    {
+      "name": "Low wall1 faceplate",
+      "envelope_separation_inches": 157.69188984207742
+    },
+    {
+      "name": "Low wall1 socket",
+      "envelope_separation_inches": 157.98043656031453
+    },
+    {
+      "name": "Low wall1 socket.001",
+      "envelope_separation_inches": 157.98043656031453
+    },
+    {
+      "name": "Low wall1 socket.002",
+      "envelope_separation_inches": 157.66891684618264
+    },
+    {
+      "name": "Low wall1 socket.003",
+      "envelope_separation_inches": 157.66891684618264
+    }
+  ],
+  "limits": [
+    "Same source approximate-layout oven geometry retained; not a fabrication asset.",
+    "Rear leg mounting rings must be secured per operator manual, exact ring/fastener dimensions not modeled.",
+    "Installed soffit/access profile dimension uncertainty remains unchanged from v002."
+  ],
+  "files": {
+    "04-overview.png": {
+      "bytes": 1580765,
+      "sha256": "2aa81f6c2934f41614b261865ebeded7824b0309c035c298d58d6f562a52ac9c"
+    },
+    "scene.blend": {
+      "bytes": 17603381,
+      "sha256": "0ef87aa2eba2451ba41dd0598bf8a80d5c719f301ef9533a801e4c78b3a82016"
+    },
+    "model.glb": {
+      "bytes": 17392924,
+      "sha256": "e87f882df57d3f1e6d111aeb61195e17de0a5c00c245bf729b706e52de4afbe4"
+    },
+    "03-line-arrangement.png": {
+      "bytes": 1547598,
+      "sha256": "b5c8ca4403f7385944ea279801f487833bcd85f12dd04080f2cfd46bf9dd1165"
+    },
+    "01-oven-and-line.png": {
+      "bytes": 1541797,
+      "sha256": "b674be17dd278f3fcd48a4dbfb63facb4a9f6a5a19ef767e05bbe33119d91534"
+    },
+    "02-oven-feet.png": {
+      "bytes": 1434608,
+      "sha256": "4b5e42d74a7ff6ca9504f17c77605b569c5b4206d7e5576d1da3c41d2e6f5f9a"
+    }
+  }
+}
