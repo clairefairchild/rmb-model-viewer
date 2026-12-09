@@ -101,7 +101,16 @@ def deploy(viewer_only=False,comparison_slug=None):
     atomic(target/'projects.json',json.dumps(catalog,indent=2)+'\n')
    routes(target)
   else:shutil.copytree(ROOT/'site',target,dirs_exist_ok=True)
-  run(['git','-C',target,'add','--all'])
+  if viewer_only:
+   staged=['index.html','404.html','.nojekyll']
+   staged.extend(str(asset.relative_to(ROOT/'site')) for asset in (ROOT/'site/assets').rglob('*') if asset.is_file())
+   staged.extend(item['slug']+'/index.html' for item in json.loads((target/'projects.json').read_text())['projects'])
+   if (target/'equipment.json').exists():
+    staged.append('equipment/index.html')
+    staged.extend('equipment/'+item['slug']+'/index.html' for item in json.loads((target/'equipment.json').read_text())['equipment'])
+   if comparison_slug:staged.extend(['projects.json',after['asset'],after['nativeSource'],after['removalManifest']])
+  else:staged=[str(asset.relative_to(ROOT/'site')) for asset in (ROOT/'site').rglob('*') if asset.is_file()]
+  run(['git','-C',target,'add','--',*sorted(set(staged))])
   changed=subprocess.run(['git','-C',target,'diff','--cached','--quiet']).returncode!=0
   if changed:
    run(['git','-C',target,'-c','user.name=Roni’s Model Studio','-c','user.email=clairefairchild@users.noreply.github.com','commit','-m','Publish model catalog and static viewer'])
