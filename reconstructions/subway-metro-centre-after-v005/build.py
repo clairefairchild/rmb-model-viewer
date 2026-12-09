@@ -2,6 +2,7 @@
 import bpy,json,math,hashlib,struct
 from pathlib import Path
 from mathutils import Vector,Matrix
+from mathutils.bvhtree import BVHTree
 O=Path('output');O.mkdir(exist_ok=True);I=.0254
 N=Path('public/models/subway-metro-centre-after-v004/scene-e096e2988f13.blend');G=N.parent/'66d1ade7dcaa.glb';T=Path('input/taquitos.glb')
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -220,7 +221,7 @@ checks['table_dimensions_inches']=[simple(bb(t))['inches'] for t in tables]
 checks['between_chair_backs_inches']=[(bb(chairs[(j+1)*4])[0].x-bb(chairs[j*4+2])[1].x)/I for j in range(6)]
 checks['rear_corridor_aisle_inches']=(-3.856-max(bb(t)[1].y for t in tables))/I;checks['bathroom_approach_aisle_inches']=(-4.459-max(bb(t)[1].y for t in tables))/I
 checks['front_customer_aisle_inches']=(-3.2591-max(bb(t)[1].y for t in tables))/I
-checks['best_verified_layout']={'tables':3,'seats':12,'table_centers_x_m':[2.2,4.9,7.6],'rule':'36in clear circulation route and36in between chair backs with same side/orientation, fixed walls. Best verified, not code certification. Rear corridor width~75.6in cannot hold48in table depth plus36in aisle.'}
+checks['best_verified_layout']={'between_chair_backs_inches':(2.7-1.7018)/I,'front_customer_aisle_inches':checks['front_customer_aisle_inches'],'tables':3,'seats':12,'table_centers_x_m':[2.2,4.9,7.6],'rule':'36in clear circulation route and36in between chair backs with same side/orientation, fixed walls. Best verified, not code certification. Rear corridor width~75.6in cannot hold48in table depth plus36in aisle.'}
 # A visible geometric annotation prevents live seven-seat test being mistaken for
 # a comfortable installation. It is a nonphysical planning tag above front floor.
 bpy.ops.object.text_add(location=(.6,-2.2,.035));tag=bpy.context.object;tag.name='AFTER Seven table proposal label';tag.data.body='7 TABLE / 28 SEAT FIT TEST\nREAR AISLES TOO NARROW';tag.data.size=.12;tag.data.extrude=0;tag.data.materials.append(yellow);bpy.ops.object.convert(target='MESH');added.append(tag.name)
@@ -229,7 +230,7 @@ checks['trash_bins']=0;checks['trash_source_blocker']='No trash-bin assets exist
 # 7. Exact Steelton source47.25x17.71875x72in, chrome wire (not stainless).
 shelves=[]
 for j,(x,y) in enumerate([(14.05,-.51),(15.30,-.51),(16.55,-.51),(17.80,-.51),(15.35,-2.32),(16.60,-2.32),(17.85,-2.32)],1):
- r=clone(src['CoolerSouth_Steelton_01'],f'AFTER Source Steelton rack {j:02d}');b=bb(r);r.location+=Vector((x-b[0].x,y-b[0].y,.024-b[0].z));shelves.append(r)
+ r=clone(src['CoolerSouth_Steelton_01'],f'AFTER Source Steelton rack {j:02d}');b=bb(r);r.location+=Vector((x-b[0].x,y-b[0].y,-b[0].z));shelves.append(r)
 checks['shelves']={'count':len(shelves),'bounds':[simple(bb(r)) for r in shelves],'minimum_cross_aisle_inches':(bb(shelves[0])[0].y-bb(shelves[-1])[1].y)/I,'utility_side_gap_inches':(19.5649318695-bb(shelves[-1])[1].x)/I,'finish':'Exact source chrome-plated wire, not solid stainless. Native47.25in length, no4ft scaling.'}
 assert checks['shelves']['minimum_cross_aisle_inches']>=36
 # 8. Three24x36 canvases, exact source2 designs repeated intentionally.
@@ -252,14 +253,23 @@ for j,a in enumerate(independent):
   if min(over)>.0001:collisions.append([a.name,b.name,over])
 assert not collisions,collisions;checks['independent_fixture_intersections']=collisions
 # Exact visible fixed mesh architecture checks (shelving source wires have no fake box collisions).
-arch=[o for o in S.objects if o.type=='MESH' and o.name in web and o.name not in allowed and not o.name.startswith('AFTER') and any(k in o.name.lower() for k in ['wall','door','walk-in','soffit','header'])]
-ac=[]
+arch=[o for o in S.objects if o.type=='MESH' and o.name in web and not o.name.startswith('AFTER') and any(k in o.name.lower() for k in ['wall','door','walk-in','soffit','header'])]
+ac=[];aabbResolved=[];bvhCache={}
+def tree(o):
+ if o.name not in bvhCache:
+  dep=bpy.context.evaluated_depsgraph_get();ev=o.evaluated_get(dep);me=ev.to_mesh();verts=[ev.matrix_world@v.co for v in me.vertices];faces=[list(p.vertices) for p in me.polygons];bvhCache[o.name]=BVHTree.FromPolygons(verts,faces);ev.to_mesh_clear()
+ return bvhCache[o.name]
 for r in independent:
  a=bb(r)
  for o in arch:
   b=bounds([o]);over=[min(a[1][k],b[1][k])-max(a[0][k],b[0][k]) for k in range(3)]
-  if min(over)>.002:ac.append([r.name,o.name,over])
-assert not ac,ac;checks['architecture_intersections']=ac
+  if min(over)>.002:
+   actual=[]
+   for part in group(r):
+    if part.type=='MESH' and tree(part).overlap(tree(o)):actual.append(part.name)
+   if actual:ac.append([r.name,o.name,actual])
+   else:aabbResolved.append([r.name,o.name,'No evaluated mesh intersections; open table volume is not solid.'])
+assert not ac,ac;checks['architecture_intersections']=ac;checks['architecture_aabb_resolved']=aabbResolved
 changed=[n for n,h in baseline.items() if n not in removed and fingerprint(bpy.data.objects[n])!=h];assert set(changed)<=allowed,set(changed)-allowed
 shapeChanges=[n for n,h in shapes.items() if n not in removed and meshhash(bpy.data.objects[n])!=h];assert set(shapeChanges)<=shapeAllowed,set(shapeChanges)-shapeAllowed
 assert all(matfinger(bpy.data.materials[n])==h for n,h in materials.items()),'existing shared material changed'
