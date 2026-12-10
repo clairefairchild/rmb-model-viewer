@@ -10,7 +10,8 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 expected={V5:'ec951700ae65e68a24c26ded0283d3802e37b2e11728b005f12eed340ca30531',V6:'4f7e64906885f700bd495e2544f7e8015e26c7a85e1c8fb929433524abef723f',G:'291086ace32711ef356bb06fdb15720977af41f52b7abb389e00551bed8c00b3'}
 for p,h in expected.items():assert sha(p)==h
 bpy.ops.wm.open_mainfile(filepath=str(V5.resolve()));bpy.context.view_layer.update()
-source={o.name:{'verts':[list(v.co) for v in o.data.vertices],'hash':meshhash(o),'world':[list(r) for r in o.matrix_world],'bounds':simple(bounds([o]))} for o in bpy.context.scene.objects if o.type=='MESH' and (o.name.startswith('AFTER Dining table') or o.name.startswith('AFTER Stainless table 60x30'))}
+sourceObjects={o for r in bpy.context.scene.objects if r.type=='EMPTY' and (r.name.startswith('AFTER Dining table') or r.name=='AFTER Stainless table 60x30 oven and Nemco') for o in group(r)}
+source={o.name:{'verts':[list(v.co) for v in o.data.vertices],'hash':meshhash(o),'world':[list(r) for r in o.matrix_world],'bounds':simple(bounds([o]))} for o in sourceObjects if o.type=='MESH'}
 bpy.ops.wm.open_mainfile(filepath=str(V6.resolve()));S=bpy.context.scene;D=bpy.data.objects;bpy.context.view_layer.update()
 baseline={o.name:fingerprint(o) for o in S.objects};shapes={o.name:meshhash(o) for o in S.objects if o.type=='MESH'};mats={m.name:matfinger(m) for m in bpy.data.materials};allowed=set();shapeAllowed=set();restored=[]
 def permit(r,shape=False):
