@@ -1,0 +1,47 @@
+{
+  "revision": "Subway AFTER v009",
+  "status": "Manufacturer-dimension correction completed. OVEN CLEARANCE UNRESOLVED.",
+  "support_inches": [
+    102.2500228881836,
+    30.000041961669922,
+    35.5
+  ],
+  "flat_deck_depth_inches": 28.375039889117865,
+  "wall_contact_gap_inches": 0.0,
+  "manufacturer_source": "Lincoln7854A08/24pages1-3, V2500 with1353standard conveyor",
+  "source_dimensions_inches": [
+    35.3750114440918,
+    31.250001907348633,
+    18.000001907348633
+  ],
+  "corrected_dimensions_inches": [
+    34.85001754760742,
+    31.150007247924805,
+    18.000001907348633
+  ],
+  "dimension_discrepancy": "Page2overall34.86in, component chain34.85in and page3rounded34.9in. Component-chain modeled;0.01in drawing rounding discrepancy retained, printed855mm is inconsistent. Prior34.6in transcription corrected.",
+  "correction_method": "Rigid3.21in fore-aft registration of non-leg body, conveyor and control parts relative to unchanged leg/foot centers. Rear housing depth11.25to11.15in and transverse width30.125to29.6in. No whole-oven scaling. Unspecified housing contours and feet remain approximate.",
+  "leg_centers_inches": [
+    18.25,
+    19
+  ],
+  "front_leg_center_to_rear_extreme_inches": 27.44,
+  "modeled_foot_corner_contacts": 32,
+  "modeled_feet_supported": 8,
+  "pony_clearance_inches": 5.921114265449404,
+  "retained_combustible_clearance_inches": 6,
+  "shortfall_inches": 0.078885734550596,
+  "oven_rotation_degrees": -90,
+  "controls_direction": "Back kitchen, with24in ahead to cold unit",
+  "nemco_rear_gap_inches": 24.0000026432548,
+  "cold_control_front_gap_inches": 24.0000026432548,
+  "table_count": 6,
+  "chair_count": 20,
+  "dining_base_width_inches": 16,
+  "all_other_geometry_unchanged": true,
+  "before_unchanged": true,
+  "taquitos_source_unchanged": true,
+  "native_reopen_verified": true,
+  "limitations": "Real foot-pad shape and undimensioned housing/vent details remain approximate. Model clearance does not establish actual product fit. Pony combustibility unverified. Current spec requires6in to combustible surfaces and24in both sides to other cooking equipment; older manual separately requires24in to right-side equipment and rear24in obtainable for service. No code or installation certification.",
+  "next_decision": "Verify actual pad/conveyor geometry and qualified pony assembly combustibility evidence, or select a different operating location. No support widening, appliance shrinking or wall alteration authorized."
+}
