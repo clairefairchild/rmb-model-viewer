@@ -20,6 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          sparse-checkout: reconstructions/subway-oven-rigid-fit-study-20261209
       - name: Prepare immutable source
         run: |
           mkdir -p input output
