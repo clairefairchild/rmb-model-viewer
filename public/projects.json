@@ -48,16 +48,16 @@
       "dimensionLedger": "models/subway-metro-centre-existing-v001/source-dimensions.json",
       "comparison": {
         "after": {
-          "asset": "models/subway-metro-centre-after-v014/5633c67aad6d.glb",
-          "nativeSource": "models/subway-metro-centre-after-v014/scene-62ce663f09b3.blend",
-          "removalManifest": "models/subway-metro-centre-after-v014/revision-6d773dd1561a.json",
+          "asset": "models/subway-metro-centre-after-v015/04e67037ee43.glb",
+          "nativeSource": "models/subway-metro-centre-after-v015/scene-53d6e81bda5f.blend",
+          "removalManifest": "models/subway-metro-centre-after-v015/revision-309fd4f892dd.json",
           "status": "Oven clearance unresolved",
-          "clearanceInches": 1.270038875,
+          "clearanceInches": 1.2700388750692053,
           "requiredCombustibleClearanceInches": 6,
-          "sha256": "5633c67aad6de61a904dcf3f538abe8234131d6c2ed13f6f5ea77b0182328803",
-          "nativeSha256": "62ce663f09b3d4c049229f8f6c175d6eca7f234f559ee152dd0939471f6a36d1",
-          "manifestSha256": "6d773dd1561a1a0b3063e3f47f495d583fe796c71e617846e6daa824d558fbfd",
-          "sizeBytes": 59874800
+          "sha256": "04e67037ee436a90e9e4df840fd1dcc05a323b61d2027efa9877dd089da7a5ca",
+          "nativeSha256": "53d6e81bda5f6da088aee64131795a58bfd5fae7ff7ad5cd1d9c8717cecba448",
+          "manifestSha256": "309fd4f892dd5e4aa8a92a34de0b1dee8f4d572e10128f910e3df1e0844bf016",
+          "sizeBytes": 60228816
         }
       }
     }
