@@ -1,0 +1,58 @@
+name: Subway AFTER rigid-position correction v008
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        type: choice
+        options: [build, review]
+        default: build
+      build_run:
+        type: string
+        default: '48442108021'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fitout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: reconstructions/subway-metro-centre-after-v008
+      - name: Prepare immutable source
+        run: |
+          mkdir -p input output
+          cd "$RUNNER_TEMP"
+          curl -fL --retry 2 https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz -o blender.tar.xz
+          echo '975c58fcb244273838534bba771e64ad87739216b0f9b39a888531a49a72d845  blender.tar.xz' | sha256sum --check
+          tar -xf blender.tar.xz
+      - name: Retrieve immutable candidate for independent review
+        if: inputs.stage == 'review'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_RUN: ${{ inputs.build_run }}
+        run: gh run download "$BUILD_RUN" --repo "$GITHUB_REPOSITORY" --name "subway-fitout-build-$BUILD_RUN" --dir input/candidate
+      - name: Headless inspection or revision
+        env:
+          FITOUT_STAGE: ${{ inputs.stage }}
+        run: |
+          "$RUNNER_TEMP/blender-4.5.3-linux-x64/blender" --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 --python "reconstructions/subway-metro-centre-after-v008/$FITOUT_STAGE.py" > output/blender.log 2>&1
+      - name: Validate generated GLB
+        if: inputs.stage == 'build'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/fitout-validator" --no-audit --no-fund gltf-validator@2.0.0-dev.3.10
+          NODE_PATH="$RUNNER_TEMP/fitout-validator/node_modules" node - <<'JS'
+          const fs=require('fs'),v=require('gltf-validator');
+          (async()=>{const r=await v.validateBytes(new Uint8Array(fs.readFileSync('output/model.glb')),{uri:'model.glb'});fs.writeFileSync('output/gltf-validation.json',JSON.stringify(r,null,2));if(r.issues.numErrors)process.exitCode=1;})();
+          JS
+      - name: Diagnostics
+        if: failure()
+        run: tail -n 80 output/blender.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: subway-fitout-${{ inputs.stage }}-${{ github.run_id }}
+          path: output/
+          retention-days: 14
