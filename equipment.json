@@ -1484,6 +1484,33 @@
       "thumbnail": "equipment-assets/custom-regency-derived-worktable-36x24/preview-ede3bf0e6514.png",
       "sha256": "d9edc817a29b05f323d4ad6c61d533b1cc3df659b921c4f1d7877d8306d1ae6d",
       "sizeBytes": 7211480
+    },
+    {
+      "slug": "lavex-475wh23bk",
+      "assetId": "rmb-eq-lavex-475wh23bk",
+      "name": "Lavex 475WH23BK",
+      "productName": "Lavex 23-gallon slim trash can",
+      "manufacturer": "Lavex",
+      "model": "475WH23BK",
+      "resellerSku": "475WH23BK",
+      "assetRevision": "v001",
+      "envelope": {
+        "width": 20,
+        "depth": 11,
+        "height": 29.75,
+        "unit": "in"
+      },
+      "dimensionLabel": "20 \u00d7 11 \u00d7 29.75 in",
+      "dimensionHeading": "Manufacturer sheet dimensions",
+      "sourceRow": "Frank-supplied product reference",
+      "sourceUrl": "https://www.webstaurantstore.com/lavex-janitorial-23-gallon-black-slim-trash-can/475WH23BK.html",
+      "quantity": 3,
+      "approvalStatus": "Dimension-backed visualization",
+      "fidelityNote": "Uses the dated manufacturer sheet. Retail height differs by 1/8 inch. Molded details are illustrative; heat compatibility is unverified.",
+      "asset": "equipment-assets/lavex-475wh23bk/e2b93703a475.glb",
+      "thumbnail": "equipment-assets/lavex-475wh23bk/preview-a99b409ca187.jpg",
+      "sha256": "e2b93703a4752948ce707a16a889adb1b8929516558cfb2c6e663a2afcbbaabd",
+      "sizeBytes": 41804
     }
   ]
 }
