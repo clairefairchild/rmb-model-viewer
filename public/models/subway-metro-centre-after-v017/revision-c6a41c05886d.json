@@ -1,0 +1,874 @@
+{
+  "revision": "Subway AFTER v017",
+  "status": "Inline oven and source-paired Nemco restored. OVEN CLEARANCE UNRESOLVED.",
+  "completed_scope": [
+    "Source-relative oven and Nemco rigid placement",
+    "Six dining tables,18chairs",
+    "Nearest-walk-in shelf moved; one identical shelf added",
+    "Five source-arranged lounge assets with product-specific dimensions and minor rigid fit refinements",
+    "Six dining sets rigidly12in north;18chairs,unchanged relative spacing,orientation and native dimensions",
+    "Foosball rigid90degree turn and placement immediately south of coffee/sofa",
+    "One conceptual soda BIB rack at A-1 item50 plan position",
+    "Storage shelf05 rigid40.563110408in south,approved2026-12-10;prep station unchanged",
+    "Removed only added Coke adapter and placed native machine on existing drink worktop",
+    "Rigid wall-flush positioning of rear sinks,BIB,and five storage shelves",
+    "Oven and source-paired Nemco rigid24in north, oven north edge aligned to support edge",
+    "Four50-inch Samsung BE50D-H cabinets edge-to-edge on existing vertical menu soffit",
+    "Original-size foosball rigid18in east plus3mm up; exact rotation and beech materials retained",
+    "One exact Lancaster349TRASHB35T bin, native size, rotated180degrees to faceeast(-Y) in gapnorth(+X)of drinkstation",
+    "New standard72x30x35.5in stainless table,AG306family,south of walk-in against corridor wall"
+  ],
+  "support_inches": [
+    102.2500228881836,
+    30.000041961669922,
+    35.5
+  ],
+  "flat_deck_depth_inches": 28.375039889117865,
+  "wall_contact_gap_inches": 0.0,
+  "manufacturer_source": "Lincoln7854A08/24pages1-3, V2500 with1353standard conveyor",
+  "corrected_dimensions_inches": [
+    34.85001754760742,
+    31.150007247924805,
+    18.000001907348633
+  ],
+  "dimension_discrepancy": "Component chain34.85in retained. Drawing34.86in versus page3rounded34.9in; printed855mm inconsistent. Undimensioned real pads/housing details remain approximate.",
+  "correction_method": "No v010 appliance mesh changes. Manufacturer-corrected v009 oven retained; source-native Nemco retained. Only rigid placement changed.",
+  "leg_centers_inches": [
+    18.25,
+    19
+  ],
+  "front_leg_center_to_rear_extreme_inches": 27.44,
+  "modeled_foot_corner_contacts": 32,
+  "modeled_feet_supported": 8,
+  "pony_clearance_inches": 1.2700388750692053,
+  "retained_combustible_clearance_inches": 6,
+  "shortfall_inches": 4.729961124930795,
+  "oven_rotation_degrees_from_original_inline": 0,
+  "controls_direction": "+Y staff aisle; employee faces-Y",
+  "belt_axis": "X, parallel to front food line",
+  "intended_belt_travel": "Employee left to right: +X to-X. Actual configured direction unverified; manufacturer conveyor is reversible.",
+  "nemco_source_relationship": {
+    "source": "Taquitos Lineup_05_V2500-1353-QS and complete17mesh Lineup_06_9020",
+    "root_offset_m": [
+      -0.6397624015808105,
+      -0.18567273020744324,
+      0.0
+    ],
+    "current_corrected_housing_gap_inches": 0.5249902019350547,
+    "native_dimensions_inches": [
+      15,
+      9.25,
+      11.75
+    ]
+  },
+  "cold_prep_gap_inches": 0,
+  "right_side_equipment_clearance_status": "Cold-prep envelope now0in from oven edge. No static mesh penetration; no ventilation waiver or operational certification.",
+  "table_count": 6,
+  "four_top_count": 3,
+  "two_top_count": 3,
+  "chair_count": 18,
+  "dining_base_width_inches": 16,
+  "shelf_count_before": 4,
+  "shelf_count_after": 5,
+  "shelf_move": "Approvedv014 shelf05south40.563110408in preserved; v015rear rows translated only across aisle to wall faces.",
+  "shelf_added": "Rack08 exact source copy adjacent rack04, right of burner/prep",
+  "all_other_geometry_unchanged": true,
+  "before_unchanged": true,
+  "taquitos_source_unchanged": true,
+  "tallahassee_source_unchanged": true,
+  "native_reopen_verified": true,
+  "lounge_status": "Requested foosball east move completed as conceptual visualization. Retained modeled finish-step and pad gaps are illustrative uncertainty, not verified installed conditions.",
+  "limitations": "Real foot-pad shape and undimensioned housing/vent details remain approximate. Pony combustibility unverified. Current spec requires6in to combustibles and24in both sides to other cooking equipment; older manual separately requires24in to right-side equipment and rear24in obtainable for service. Source-paired Nemco does not satisfy that older right-side equipment condition. No code or installation certification, configuration change or waiver.",
+  "lounge": {
+    "sofa_inches": [
+      62.99,
+      33.09,
+      29.13
+    ],
+    "sofa_dimension_basis": "Owner-selected dimensional photo,not independent physical measurement",
+    "rug_inches": [
+      84,
+      60
+    ],
+    "rug_thickness_mm": 8,
+    "coffee_inches": [
+      47,
+      23.6,
+      15
+    ],
+    "foosball_static_inches": [
+      56,
+      33.5,
+      32
+    ],
+    "foosball_finish": "Exact existing four-top beech material and texture density on wood components",
+    "jenga": "Native Tallahassee source geometry",
+    "source_arrangement": "v016 foosball18in east plus3mm up fromv015; sofa/coffee/rug/Jenga unchanged",
+    "sofa_to_nearest_chair_envelope_inches": 15.0,
+    "final_rug_west_inches": 5.863611,
+    "no_product_resizing": true,
+    "fixed_room_unchanged": true,
+    "sofa_coffee_horizontal_positions_unchanged": true,
+    "solid_mesh_intersections": 0,
+    "all14_pads_touch_immediate_modeled_surfaces": false,
+    "structural_support_certified": false,
+    "rug_floor_note": "Flat rug bridges3-8mm gaps below coffee-foot areas over unverified modeled finish levels. Illustrative floor-surface uncertainty,not field measurements or installation-ready support.",
+    "dynamic_foosball_envelope": "Full rod stroke and player operating clearances unverified.",
+    "foosball_rotation_from_v012_degrees": 90,
+    "foosball_center_translation_from_v012_inches": [
+      -42.463315753486214,
+      -79.31515258879173,
+      0.11810554294135628
+    ],
+    "foosball_to_coffee_south_gap_inches": 12.968769223671261,
+    "foosball_to_sofa_south_gap_inches": 4.587961932805579,
+    "foosball_all4pads_contact_retained_finish": false,
+    "foosball_floor_note": "Retained21/24mm illustrative finish step and up-to3mm pad gaps are model-surface uncertainty, not actual measured installed conditions. No shim, leg resize, floor edit or operation/code certification.",
+    "foosball_translation_from_v015_inches": [
+      0,
+      -18,
+      0.11811023622047245
+    ],
+    "historical_v013_static_entry_leaf_sweep_gap_inches": 8.401941149253545
+  },
+  "dining_v013": {
+    "tables": 6,
+    "chairs": 18,
+    "four_tops": 3,
+    "two_tops": 3,
+    "rigid_shift_m": [
+      0.30479999999999996,
+      0,
+      -0.002
+    ],
+    "z_note": "2mm contact-only lowering to retained modeled finish. No furniture sizing or floor change.",
+    "relative_spacing_and_orientation_preserved": true,
+    "first_bathroom_door_longitudinal_gap_inches": 107.41192524615916
+  },
+  "guest_bin": {
+    "sku": "349TRASHB35T",
+    "count": 1,
+    "dimensions_inches": [
+      23.375,
+      23.75,
+      44
+    ],
+    "front": "east(-Y)",
+    "location": "North(+X) of Coke, immediately forward of drink-counter north corner within service-end-wall area",
+    "exact_product_url": "https://www.webstaurantstore.com/lancaster-table-seating-waste-35-gallon-black-receptacle-enclosure-with-thank-you-swing-door/349TRASHB35T.html",
+    "source": "Exact-SKU supplier model,native copy of verified v003 library asset",
+    "resized_for_fit": false,
+    "detail_basis": "Published outer envelope;secondary construction detail not independently verified. No separate liner added.",
+    "rotation_from_v016_degrees": 180,
+    "center_translation_from_v016_inches": [
+      90.99911499023438,
+      250.9468536376953,
+      4.693279151979368e-06
+    ],
+    "counter_longitudinal_projection_overlap_inches": 0.9375575959213137,
+    "rear_to_counter_front_gap_inches": 0.5000008372809943,
+    "front_projection_beyond_counter_inches": 24.24999954193596,
+    "customer_approach": {
+      "size_inches": [
+        36,
+        36
+      ],
+      "min_m": [
+        2.340937376022339,
+        -2.164950132369995,
+        0.02500000037252903
+      ],
+      "max_m": [
+        3.2553374767303467,
+        -1.2505500316619873,
+        2.0
+      ],
+      "solid_envelope_intrusions": [],
+      "not_code_certification": true
+    },
+    "floor_fit_basis": "Behind counterfront, usable21mm finish interval from counterend toX3.1 is22.6343in, less than23.375in bin envelope and22.9798in actual bottom span. No floor/bin changes made; bin remains in requested north-of-machine area but forward of counter.",
+    "north_wall_gap_inches": 12.34636532040093,
+    "floor_contact_verified": true,
+    "native_geometry_materials_unchanged": true
+  },
+  "soda_bib": {
+    "count": 1,
+    "source": "2013 coordination/proposed-work set,A-1 PDFpage1,item50 SODA STORAGE(COKE)",
+    "position": "West back-kitchen wall,immediately north of original removed vegetable sink41 location,across from freezer48",
+    "working_face": "east(-Y) toward aisle",
+    "footprint_inches_approx": [
+      28.6728935,
+      16.2439022
+    ],
+    "footprint_basis": "Explicit dimension-backed A-2 calibration registered to A-1 item50 outline;approximately50mm graphical trace tolerance. Not manufacturer/field measurement.",
+    "height_inches_illustrative": 50,
+    "visual_details": "Four-tier black steel rack,six generic syrup cartons. Height,cartons,tier spacing and secondary hardware illustrative;actual manufacturer,capacity,installed height and flavor inventory unverified. Utility96in notes are not rack height.",
+    "reference_only": "https://www.webstaurantstore.com/servend-020008231-8-valve-bag-in-box-installation-kit/716BIB8.html",
+    "not_identified_as_reference_product": true,
+    "floor_pads_in_contact": 4,
+    "new_static_mesh_intersections": 0,
+    "prep_station_movement_inches": 0,
+    "shelf05_south_shift_inches": 40.563110408128665,
+    "limitations": "Static conceptual checks only. Actual utility routing,working/service clearances and door operation unverified. No remote compressor or CO2 station added;no installation/code certification.",
+    "wall_flush_translation_inches": 16.682927064,
+    "wall_gap_inches": 0
+  },
+  "oven_v015": {
+    "shift_north_inches": 24.0000026432548,
+    "table_edge_alignment_inches": 0.0,
+    "cold_envelope_gap_inches": 0.0,
+    "nemco_envelope_gap_inches": 0.5249902019350547,
+    "source_pair_relation": "Identical common translation of all201oven/Nemco objects; exact current source-paired surface relation retained.",
+    "original_support_inches": [
+      102.2500228881836,
+      30.000041961669922,
+      35.5
+    ],
+    "original_orientation": "employee-facing+Y; conveyorX;feed+X to-X",
+    "contacts": [
+      {
+        "name": "AFTER Oven | Foot",
+        "bottom_vertices_and_corners": 20,
+        "max_gap_m": 1.1920928955078125e-07
+      },
+      {
+        "name": "AFTER Oven | Foot.001",
+        "bottom_vertices_and_corners": 20,
+        "max_gap_m": 1.1920928955078125e-07
+      },
+      {
+        "name": "AFTER Oven | Foot.002",
+        "bottom_vertices_and_corners": 20,
+        "max_gap_m": 1.1920928955078125e-07
+      },
+      {
+        "name": "AFTER Oven | Foot.003",
+        "bottom_vertices_and_corners": 20,
+        "max_gap_m": 1.1920928955078125e-07
+      },
+      {
+        "name": "AFTER Nemco 9020 chiller | Qualitative rubber foot",
+        "bottom_vertices_and_corners": 69,
+        "max_gap_m": 1.1920928955078125e-07
+      },
+      {
+        "name": "AFTER Nemco 9020 chiller | Qualitative rubber foot.001",
+        "bottom_vertices_and_corners": 69,
+        "max_gap_m": 1.1920928955078125e-07
+      },
+      {
+        "name": "AFTER Nemco 9020 chiller | Qualitative rubber foot.002",
+        "bottom_vertices_and_corners": 69,
+        "max_gap_m": 1.1920928955078125e-07
+      },
+      {
+        "name": "AFTER Nemco 9020 chiller | Qualitative rubber foot.003",
+        "bottom_vertices_and_corners": 69,
+        "max_gap_m": 1.1920928955078125e-07
+      }
+    ],
+    "surface_witness": [
+      0.03225898742675781,
+      [
+        5.973015785217285,
+        -3.1249947547912598,
+        1.0043001174926758
+      ],
+      [
+        5.973013401031494,
+        -3.1572537422180176,
+        1.0043007135391235
+      ],
+      "AFTER Oven | UNRESOLVED rear service housing"
+    ]
+  },
+  "coke_v015": {
+    "native_bounds": {
+      "min": [
+        1.5300003290176392,
+        -0.7949989438056946,
+        0.9699999094009399
+      ],
+      "max": [
+        2.2920002937316895,
+        -0.015536376275122166,
+        1.9796499013900757
+      ],
+      "inches": [
+        29.999998092651367,
+        30.687503814697266,
+        39.75
+      ]
+    },
+    "table_bounds": {
+      "min": [
+        0.051688551902770996,
+        -0.634600043296814,
+        0.9200000166893005
+      ],
+      "max": [
+        2.5250887870788574,
+        0.025000005960464478,
+        0.9699999690055847
+      ],
+      "inches": [
+        97.37796020507812,
+        25.968503952026367,
+        1.9685020446777344
+      ]
+    },
+    "countertop_contact_z_gap_m": -5.960464477539063e-08,
+    "front_tray_projection_inches": 6.3149173428693155,
+    "rear_gap_to_wall_inches": 0.6116683572882743,
+    "body_has_discrete_feet": false,
+    "interpretation": "Only bottom source mesh is full-width drip tray/base. Actual physical bearing points are not represented. Native tray projects beyond worktop; not all-bottom support or installation certification."
+  },
+  "removed_adapter_objects": [
+    {
+      "name": "AFTER Coke supported adapter DESIGN",
+      "type": "EMPTY"
+    },
+    {
+      "name": "AFTER Coke adapter anti-slip foot",
+      "type": "MESH"
+    },
+    {
+      "name": "AFTER Coke adapter anti-slip foot.001",
+      "type": "MESH"
+    },
+    {
+      "name": "AFTER Coke adapter brace",
+      "type": "MESH"
+    },
+    {
+      "name": "AFTER Coke adapter brace.001",
+      "type": "MESH"
+    },
+    {
+      "name": "AFTER Coke adapter front square leg",
+      "type": "MESH"
+    },
+    {
+      "name": "AFTER Coke adapter front square leg.001",
+      "type": "MESH"
+    },
+    {
+      "name": "AFTER Coke adapter full support plate",
+      "type": "MESH"
+    }
+  ],
+  "rear_wall_moves": {
+    "AFTER Three compartment sink": {
+      "delta_m": [
+        0,
+        0.07999968528747559,
+        0
+      ],
+      "objects": 94
+    },
+    "AFTER Single basin prep sink DESIGN 30x24": {
+      "delta_m": [
+        0,
+        0.07999998331069946,
+        0
+      ],
+      "objects": 20
+    },
+    "AFTER Soda BIB rack A1 item50": {
+      "delta_m": [
+        0,
+        0.42374634742736816,
+        0
+      ],
+      "objects": 109
+    },
+    "AFTER Source Steelton rack 04": {
+      "delta_m": [
+        0,
+        0.05994406342506409,
+        0
+      ],
+      "objects": 36
+    },
+    "AFTER Source Steelton rack 05": {
+      "delta_m": [
+        0,
+        0.05994406342506409,
+        0
+      ],
+      "objects": 36
+    },
+    "AFTER Source Steelton rack 08": {
+      "delta_m": [
+        0,
+        0.05994406342506409,
+        0
+      ],
+      "objects": 36
+    },
+    "AFTER Source Steelton rack 06": {
+      "delta_m": [
+        0,
+        -0.047466278076171875,
+        0
+      ],
+      "objects": 36
+    },
+    "AFTER Source Steelton rack 07": {
+      "delta_m": [
+        0,
+        -0.047466278076171875,
+        0
+      ],
+      "objects": 36
+    }
+  },
+  "rear_fixture_scope": "Existing mop receptor, heater/support and wall-fed faucet source assembly retained. Front hand sink and all front-food supports unchanged.",
+  "four_tvs": {
+    "count": 4,
+    "model": "Samsung BE50D-H LH50BEDHLGFXGO",
+    "diagonal_class_inches": 50,
+    "without_stand_mm": [
+      1120.3,
+      647,
+      60
+    ],
+    "vesa_mm": [
+      200,
+      200
+    ],
+    "cabinet_edge_to_edge_width_inches": 176.42519685039372,
+    "available_vertical_soffit_width_inches": 205.99999765711507,
+    "end_margins_inches": 14.787400403360676,
+    "soffit_bounds": {
+      "min": [
+        3.522897720336914,
+        -1.4908561706542969,
+        2.0320000648498535
+      ],
+      "max": [
+        8.755297660827637,
+        -1.3638560771942139,
+        3.047999858856201
+      ],
+      "inches": [
+        206.0,
+        5.000003814697266,
+        39.99999237060547
+      ]
+    },
+    "cabinet_bounds": [
+      {
+        "min": [
+          3.8984975814819336,
+          -1.5762561559677124,
+          2.2165000438690186
+        ],
+        "max": [
+          5.018797874450684,
+          -1.5162562131881714,
+          2.863499879837036
+        ],
+        "inches": [
+          44.1063117980957,
+          2.3622024059295654,
+          25.472434997558594
+        ]
+      },
+      {
+        "min": [
+          5.018797397613525,
+          -1.5762561559677124,
+          2.2165000438690186
+        ],
+        "max": [
+          6.139097690582275,
+          -1.5162562131881714,
+          2.863499879837036
+        ],
+        "inches": [
+          44.1063117980957,
+          2.3622024059295654,
+          25.472434997558594
+        ]
+      },
+      {
+        "min": [
+          6.139097690582275,
+          -1.5762561559677124,
+          2.2165000438690186
+        ],
+        "max": [
+          7.259397983551025,
+          -1.5162562131881714,
+          2.863499879837036
+        ],
+        "inches": [
+          44.1063117980957,
+          2.3622024059295654,
+          25.472434997558594
+        ]
+      },
+      {
+        "min": [
+          7.259397506713867,
+          -1.5762561559677124,
+          2.2165000438690186
+        ],
+        "max": [
+          8.379697799682617,
+          -1.5162562131881714,
+          2.863499879837036
+        ],
+        "inches": [
+          44.1063117980957,
+          2.3622024059295654,
+          25.472434997558594
+        ]
+      }
+    ],
+    "mount_depth_inches": 1.0,
+    "screen_faces": "-Y, customer aisle",
+    "design_details_limit": "Manufacturer external cabinet dimensions and200x200VESA; secondary bezel/rear profile/fixed-bracket details illustrative. No structural or manufacturer-ventilation certification.",
+    "sources": {
+      "selected_asin": "https://www.amazon.com/SAMSUNG-Business-Bezel-Less-Commercial-LH55BEDHLG/dp/B0D4YCH1TF?th=1",
+      "selection_evidence": "Live ASIN selected50-inch, title and modelLH50BEDHLGFXGO. LH55URL slug is stale; no50vs55actual selected variation conflict.",
+      "official_exact_50_family_dimensions": "https://www.samsung.com/uk/business/commercial-tvs/business-tv/business-tv-bed-h-50-inch-4k-uhd-lh50bedhlgkxxu/",
+      "official_second_region_dimensions": "https://www.samsung.com/hk_en/business/smart-signage/uhd-4k-signage/50inch-uhd-signage-bed-h-lh50bedhlgjxxk/",
+      "vesa_exact_model_retailer": "https://www.cdw.com/product/samsung-be50d-h-bed-h-series-50-led-backlit-lcd-tv-crystal-uhd-4k/8191645",
+      "vesa_evidence": "CDW expanded TECH SPECS, modelBE50D-H, Flat Panel Mount Interface200x200mm; direct official retrieved pages omit VESA. Amazon generic details incorrectly say100x100andAndroid, not used.",
+      "external_dimensions_evidence": "Official Samsung BE50D-H50-class without stand1120.3x647.0x60.0mm. Regional suffixes differ; same50-inch family cabinet. US search API confirmsBE50D-H LH50BEDHLGFXGO."
+    }
+  },
+  "pending": {},
+  "new_static_mesh_intersections": 0,
+  "coke_support_audit": {
+    "coke_bottom_geometry": [
+      {
+        "name": "AFTER Source Coke IDC255 | Beverage_Coke_IDC255_01__Full-width ",
+        "actual_bottom_vertices": 16,
+        "on_counter_vertices": 8,
+        "overhanging_vertices": 8
+      }
+    ],
+    "coke_modeled_continuous_tray_area_on_counter_fraction": 0.794218597286791,
+    "coke_all_bottom_supported": false,
+    "coke_actual_mounting_footprint_verified": false
+  },
+  "preservation_counts": {
+    "unchanged_original_objects": 4224,
+    "rigidly_relocated_bin_objects": 3,
+    "removed_objects": 0,
+    "unchanged_original_mesh_material_content": 3956,
+    "new_table_objects": 36
+  },
+  "foosball_v016": {
+    "translation_east_inches": 18,
+    "translation_up_mm": 3,
+    "original_dimensions_inches": [
+      56,
+      33.5,
+      32
+    ],
+    "before": {
+      "min": [
+        1.04530930519104,
+        -4.741750240325928,
+        0.021000146865844727
+      ],
+      "max": [
+        1.896209478378296,
+        -3.319350004196167,
+        0.8338001370429993
+      ],
+      "inches": [
+        33.50000762939453,
+        56.0000114440918,
+        32.0
+      ]
+    },
+    "after": {
+      "min": [
+        1.04530930519104,
+        -5.198950290679932,
+        0.024000147357583046
+      ],
+      "max": [
+        1.896209478378296,
+        -3.776550054550171,
+        0.8368001580238342
+      ],
+      "inches": [
+        33.50000762939453,
+        56.0000114440918,
+        32.0
+      ]
+    },
+    "rotation_scale_unchanged": true,
+    "all_555_mesh_material_contents_unchanged": true,
+    "foot_contacts": [
+      {
+        "foot": "LOUNGE PREVIEW foosball | BCP leveling foot",
+        "bottom_vertices": 32,
+        "min_gap_mm": -0.00013969838619232178,
+        "max_gap_mm": 3.0003581196069717,
+        "gaps_m": [
+          9.872019290924072e-08,
+          -1.3969838619232178e-07,
+          9.872019290924072e-08,
+          -1.3969838619232178e-07,
+          9.872019290924072e-08,
+          -1.3969838619232178e-07,
+          9.872019290924072e-08,
+          9.872019290924072e-08,
+          9.872019290924072e-08,
+          -1.3969838619232178e-07,
+          0.0030003581196069717,
+          0.00300011970102787,
+          3.371387720108032e-07,
+          9.872019290924072e-08,
+          3.371387720108032e-07,
+          3.371387720108032e-07,
+          9.872019290924072e-08,
+          9.872019290924072e-08,
+          9.872019290924072e-08,
+          9.872019290924072e-08,
+          9.872019290924072e-08,
+          9.872019290924072e-08,
+          9.872019290924072e-08,
+          0.0030003581196069717,
+          0.0030003581196069717,
+          0.0030003581196069717,
+          2.1792948246002197e-07,
+          3.371387720108032e-07,
+          9.872019290924072e-08,
+          0.0030003581196069717,
+          0.0030003581196069717,
+          3.371387720108032e-07
+        ]
+      },
+      {
+        "foot": "LOUNGE PREVIEW foosball | BCP leveling foot.001",
+        "bottom_vertices": 32,
+        "min_gap_mm": -0.00013969838619232178,
+        "max_gap_mm": 0.00045634806156158447,
+        "gaps_m": [
+          9.872019290924072e-08,
+          2.1792948246002197e-07,
+          -1.3969838619232178e-07,
+          9.872019290924072e-08,
+          2.1792948246002197e-07,
+          9.872019290924072e-08,
+          -2.0489096641540527e-08,
+          2.1792948246002197e-07,
+          9.872019290924072e-08,
+          9.872019290924072e-08,
+          -1.3969838619232178e-07,
+          2.1792948246002197e-07,
+          2.1792948246002197e-07,
+          9.872019290924072e-08,
+          2.1792948246002197e-07,
+          9.872019290924072e-08,
+          2.1792948246002197e-07,
+          2.1792948246002197e-07,
+          9.872019290924072e-08,
+          2.1792948246002197e-07,
+          2.1792948246002197e-07,
+          2.1792948246002197e-07,
+          9.872019290924072e-08,
+          9.872019290924072e-08,
+          9.872019290924072e-08,
+          9.872019290924072e-08,
+          -1.3969838619232178e-07,
+          4.5634806156158447e-07,
+          2.1792948246002197e-07,
+          2.1792948246002197e-07,
+          2.1792948246002197e-07,
+          -2.0489096641540527e-08
+        ]
+      },
+      {
+        "foot": "LOUNGE PREVIEW foosball | BCP leveling foot.002",
+        "bottom_vertices": 32,
+        "min_gap_mm": 3.00011970102787,
+        "max_gap_mm": 3.0003581196069717,
+        "gaps_m": [
+          0.0030003581196069717,
+          0.0030003581196069717,
+          0.0030003581196069717,
+          0.00300011970102787,
+          0.00300011970102787,
+          0.00300011970102787,
+          0.00300011970102787,
+          0.0030003581196069717,
+          0.00300011970102787,
+          0.00300011970102787,
+          0.00300011970102787,
+          0.0030003581196069717,
+          0.00300011970102787,
+          0.00300011970102787,
+          0.0030003581196069717,
+          0.0030003581196069717,
+          0.00300011970102787,
+          0.0030003581196069717,
+          0.0030003581196069717,
+          0.00300011970102787,
+          0.00300011970102787,
+          0.00300011970102787,
+          0.00300011970102787,
+          0.0030003581196069717,
+          0.0030003581196069717,
+          0.0030003581196069717,
+          0.00300011970102787,
+          0.00300011970102787,
+          0.00300011970102787,
+          0.0030003581196069717,
+          0.0030003581196069717,
+          0.00300011970102787
+        ]
+      },
+      {
+        "foot": "LOUNGE PREVIEW foosball | BCP leveling foot.003",
+        "bottom_vertices": 32,
+        "min_gap_mm": 3.00011970102787,
+        "max_gap_mm": 3.0003581196069717,
+        "gaps_m": [
+          0.0030003581196069717,
+          0.0030003581196069717,
+          0.0030003581196069717,
+          0.00300011970102787,
+          0.0030003581196069717,
+          0.0030003581196069717,
+          0.00300011970102787,
+          0.00300011970102787,
+          0.00300011970102787,
+          0.0030003581196069717,
+          0.00300011970102787,
+          0.00300011970102787,
+          0.00300011970102787,
+          0.0030003581196069717,
+          0.0030003581196069717,
+          0.0030003581196069717,
+          0.00300011970102787,
+          0.00300011970102787,
+          0.0030003581196069717,
+          0.0030003581196069717,
+          0.0030003581196069717,
+          0.00300011970102787,
+          0.00300011970102787,
+          0.0030003581196069717,
+          0.00300011970102787,
+          0.0030003581196069717,
+          0.00300011970102787,
+          0.0030003581196069717,
+          0.0030003581196069717,
+          0.00300011970102787,
+          0.0030003581196069717,
+          0.0030003581196069717
+        ]
+      }
+    ],
+    "modeled_floor_uncertainty_mm": 3,
+    "physical_full_support_verified": false,
+    "interpretation": "Retained21/24mm illustrative finish step and up-to3mm pad gaps are model-surface uncertainty, not actual measured installed conditions. No shim, leg resize, floor edit or operation/code certification.",
+    "path_check": {
+      "west_customer_side_boundary_released_inches": 18,
+      "drink_worktop_to_foos_plan_envelope_gap_before_inches": 105.69881735824225,
+      "drink_worktop_to_foos_plan_envelope_gap_after_inches": 123.69881934068334,
+      "before_after_X_identical": true,
+      "interpretation": "The customer-side west edge of the complete rods/cupholders envelope retreats18in east, widening the front customer-side approach. Plan-envelope interval, not certified egress/player working clearance.",
+      "new_static_solid_intersections": 0
+    }
+  },
+  "v015_equipment_TVs_oven_wallrow_exact": true,
+  "new_stainless_table": {
+    "root": "AFTER Stainless table AG-306 72x30 | south walk-in",
+    "bounds": {
+      "min": [
+        8.902427673339844,
+        -3.7056124210357666,
+        0.0
+      ],
+      "max": [
+        10.731226921081543,
+        -2.9436118602752686,
+        0.9017000198364258
+      ],
+      "inches": [
+        71.99996948242188,
+        30.000022888183594,
+        35.5
+      ]
+    },
+    "dimensions_inches": [
+      72,
+      30,
+      35.5
+    ],
+    "source_root": "AFTER Burner station 00 Front_AG307_01",
+    "source_family": "Advance Tabco AG flat-top, matching oven support construction",
+    "exact_standard_member": "AG-306",
+    "available_gap_inches": 73.58494706041232,
+    "next_increment_inches": 84,
+    "next_increment_exceeds_gap_inches": 10.415052939587682,
+    "south_divider_gap_inches": 0.792488338440422,
+    "north_cooler_gap_inches": 0.792488338440422,
+    "wall_contact_gap_m": -2.384185791015625e-07,
+    "wall_name": "Back room corridor partition pier",
+    "wall_interior_y_m": -3.7056121826171875,
+    "door_sweep_proof": [
+      {
+        "door": "Walk-in 1 door",
+        "bounds": {
+          "min": [
+            11.25075626373291,
+            -1.876812219619751,
+            0.059999942779541016
+          ],
+          "max": [
+            12.080756187438965,
+            -1.8218121528625488,
+            2.240000009536743
+          ],
+          "inches": [
+            32.677162170410156,
+            2.1653568744659424,
+            85.82677459716797
+          ]
+        },
+        "leaf_width_inches": 32.677162350632074,
+        "conservative_full_circle_sweep_min_gap_inches": 13.966922322285553,
+        "basis": "Full leaf-diagonal radius about either leaf endpoint, more conservative than ordinary90degree swing; existing modeled leaf, not measured installation."
+      },
+      {
+        "door": "Walk-in 2 door",
+        "bounds": {
+          "min": [
+            13.082520484924316,
+            -1.876812219619751,
+            0.059999942779541016
+          ],
+          "max": [
+            13.912520408630371,
+            -1.8218121528625488,
+            2.240000009536743
+          ],
+          "inches": [
+            32.677162170410156,
+            2.1653568744659424,
+            85.82677459716797
+          ]
+        },
+        "leaf_width_inches": 32.677162350632074,
+        "conservative_full_circle_sweep_min_gap_inches": 68.90409736411301,
+        "basis": "Full leaf-diagonal radius about either leaf endpoint, more conservative than ordinary90degree swing; existing modeled leaf, not measured installation."
+      }
+    ],
+    "service_door_sweep_Y_separation_inches": 25.886193973811594,
+    "opposite_prep_sink_envelope_aisle_inches": 91.89023042288352,
+    "installation_note": "Nominal conceptual layout and modeledstatic/sweep fit only; manufacturer sheet tolerance+/-0.5in and site conditions require installation measurement. No operational/code certification.",
+    "count_added": 1,
+    "four_feet_verified": true
+  },
+  "all_v016_other_objects_exact": true
+}
