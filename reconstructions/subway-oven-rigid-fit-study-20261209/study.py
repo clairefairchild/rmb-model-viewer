@@ -1,0 +1,51 @@
+import bpy,json,sys,hashlib,math,urllib.request
+from pathlib import Path
+from mathutils import Vector,Matrix
+from mathutils.bvhtree import BVHTree
+sys.path.insert(0,str(Path(__file__).parent));from helpers import *
+O=Path('output');O.mkdir(exist_ok=True)
+url='https://models.ronismacbar.com/models/subway-metro-centre-after-v007/scene-08cd2cb52b6d.blend';src=Path('input/v007.blend');src.parent.mkdir(exist_ok=True);src.write_bytes(urllib.request.urlopen(url).read());sourcehash=hashlib.sha256(src.read_bytes()).hexdigest();assert sourcehash=='08cd2cb52b6dd2d8decded6ff87c79b7ee7388ea8448acc1fca08df41ef00a43'
+bpy.ops.wm.open_mainfile(filepath=str(src.resolve()));D=bpy.data.objects
+oven=D['AFTER Lincoln V2500 1353 QS oven'];nemco=D['AFTER Nemco 9020 chiller'];table=D['AFTER Stainless table 60x30 oven and Nemco'];wall=D['AFTER Original Subway customer screen 206in x 4in'];cold=D['AFTER Cold prep well'];T=bb(table);W=bb(wall);C=bb(cold);original=oven.matrix_world.copy();nm=nemco.matrix_world.copy();pivot=center(oven);feet=[x for x in group(oven) if x.type=='MESH' and x.name.startswith('AFTER Oven | Foot')];assert len(feet)==4
+baseline={x.name:fingerprint(x) for x in D};meshes={x.name:meshhash(x) for x in D if x.type=='MESH'}
+def tree(o):
+ ev=o.evaluated_get(bpy.context.evaluated_depsgraph_get());m=ev.to_mesh();v=[ev.matrix_world@x.co for x in m.vertices];f=[list(x.vertices) for x in m.polygons];r=BVHTree.FromPolygons(v,f);ev.to_mesh_clear();return r
+static=[x for r in [wall,cold] for x in group(r) if x.type=='MESH'];st={x.name:tree(x) for x in static}
+def collisions(a,others):
+ hits=[]
+ for x in a:
+  if x.type!='MESH':continue
+  xb=bounds([x])
+  for y in others:
+   yb=bounds([y])
+   if min(min(xb[1][k],yb[1][k])-max(xb[0][k],yb[0][k]) for k in range(3))<=1e-6:continue
+   if tree(x).overlap(st[y.name] if y.name in st else tree(y)):hits.append([x.name,y.name])
+ return hits
+def supported():
+ res=[]
+ for f in feet:
+  b=bounds([f]);hitn=0
+  for x in [b[0].x,b[1].x]:
+   for y in [b[0].y,b[1].y]:
+    p=Vector((x,y,b[0].z));ok=False
+    for t in group(table):
+     if t.type!='MESH':continue
+     inv=t.matrix_world.inverted();hit,pt,_,_=t.ray_cast(inv@(p+Vector((0,0,.002))),inv.to_3x3()@Vector((0,0,-1)),distance=.01)
+     if hit and abs((t.matrix_world@pt).z-p.z)<.00002:ok=True;break
+    hitn+=int(ok)
+  res.append({'name':f.name,'bounds':simple(b),'supported_corners':hitn})
+ return res
+report={'source_url':url,'source_sha256':sourcehash,'table':simple(T),'wall':simple(W),'cold':simple(C),'source_parts':[{'name':x.name,'bounds':simple(bounds([x]))} for x in group(oven) if x.type=='MESH'],'orientations':[]}
+for deg in [0,90,-90,180]:
+ rot=Matrix.Translation(pivot)@Matrix.Rotation(math.radians(deg),4,'Z')@Matrix.Translation(-pivot);oven.matrix_world=rot@original;bpy.context.view_layer.update();B=bb(oven);F=bounds(feet)
+ # Translation interval from exact support footprint, with housing kept at kitchen-most endpoint.
+ dx=min(T[1].x-B[1].x,T[1].x-F[1].x);dylo=T[0].y-F[0].y;dyhi=T[1].y-F[1].y;walllo=W[1].y+6*I-B[0].y
+ trials=[]
+ for label,dy in [('maximum_wall_gap_with_all_feet_on_support',dyhi),('six_inch_wall_clearance',walllo)]:
+  oven.matrix_world=Matrix.Translation((dx,dy,0))@rot@original;bpy.context.view_layer.update();NB=bb(oven);NF=bounds(feet)
+  trials.append({'label':label,'translation_after_rotation_inches':[dx/I,dy/I,0],'oven':simple(NB),'feet':simple(NF),'wall_envelope_gap_inches':(NB[0].y-W[1].y)/I,'front_foot_overhang_inches':max(0,(NF[1].y-T[1].y)/I),'rear_foot_overhang_inches':max(0,(T[0].y-NF[0].y)/I),'contact':supported(),'actual_wall_cold_intersections':collisions(group(oven),static),'front_vector':list(rot.to_3x3()@Vector((0,1,0))),'right_vector':list(rot.to_3x3()@Vector((-1,0,0)))})
+ report['orientations'].append({'degrees':deg,'support_y_translation_interval_inches':[dylo/I,dyhi/I],'six_inch_min_y_translation_inches':walllo/I,'minimum_support_depth_with_six_inch_wall_gap_inches':(F[1].y-B[0].y)/I+6,'clearance_shortfall_inches':max(0,(walllo-dyhi)/I),'trials':trials})
+oven.matrix_world=original;nemco.matrix_world=nm;bpy.context.view_layer.update()
+report['all_mesh_hashes_unchanged']=all(meshhash(D[n])==h for n,h in meshes.items());report['all_object_fingerprints_restored']=all(fingerprint(D[n])==h for n,h in baseline.items());report['source_hash_unchanged']=hashlib.sha256(src.read_bytes()).hexdigest()==sourcehash
+assert report['all_mesh_hashes_unchanged'] and report['all_object_fingerprints_restored'] and report['source_hash_unchanged']
+(O/'rigid-fit-study.json').write_text(json.dumps(report,indent=2));print(json.dumps({k:v for k,v in report.items() if k not in ['source_parts']},indent=2))

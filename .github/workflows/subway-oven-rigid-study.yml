@@ -1,0 +1,41 @@
+name: Subway oven bounded rigid fit study
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        type: choice
+        options: [build, review]
+        default: build
+      build_run:
+        type: string
+        default: '48442108021'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fitout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare immutable source
+        run: |
+          mkdir -p input output
+          cd "$RUNNER_TEMP"
+          curl -fL --retry 2 https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz -o blender.tar.xz
+          echo '975c58fcb244273838534bba771e64ad87739216b0f9b39a888531a49a72d845  blender.tar.xz' | sha256sum --check
+          tar -xf blender.tar.xz
+      - name: Bounded rigid placement study
+        run: |
+          "$RUNNER_TEMP/blender-4.5.3-linux-x64/blender" --background --factory-startup --disable-autoexec --threads 4 --python-exit-code 1 --python reconstructions/subway-oven-rigid-fit-study-20261209/study.py > output/blender.log 2>&1
+      - name: Diagnostics
+        if: failure()
+        run: tail -n 80 output/blender.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: subway-oven-rigid-study-${{ github.run_id }}
+          path: output/
+          retention-days: 14
