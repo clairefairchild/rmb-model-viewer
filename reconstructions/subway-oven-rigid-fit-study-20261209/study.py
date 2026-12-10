@@ -24,24 +24,40 @@ def contacts(fs):
     p=Vector((x,y,b[0].z))
     for t in group(table):
      if t.type!='MESH':continue
-     inv=t.matrix_world.inverted();hit,pt,_,_=t.ray_cast(inv@(p+Vector((0,0,.002))),inv.to_3x3()@Vector((0,0,-1)),distance=.01)
+     inv=t.matrix_world.inverted();hit,pt,_,_=t.ray_cast(inv@(p+Vector((0,0,.002))),inv.to_3x3()@Vector((0,0,-1)),distance=(inv.to_3x3()@Vector((0,0,-.01))).length)
      if hit and abs((t.matrix_world@pt).z-p.z)<.00002:hits+=1;break
   res.append({'name':f.name,'bounds':simple(b),'supported_corners':hits})
  return res
-contact=contacts(feet+nf);inset=.02;contactTrials=[{'inset_inches':inset,'corners':sum(x['supported_corners'] for x in contact)}]
-for trialInset in [.125,.25,.375,.5,.625]:
- if sum(x['supported_corners'] for x in contact)==32:break
- dy-= (trialInset-inset)*I;inset=trialInset;oven.matrix_world=Matrix.Translation((dx,dy,0))@rot@original;bpy.context.view_layer.update();OB=bb(oven);contact=contacts(feet+nf);contactTrials.append({'inset_inches':inset,'corners':sum(x['supported_corners'] for x in contact)})
 
-diagnostic={'contact_trials':contactTrials,'feet':contact,'table_components':[{'name':o.name,'bounds':simple(bounds([o]))} for o in group(table) if o.type=='MESH'],'rays':[]}
-for f in feet:
- b=bounds([f])
- for x in [b[0].x,b[1].x]:
-  for y in [b[0].y,b[1].y]:
-   point=Vector((x,y,b[0].z));r=[]
-   for t in group(table):
-    if t.type!='MESH':continue
-    inv=t.matrix_world.inverted();hit,pt,_,_=t.ray_cast(inv@(point+Vector((0,0,.02))),inv.to_3x3()@Vector((0,0,-1)),distance=.1)
-    if hit:r.append({'part':t.name,'hit_z':(t.matrix_world@pt).z,'foot_gap_inches':(point.z-(t.matrix_world@pt).z)/I})
-   diagnostic['rays'].append({'foot':f.name,'point':list(point),'hits':r})
-(O/'contact-diagnostic.json').write_text(json.dumps(diagnostic,indent=2))
+# Final bounded test uses the actual28.375in flat deck, not30in bullnose envelope.
+dy-=.83*I-.02*I;oven.matrix_world=Matrix.Translation((dx,dy,0))@rot@original;bpy.context.view_layer.update();OB=bb(oven);contact=contacts(feet+nf)
+wallverts=[];wallpolys=[]
+for o in group(wall):
+ if o.type!='MESH':continue
+ ev=o.evaluated_get(bpy.context.evaluated_depsgraph_get());me=ev.to_mesh();j=len(wallverts);wallverts.extend(ev.matrix_world@v.co for v in me.vertices);wallpolys.extend([j+i for i in p.vertices] for p in me.polygons);ev.to_mesh_clear()
+wt=BVHTree.FromPolygons(wallverts,wallpolys)
+# Every oven point remains inside the pony's X extent. Minimize distance of
+# triangle edges to the conservative pony YZ rectangle, retaining3D witness.
+assert W[0].x<OB[0].x and OB[1].x<W[1].x
+best=(1e9,None,None);witnesses=[]
+for o in group(oven):
+ if o.type!='MESH':continue
+ ev=o.evaluated_get(bpy.context.evaluated_depsgraph_get());me=ev.to_mesh();me.calc_loop_triangles();vs=[ev.matrix_world@v.co for v in me.vertices]
+ for tri in me.loop_triangles:
+  for j in range(3):
+   a=vs[tri.vertices[j]];b=vs[tri.vertices[(j+1)%3]];ts=[0,1]
+   if abs(b.z-a.z)>1e-12:
+    t=(W[1].z-a.z)/(b.z-a.z)
+    if 0<t<1:ts.append(t)
+   ts.sort()
+   for t0,t1 in zip(ts,ts[1:]):
+    aa=a+(b-a)*t0;bbp=a+(b-a)*t1;vv=bbp-aa
+    if (aa.z+bbp.z)/2<=W[1].z:point=aa if aa.y<bbp.y else bbp
+    else:
+     denom=vv.y*vv.y+vv.z*vv.z;t=max(0,min(1,((W[1].y-aa.y)*vv.y+(W[1].z-aa.z)*vv.z)/denom)) if denom>1e-20 else 0;point=aa+vv*t
+    low=math.hypot(max(0,point.y-W[1].y),max(0,point.z-W[1].z))
+    if low<best[0]:best=(low,point.copy(),o.name)
+ ev.to_mesh_clear()
+pnt=best[1];nearest,normal,idx,distance=wt.find_nearest(pnt)
+result={'status':'final_bounded_native_fit_measurement','table':simple(T),'table_flat_deck':simple(bounds([x for x in group(table) if x.type=='MESH' and 'Top | 84in' in x.name])),'edge_inset_inches':.83,'oven_after':simple(OB),'oven_rotation_degrees':-90,'oven_translation_after_rotation_inches':[dx/I,dy/I,0],'nemco_translation_inches':[ndx/I,0,0],'foot_contacts':contact,'supported_corners':sum(x['supported_corners'] for x in contact),'minimum_oven_mesh_to_conservative_pony_box_inches':best[0]/I,'limiting_part':best[2],'oven_witness_point_m':list(pnt),'actual_nearest_pony_point_m':list(nearest),'actual_witness_surface_distance_inches':distance/I,'actual_six_inch_clearance_shortfall_inches':max(0,6-distance/I),'horizontal_witness_gap_inches':abs(pnt.y-nearest.y)/I,'vertical_witness_gap_inches':abs(pnt.z-nearest.z)/I,'table_flat_edge_inset_inches':(T[1].y-bounds([x for x in group(table) if x.type=='MESH' and 'Top | 84in' in x.name])[1].y)/I,'all_meshes_unchanged':all(meshhash(D[n])==h for n,h in meshFP.items()),'no_scene_saved_or_published':True}
+(O/'final-quarter-turn-measurement.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
