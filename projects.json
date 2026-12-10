@@ -49,13 +49,13 @@
       "comparison": {
         "after": {
           "asset": "models/subway-metro-centre-after-v009/c7c1b9c61d01.glb",
-          "nativeSource": "models/subway-metro-centre-after-v009/scene-11de343d435f.blend",
+          "nativeSource": "models/subway-metro-centre-after-v009/scene-f2075ec4feac.blend",
           "removalManifest": "models/subway-metro-centre-after-v009/revision-779b5bcceac0.json",
           "status": "Oven clearance unresolved",
           "clearanceInches": 5.921114265449404,
           "requiredCombustibleClearanceInches": 6,
           "sha256": "c7c1b9c61d01dc25f53b085257e8f823465865b8844b5ca38e2528daee6c157a",
-          "nativeSha256": "11de343d435f7ef120a54f045b68bc1716ae0278a2eac8f7c977cbbc879d01db",
+          "nativeSha256": "f2075ec4feacadedf46aa4ade029a833343fe9183c07e6e982874141af329482",
           "manifestSha256": "779b5bcceac03554888b4905136dc0fed34b3c6bd7922c194ea0b90f429a5656",
           "sizeBytes": 42490076
         }
