@@ -12,6 +12,8 @@ for p,h in expected.items():assert sha(p)==h
 bpy.ops.wm.open_mainfile(filepath=str(V5.resolve()));bpy.context.view_layer.update()
 sourceObjects={o for r in bpy.context.scene.objects if r.type=='EMPTY' and (r.name.startswith('AFTER Dining table') or r.name=='AFTER Stainless table 60x30 oven and Nemco') for o in group(r)}
 source={o.name:{'verts':[list(v.co) for v in o.data.vertices],'hash':meshhash(o),'world':[list(r) for r in o.matrix_world],'bounds':simple(bounds([o]))} for o in sourceObjects if o.type=='MESH'}
+sourceRoles={meshhash(o):o.name.split(' | ')[-1] for o in group(bpy.data.objects['AFTER Dining table 01 48x30']) if o.type=='MESH'}
+for v in source.values():v['role']=sourceRoles.get(v['hash'],'')
 bpy.ops.wm.open_mainfile(filepath=str(V6.resolve()));S=bpy.context.scene;D=bpy.data.objects;bpy.context.view_layer.update()
 baseline={o.name:fingerprint(o) for o in S.objects};shapes={o.name:meshhash(o) for o in S.objects if o.type=='MESH'};mats={m.name:matfinger(m) for m in bpy.data.materials};allowed=set();shapeAllowed=set();restored=[]
 def permit(r,shape=False):
@@ -38,7 +40,7 @@ chairs=[o for o in S.objects if o.type=='EMPTY' and o.name.startswith('AFTER Bla
 anchor=[list(r) for r in tables[0].matrix_world];tableMatrices={t.name:[list(r) for r in t.matrix_world] for t in tables};plateProof=[]
 for j,t in enumerate(tables):
  permit(t,True);cx=center(t).x
- parts=[o for o in group(t) if o.type=='MESH' and ('Base floor plate' in o.name or 'Floor glide' in o.name)]
+ parts=[o for o in group(t) if o.type=='MESH' and ('Base floor plate' in source[o.name]['role'] or 'Floor glide' in source[o.name]['role'])]
  for o in parts:
   src=source[o.name];o.data=o.data.copy()
   if j<4:
@@ -51,7 +53,7 @@ for j,t in enumerate(tables):
     w=o.matrix_world@v.co;w.x=(sm@Vector(co)).x+delta.x;v.co=inv@w
    o.data.update()
   restored.append({'name':o.name,'source_v005_mesh_sha256':src['hash'],'restoration':'Exact original mesh' if j<4 else 'Restore native16in width/glide X, retain authorized compact length layout'})
- bpy.context.view_layer.update();p=next(o for o in parts if 'Base floor plate' in o.name);pb=simple(bounds([p]));assert abs(pb['inches'][0]-16)<.001;plateProof.append({'table':t.name,'plate':pb})
+ bpy.context.view_layer.update();p=next(o for o in parts if 'Base floor plate' in source[o.name]['role']);pb=simple(bounds([p]));assert abs(pb['inches'][0]-16)<.001;plateProof.append({'table':t.name,'plate':pb})
  t['base_floor_plate_width_inches']=16;t['provenance']='v007 native16in floorplate width restored. Original chairs tuck by rigid translation only; compact24in tabletop length selection retained.';t['seating_layout']='Six tables and20unscaled chairs, fixed table centers; closest collision-free chair tuck.'
 # Exact evaluated mesh intersections, cached only for static table geometry.
 def tr(o):
