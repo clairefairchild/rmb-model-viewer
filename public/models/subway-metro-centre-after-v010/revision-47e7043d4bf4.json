@@ -1,0 +1,70 @@
+{
+  "revision": "Subway AFTER v010",
+  "status": "Inline oven and source-paired Nemco restored. OVEN CLEARANCE UNRESOLVED.",
+  "completed_scope": [
+    "Source-relative oven and Nemco rigid placement",
+    "Six dining tables,18chairs",
+    "Nearest-walk-in shelf moved; one identical shelf added"
+  ],
+  "support_inches": [
+    102.2500228881836,
+    30.000041961669922,
+    35.5
+  ],
+  "flat_deck_depth_inches": 28.375039889117865,
+  "wall_contact_gap_inches": 0.0,
+  "manufacturer_source": "Lincoln7854A08/24pages1-3, V2500 with1353standard conveyor",
+  "corrected_dimensions_inches": [
+    34.85001754760742,
+    31.150007247924805,
+    18.000001907348633
+  ],
+  "dimension_discrepancy": "Component chain34.85in retained. Drawing34.86in versus page3rounded34.9in; printed855mm inconsistent. Undimensioned real pads/housing details remain approximate.",
+  "correction_method": "No v010 appliance mesh changes. Manufacturer-corrected v009 oven retained; source-native Nemco retained. Only rigid placement changed.",
+  "leg_centers_inches": [
+    18.25,
+    19
+  ],
+  "front_leg_center_to_rear_extreme_inches": 27.44,
+  "modeled_foot_corner_contacts": 32,
+  "modeled_feet_supported": 8,
+  "pony_clearance_inches": 1.2700388750692053,
+  "retained_combustible_clearance_inches": 6,
+  "shortfall_inches": 4.729961124930795,
+  "oven_rotation_degrees_from_original_inline": 0,
+  "controls_direction": "+Y staff aisle; employee faces-Y",
+  "belt_axis": "X, parallel to front food line",
+  "intended_belt_travel": "Employee left to right: +X to-X. Actual configured direction unverified; manufacturer conveyor is reversible.",
+  "nemco_source_relationship": {
+    "source": "Taquitos Lineup_05_V2500-1353-QS and complete17mesh Lineup_06_9020",
+    "root_offset_m": [
+      -0.6397624015808105,
+      -0.18567273020744324,
+      0.0
+    ],
+    "current_corrected_housing_gap_inches": 0.5249902019350547,
+    "native_dimensions_inches": [
+      15,
+      9.25,
+      11.75
+    ]
+  },
+  "cold_prep_gap_inches": 24.0000026432548,
+  "right_side_equipment_clearance_status": "Source arrangement shown as requested; older manual24in right-side equipment condition unresolved, not waived.",
+  "table_count": 6,
+  "four_top_count": 3,
+  "two_top_count": 3,
+  "chair_count": 18,
+  "dining_base_width_inches": 16,
+  "shelf_count_before": 4,
+  "shelf_count_after": 5,
+  "shelf_move": "Rack05 between three-compartment sink and burner/prep station",
+  "shelf_added": "Rack08 exact source copy adjacent rack04, right of burner/prep",
+  "all_other_geometry_unchanged": true,
+  "before_unchanged": true,
+  "taquitos_source_unchanged": true,
+  "tallahassee_source_unchanged": true,
+  "native_reopen_verified": true,
+  "lounge_status": "Pending precise layout decision. Not included in this revision.",
+  "limitations": "Real foot-pad shape and undimensioned housing/vent details remain approximate. Pony combustibility unverified. Current spec requires6in to combustibles and24in both sides to other cooking equipment; older manual separately requires24in to right-side equipment and rear24in obtainable for service. Source-paired Nemco does not satisfy that older right-side equipment condition. No code or installation certification, configuration change or waiver."
+}
