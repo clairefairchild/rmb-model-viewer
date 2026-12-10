@@ -4,8 +4,11 @@ on:
     inputs:
       stage:
         type: choice
-        options: [build]
+        options: [build, review]
         default: build
+      build_run:
+        type: string
+        default: '48442108021'
 permissions:
   contents: read
   actions: read
@@ -24,6 +27,12 @@ jobs:
           curl -fL --retry 2 https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz -o blender.tar.xz
           echo '975c58fcb244273838534bba771e64ad87739216b0f9b39a888531a49a72d845  blender.tar.xz' | sha256sum --check
           tar -xf blender.tar.xz
+      - name: Retrieve immutable candidate for independent review
+        if: inputs.stage == 'review'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_RUN: ${{ inputs.build_run }}
+        run: gh run download "$BUILD_RUN" --repo "$GITHUB_REPOSITORY" --name "subway-fitout-build-$BUILD_RUN" --dir input/candidate
       - name: Headless inspection or revision
         env:
           FITOUT_STAGE: ${{ inputs.stage }}
