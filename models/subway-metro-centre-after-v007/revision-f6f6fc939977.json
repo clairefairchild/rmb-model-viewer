@@ -1,0 +1,71 @@
+{
+  "revision": "Subway AFTER v007",
+  "status": "Original-size support correction completed; oven fit remains unresolved",
+  "support_inches": [
+    102.2500228881836,
+    30.000041961669922,
+    35.5
+  ],
+  "support_translation_inches": [
+    0,
+    -9.440052227711115,
+    0
+  ],
+  "wall_contact_gap_inches": 0.0,
+  "equipment_meshes_unchanged": true,
+  "room_geometry_unchanged": true,
+  "before_unchanged": true,
+  "native_reopen_verified": true,
+  "table_count": 6,
+  "chair_count": 20,
+  "table_sizes_inches": [
+    [
+      48,
+      30
+    ],
+    [
+      48,
+      30
+    ],
+    [
+      48,
+      30
+    ],
+    [
+      48,
+      30
+    ],
+    [
+      24,
+      30
+    ],
+    [
+      24,
+      30
+    ]
+  ],
+  "dining_base_width_inches": 16,
+  "chair_overlap_inches": [
+    7.4405,
+    7.4406
+  ],
+  "oven_fit_conflict": {
+    "minimum_oven_wallward_translation_for_feet_inches": 7.2099561766376645,
+    "maximum_translation_retaining6in_clearance_inches": 6.608137003473556e-07,
+    "rear_housing_penetration_at_minimum_supported_offset_inches": 1.209955515823965,
+    "wall_height_inches": 40.452757219629966,
+    "rear_housing_bottom_inches": 39.500002785930484,
+    "resolution": "No feasible unchanged orientation rigid Y offset. Support correction completed independently; oven retains existing6in gap,2front feet remain unsupported. Do not install from this visualization."
+  },
+  "appliance_supported_foot_corners": 24,
+  "appliance_total_foot_corners": 32,
+  "longitudinal_order_unchanged": true,
+  "source_mesh_restorations": 73,
+  "routes_inches": {
+    "front_route_inches": 50.05117320263479,
+    "fourth_table_corridor_inches": 26.29920469869779,
+    "rear_compact_route_inches": 50.29920734195259,
+    "last_furniture_to_bathroom_inches": 60.33711633156603
+  },
+  "limitations": "Visualization only. Oven front feet project beyond the restored table. No larger support, wall change, appliance scaling, or installation certification was introduced. Half-seat tuck is limited by original dining bases."
+}
