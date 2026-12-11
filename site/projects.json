@@ -26,13 +26,13 @@
     {
       "slug": "roll-em-up-la-vista-floorplan-v001",
       "title": "Roll-Em-Up Taquito\u2019s \u00b7 La Vista",
-      "revision": "Production v038 \u00b7 shelves and bins",
-      "description": "Updated kitchen storage, bins and rear syrup station.",
-      "asset": "models/roll-em-up-la-vista-floorplan-v001/ef53625a6b7f.glb",
-      "sizeBytes": 100132688,
-      "sha256": "ef53625a6b7fc47723d4cbe0f9b0d78128d158c469dfc16dbf632cfb307f6c64",
+      "revision": "Production v039 \u00b7 wall fixtures",
+      "description": "Updated shelf, front wall and kitchen fixtures.",
+      "asset": "models/roll-em-up-la-vista-floorplan-v001/c7d231b19c5f.glb",
+      "sizeBytes": 102913008,
+      "sha256": "c7d231b19c5f28b6fef01c110f0a56a1fac21bd3b822004c420ea26d31d4560f",
       "disclaimer": "VISUALIZATION ONLY. NOT for installation/construction. Hoshizaki/Cornelius stack is NOT manufacturer-approved; Coke front overhang 0.6875 in. POS/kiosk details, dip-well opening and hood elevation are illustrative. Prior source limitations retained. Counter geometry, holders and unmeasured dimensions are approximate visualizations, not installation measurements. Plastic bin heat compatibility is unverified; refrigerator rear clearance remains unresolved.",
-      "thumbnail": "models/roll-em-up-la-vista-floorplan-v001/preview-8ed8003232a6.jpg"
+      "thumbnail": "models/roll-em-up-la-vista-floorplan-v001/preview-315ee4fa13a4.jpg"
     },
     {
       "slug": "subway-metro-centre-existing-v001",
