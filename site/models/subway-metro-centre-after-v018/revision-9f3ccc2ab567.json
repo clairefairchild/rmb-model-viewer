@@ -1,0 +1,104 @@
+{
+  "revision": "Subway AFTER v018",
+  "scope": "Existing-source copies and rigid placement only. No equipment resizing, new product design or source modification.",
+  "guest_bin": {
+    "identity": "Lancaster349TRASHB35T",
+    "native_dimensions_inches": [
+      23.375,
+      23.75,
+      44
+    ],
+    "front": "east(-Y)",
+    "placement": "Nested at rear finished wall in actual north-of-Coke gap, no longer forward of drink counter.",
+    "floor_uncertainty": "Unchanged modeled floor finish step leaves up to21mm underside gap. Conceptual floor uncertainty, not support or installed-condition certification.",
+    "receptacle_clearance_inches": 0.25
+  },
+  "lounge_removed": {
+    "groups": [
+      "sofa",
+      "rug",
+      "coffee table",
+      "Jenga",
+      "foosball"
+    ],
+    "objects": 850
+  },
+  "merch": {
+    "source": "Taquitos v036 complete MerchWall_ThreeColumn_Neutral hierarchy",
+    "source_native_sha256": "25703098c8968bdd47e9c00210d2390337a3bc179a51c00386a0725042c513d2",
+    "shirt_columns": 4,
+    "shirts": 8,
+    "center_shelves": 5,
+    "objects": 86,
+    "native_width_depth_height_inches": [
+      108,
+      9,
+      66.25
+    ],
+    "equal_end_gaps_inches": 5.717877239927533,
+    "boundaries": "Front edge of main east dining wall to frontmost customer chair edge. Not the recessed entrance alcove.",
+    "mount": "13native shelf/peg back contacts at retained full east wall; existing web cutaway hides the tall wall."
+  },
+  "kitchen_bins": {
+    "source": "Lavex475WH23BK reusable Taquitos v038 product",
+    "count": 3,
+    "native_dimensions_inches": [
+      20,
+      11,
+      29.75
+    ],
+    "locations": [
+      "Immediately west of front/back kitchen door",
+      "Between BIB rack and burner/prep table",
+      "Immediately north of front hand sink"
+    ]
+  },
+  "sanitation_stations": {
+    "source": "Taquitos v039 complete sanitizer-glove-wall-station native",
+    "count": 3,
+    "objects_each": 28,
+    "contents": [
+      "Noble511KP97RDNBL pail",
+      "San JamarKPPS97WM complete wire holder and wall fixing parts",
+      "Noble394RWGD2 glove holder",
+      "Two existing unbranded glove boxes with dispensing openings and labels"
+    ],
+    "holder_base_aff_inches": 38,
+    "glove_rack_aff_inches": [
+      56,
+      67.375
+    ]
+  },
+  "oven": {
+    "floating_warning_objects_removed": 2,
+    "geometry_and_placement_unchanged": true,
+    "actual_pony_clearance_inches": 1.2700388750692053,
+    "retained_required_combustible_clearance_inches": 6,
+    "clearance_resolved": false
+  },
+  "inventory": {
+    "tables": 6,
+    "chairs": 18,
+    "kitchen_bins": 3,
+    "guest_bin": 1,
+    "sanitation_stations": 3,
+    "steelton_shelves": 5,
+    "TVs": 4,
+    "merch_shirts": 8,
+    "merch_shelves": 5,
+    "lounge_groups": 0,
+    "oven_labels": 0
+  },
+  "verification": {
+    "native_reopen": "passed",
+    "source_geometry_material_hashes": "exact",
+    "new_static_intersections": 0,
+    "GLB_validator_errors": 0,
+    "GLB_validator_warnings": 16
+  },
+  "limitations": [
+    "Visualization only, not code, installation, circulation or support certification.",
+    "Source pail and holder actual cross-brand compatibility, wall hardware and plastic/thermal suitability remain unverified.",
+    "Modeled90degree door swing candidates clear; actual hardware and operating sweep unverified."
+  ]
+}
