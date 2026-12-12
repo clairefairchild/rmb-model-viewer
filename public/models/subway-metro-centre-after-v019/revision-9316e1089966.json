@@ -1,0 +1,193 @@
+{
+  "revision": "Subway AFTER v019",
+  "scope": "Existing native assets only. Rigid bin/station and merch placements, outer two shirt sections removed, one exact existing four-top copied. No source, equipment, chair, table, wall or floor resizing.",
+  "guest_bin": {
+    "identity": "Lancaster349TRASHB35T",
+    "native_dimensions_inches": [
+      23.375,
+      23.75,
+      44
+    ],
+    "front": "east(-Y)",
+    "placement": "Nested at rear finished wall in actual north-of-Coke gap, no longer forward of drink counter.",
+    "floor_uncertainty": "Unchanged modeled floor finish step leaves up to21mm underside gap. Conceptual floor uncertainty, not support or installed-condition certification.",
+    "receptacle_clearance_inches": 0.25
+  },
+  "lounge_removed": {
+    "groups": [
+      "sofa",
+      "rug",
+      "coffee table",
+      "Jenga",
+      "foosball"
+    ],
+    "objects": 850
+  },
+  "merch": {
+    "source": "Taquitos v036 complete MerchWall_ThreeColumn_Neutral hierarchy",
+    "source_native_sha256": "25703098c8968bdd47e9c00210d2390337a3bc179a51c00386a0725042c513d2",
+    "shirt_columns": 2,
+    "shirts": 4,
+    "center_shelves": 5,
+    "objects": 58,
+    "native_width_depth_height_inches": [
+      60,
+      9,
+      66.25
+    ],
+    "boundaries": "One inch north of actual south edge of main east dining wall, not recessed entrance section.",
+    "mount": "Nine retained shelf/peg back contacts at same full east wall; unchanged web cutaway hides tall wall. All five20x9in shelves and their merchandise retained.",
+    "south_wall_edge_margin_inches": 1,
+    "south_translation_inches": 28.717871523278905,
+    "removed_parts": [
+      "Merch_OuterRight_Upper_WoodHanger_2",
+      "Merch_OuterRight_Upper_WoodHanger_1",
+      "Merch_OuterRight_Upper_WoodHanger_0",
+      "Merch_OuterRight_Upper_WallPeg",
+      "Merch_OuterRight_Upper_NeutralPocket",
+      "Merch_OuterRight_Upper_HookStem",
+      "Merch_OuterRight_Upper_BlackShirt",
+      "Merch_OuterRight_Lower_WoodHanger_2",
+      "Merch_OuterRight_Lower_WoodHanger_1",
+      "Merch_OuterRight_Lower_WoodHanger_0",
+      "Merch_OuterRight_Lower_WallPeg",
+      "Merch_OuterRight_Lower_NeutralPocket",
+      "Merch_OuterRight_Lower_HookStem",
+      "Merch_OuterRight_Lower_BlackShirt",
+      "Merch_OuterLeft_Upper_WoodHanger_2",
+      "Merch_OuterLeft_Upper_WoodHanger_1",
+      "Merch_OuterLeft_Upper_WoodHanger_0",
+      "Merch_OuterLeft_Upper_WallPeg",
+      "Merch_OuterLeft_Upper_NeutralPocket",
+      "Merch_OuterLeft_Upper_HookStem",
+      "Merch_OuterLeft_Upper_BlackShirt",
+      "Merch_OuterLeft_Lower_WoodHanger_2",
+      "Merch_OuterLeft_Lower_WoodHanger_1",
+      "Merch_OuterLeft_Lower_WoodHanger_0",
+      "Merch_OuterLeft_Lower_WallPeg",
+      "Merch_OuterLeft_Lower_NeutralPocket",
+      "Merch_OuterLeft_Lower_HookStem",
+      "Merch_OuterLeft_Lower_BlackShirt"
+    ]
+  },
+  "kitchen_bins": {
+    "source": "Lavex475WH23BK reusable Taquitos v038 product",
+    "count": 3,
+    "native_dimensions_inches": [
+      20,
+      11,
+      29.75
+    ],
+    "locations": [
+      "Immediately west of front/back kitchen door, unchanged",
+      "At north end of three-compartment sink, small rim overlap below existing north drainboard",
+      "Immediately north of front hand sink, rotated+90degrees"
+    ],
+    "front_hand_sink": {
+      "rotation_degrees": 90,
+      "translation_south_inches": 4.75,
+      "translation_east_inches": 4.5,
+      "sink_gap_inches": 0.25,
+      "opening": "Open top; no directional flap. Native narrow11in dimension now along wall,20in into aisle."
+    },
+    "rear_three_comp_fit": {
+      "sink_north_x": 11.605770111083984,
+      "rack_south_x": 11.819547653198242,
+      "raw_gap_inches": 8.416438665915662,
+      "bin_under_drainboard_overlap_inches": 2.833539106714444,
+      "rack_gap_inches": 0.25,
+      "station_up_inches": 6.000001415492985,
+      "holder_base_aff_inches": 44,
+      "gloves_aff_inches": [
+        62,
+        73.375
+      ],
+      "note": "Source sink legs are inboard of end drainboard. Under-drainboard overlap checked by actual solid meshes, not blocked by bounding envelopes. Full assembly moves as one rigid group.",
+      "drainboard_vertical_clearance_inches": 6.18800168900978
+    }
+  },
+  "sanitation_stations": {
+    "source": "Taquitos v039 complete sanitizer-glove-wall-station native",
+    "count": 3,
+    "objects_each": 28,
+    "contents": [
+      "Noble511KP97RDNBL pail",
+      "San JamarKPPS97WM complete wire holder and wall fixing parts",
+      "Noble394RWGD2 glove holder",
+      "Two existing unbranded glove boxes with dispensing openings and labels"
+    ],
+    "holder_base_aff_inches": {
+      "door": 38,
+      "front_hand_sink": 38,
+      "three_comp_north": 44
+    },
+    "glove_rack_aff_inches": {
+      "door": [
+        56,
+        67.375
+      ],
+      "front_hand_sink": [
+        56,
+        67.375
+      ],
+      "three_comp_north": [
+        62,
+        73.375
+      ]
+    },
+    "relative_parts_preserved": true
+  },
+  "oven": {
+    "floating_warning_objects_removed": 2,
+    "geometry_and_placement_unchanged": true,
+    "actual_pony_clearance_inches": 1.2700388750692053,
+    "retained_required_combustible_clearance_inches": 6,
+    "clearance_resolved": false
+  },
+  "inventory": {
+    "tables": 7,
+    "chairs": 22,
+    "kitchen_bins": 3,
+    "guest_bin": 1,
+    "sanitation_stations": 3,
+    "steelton_shelves": 5,
+    "TVs": 4,
+    "merch_shirts": 4,
+    "merch_shelves": 5,
+    "lounge_groups": 0,
+    "oven_labels": 0,
+    "four_tops": 4,
+    "two_tops": 3
+  },
+  "verification": {
+    "native_reopen": "passed",
+    "source_geometry_material_hashes": "exact",
+    "new_static_intersections": 0,
+    "GLB_validator_errors": 0,
+    "GLB_validator_warnings": 16,
+    "retained_native_meshes_exact": 3395,
+    "unrelated_objects_exact": 3444,
+    "native_objects": 3673
+  },
+  "limitations": [
+    "Visualization only, not code, installation, circulation or support certification.",
+    "Source pail and holder actual cross-brand compatibility, wall hardware and plastic/thermal suitability remain unverified.",
+    "Modeled90degree door swing candidates clear; actual hardware and operating sweep unverified.",
+    "New set has5.5584in closed chair-back gap to original frontmost set and4.7584in to merchandise footprint. Pullout/occupied-use and field accessibility are not certified."
+  ],
+  "previous_revision": "v018",
+  "dining": {
+    "new_table": "AFTER Dining table 01 48x30",
+    "delta_inches": -53.677358295410635,
+    "new_set_length_inches": 48.11895175242987,
+    "closed_back_to_back_gap_inches": 5.558406542980765,
+    "merch_to_new_set_gap_inches": 4.758406542980764,
+    "existing_sets_moved": false,
+    "native_sizes": "48x30in tabletop,16in base width, four unchanged black4leg chair hierarchies. All relative source tuck/spacing retained.",
+    "use_limit": "Closed model spacing only; chair pullout, occupied circulation and code compliance not certified.",
+    "floor_seam_refinement_inches_south": 0.4,
+    "floor_seam_reason": "0.4in common south shift seats all320bottom vertices on retained24mm finish; no floor, foot or furniture resizing.",
+    "new_set_south_translation_from_source_inches": 53.677358295410635,
+    "all320bottom_vertices_contact_retained_floor": true
+  }
+}
