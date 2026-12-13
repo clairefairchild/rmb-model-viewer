@@ -26,15 +26,15 @@
     {
       "slug": "roll-em-up-la-vista-floorplan-v001",
       "title": "Roll-Em-Up Taquito\u2019s \u00b7 La Vista",
-      "revision": "Production v048 \u00b7 bathroom wall height",
+      "revision": "Production v049 \u00b7 rear kitchen wall height",
       "description": "Bathroom artwork and white subway tile.",
-      "asset": "https://raw.githubusercontent.com/clairefairchild/rmb-model-viewer/2908f708b7e2bf0756586311ccb5375bee62f514/site/models/roll-em-up-la-vista-floorplan-v001/53e14870dada.glb",
-      "sizeBytes": 93256020,
-      "sha256": "53e14870dada33ac8e17bc868a85144767602a32e87b0c8285a96b07ef8feee9",
+      "asset": "https://raw.githubusercontent.com/clairefairchild/rmb-model-viewer/eb3da10241b7029fe625bc7278f06870f1681b7f/site/models/roll-em-up-la-vista-floorplan-v001/99b8e89e2fe5.glb",
+      "sizeBytes": 93259932,
+      "sha256": "99b8e89e2fe56d9188e7f2b79643f54b2d1301ec0c86c4d00c9fff6ef27ea488",
       "disclaimer": "VISUALIZATION ONLY. NOT for installation/construction. Hoshizaki/Cornelius stack is NOT manufacturer-approved; Coke front overhang 0.6875 in. POS/kiosk details, dip-well opening and hood elevation are illustrative. Prior source limitations retained. Counter geometry, holders and unmeasured dimensions are approximate visualizations, not installation measurements. Plastic bin heat compatibility is unverified; refrigerator rear clearance remains unresolved.",
-      "thumbnail": "models/roll-em-up-la-vista-floorplan-v001/preview-ec99374a0e59.jpg",
-      "nativeSource": "https://raw.githubusercontent.com/clairefairchild/rmb-model-viewer/2908f708b7e2bf0756586311ccb5375bee62f514/site/models/roll-em-up-la-vista-floorplan-v001/scene-a2cd4275c5c2.blend",
-      "nativeSha256": "a2cd4275c5c2d0b17f9f4ea975e457020404a0efdc3442d6e3eca68f0bcfbbd8"
+      "thumbnail": "models/roll-em-up-la-vista-floorplan-v001/preview-7dc2bced0ed8.jpg",
+      "nativeSource": "https://raw.githubusercontent.com/clairefairchild/rmb-model-viewer/eb3da10241b7029fe625bc7278f06870f1681b7f/site/models/roll-em-up-la-vista-floorplan-v001/scene-70bea6e7b27b.blend",
+      "nativeSha256": "70bea6e7b27b203399c59ffc255726a8dbf9e97aef2adf3392155d1afc061ff1"
     },
     {
       "slug": "subway-metro-centre-existing-v001",
