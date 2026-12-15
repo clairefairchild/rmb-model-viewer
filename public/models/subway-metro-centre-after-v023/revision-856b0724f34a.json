@@ -1,0 +1,119 @@
+{
+  "revision": "Subway AFTER v023",
+  "previousManifest": "models/subway-metro-centre-after-v022/revision-b9521880f150.json",
+  "scope": "72in white merchandise bay, yellow divider, full Omaha mural,3glass panes,1in Black GalaxyL cap,4source kiosks; original Subway wall restored separately in BEFORE.",
+  "mural": {
+    "south_white_inches": 72,
+    "divider_width_inches": 1.0000016745619886,
+    "divider_bottom_inches": 37.00000094616507,
+    "divider_top_inches": 163.99999303141917,
+    "mural_width_inches": 628.4253929994237,
+    "mural_height_inches": 83.00011082897036,
+    "stretch": 4.005337631071554,
+    "full_image_uv_preserved": true,
+    "vertical_trim_thickness_inches": 0.2500015919602762,
+    "source_finish_plane_offset_inches": 0.9956322317048321,
+    "single_mesh_base_return_depth_inches": 1.2456338236651083,
+    "base_return_height_inches": 0.2500015919602762
+  },
+  "counter": {
+    "top_inches": 40.452757219629966,
+    "underside_inches": 39.45275721962996,
+    "thickness_inches": 1,
+    "long_projection_inches": 0.5,
+    "projection_basis": "Exact prior Taquitosv012 design, not a universal standard",
+    "return_projection_inches": 6,
+    "employee_projection_inches": 0,
+    "south_wall_original_height_inches": 48.00000059323048,
+    "south_wall_new_height_inches": 39.45275721962996,
+    "polygon_m": [
+      [
+        3.256197707748413,
+        -3.2715534355163576
+      ],
+      [
+        8.755297660827637,
+        -3.2715534355163576
+      ],
+      [
+        8.755297660827637,
+        -3.1572537422180176
+      ],
+      [
+        3.510197877883911,
+        -3.1572537422180176
+      ],
+      [
+        3.510197877883911,
+        2.220538641850567e-09
+      ],
+      [
+        3.256197707748413,
+        2.220538641850567e-09
+      ]
+    ],
+    "body_long_start": 3.522897720336914,
+    "long_north": 8.755297660827637,
+    "long_customer_y": -3.2588534355163574,
+    "long_employee_y": -3.1572537422180176,
+    "return_employee_x": 3.510197877883911,
+    "return_customer_x": 3.408597707748413,
+    "return_west_y": 2.220538641850567e-09
+  },
+  "glass": {
+    "panes": 3,
+    "posts": 4,
+    "pane_inches": [
+      48,
+      24,
+      0.375
+    ],
+    "post_section_inches": [
+      1,
+      0.5
+    ],
+    "foot_inches": [
+      1.6,
+      1.13,
+      0.125
+    ],
+    "joint_pane_to_post_gap_inches": 0.125,
+    "post_pitch_inches": 49.25,
+    "north_first_post_x": 8.731802660827636,
+    "post_centers_x": [
+      8.731802660827636,
+      7.480852660827637,
+      6.229902660827636,
+      4.978952660827636
+    ],
+    "glass_y": -3.2461534355163573,
+    "top_inches": 64.45275721962997,
+    "north_foot_setback_inches": 0.125,
+    "total_footprint_inches": 149.35
+  },
+  "kiosks": {
+    "count": 4,
+    "active_diagonal_inches": 22,
+    "pitch_inches": 24.793343817155193,
+    "source_native_sha256": "70bea6e7b27b203399c59ffc255726a8dbf9e97aef2adf3392155d1afc061ff1",
+    "source_meshes_materials_exact": 28,
+    "mounting": "Four copied lower contact plates translated upward0.499998in to seat on specified1in cap. Existing upper contacts, bridges, arms and displays unchanged.",
+    "basis": "Sourcev014 documents illustrative separate contact plates. Sourcev028 adapted lower contacts for slab thickness. This is a visualization configuration, not a verified adjustable product.",
+    "geometry_added_or_resized": false,
+    "upper_and_lower_contact_vertices_verified": 32,
+    "modeled_screw_or_slot": false
+  },
+  "verification": {
+    "native_reopen": "passed",
+    "GLB_roundtrip": "passed",
+    "GLB_errors": 0,
+    "GLB_inherited_warnings": 16,
+    "new_static_triangle_intersections": 0,
+    "all_original_sources_unchanged": true
+  },
+  "limitations": [
+    "Visual layout only, not commercial clamp capacity or installation certification.",
+    "All prior source-equipment and oven-clearance limitations remain.",
+    "The original1.5in illustrative opening is not an established real product limit."
+  ]
+}
