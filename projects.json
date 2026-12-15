@@ -41,25 +41,25 @@
       "title": "Subway | Metro Centre",
       "revision": "PDF-aligned correction v008",
       "description": "Drawing-based layout with photographed Subway finishes and equipment.",
-      "asset": "models/subway-metro-centre-existing-v001/d1c6173b69c9.glb",
-      "sizeBytes": 2542672,
-      "sha256": "d1c6173b69c91ae205b0dada646662ed49bbc8ed2e407d838815616e9700de06",
+      "asset": "models/subway-metro-centre-before-wall-v023/0e33c354a3a1.glb",
+      "sizeBytes": 2546280,
+      "sha256": "0e33c354a3a12a6a75468bbe75ed0419ddf121d124a87f8f4f72ecba4c7c833e",
       "thumbnail": "models/subway-metro-centre-existing-v001/preview-0aade6f5f85d.jpg",
       "disclaimer": "Visualization only. 2013 proposed coordination drawings plus reference photos, not a field-verified as-built. Traced layout and unmeasured equipment details are approximate. Native scene includes ceiling; web cutaway omits it.",
       "nativeSource": "models/subway-metro-centre-existing-v001/scene-72303f40f85d.blend",
       "dimensionLedger": "models/subway-metro-centre-existing-v001/source-dimensions.json",
       "comparison": {
         "after": {
-          "asset": "models/subway-metro-centre-after-v022/688649b94895.glb",
-          "nativeSource": "models/subway-metro-centre-after-v022/scene-9ba3c1df51d6.blend",
-          "removalManifest": "models/subway-metro-centre-after-v022/revision-b9521880f150.json",
+          "asset": "models/subway-metro-centre-after-v023/b8c4d816051a.glb",
+          "nativeSource": "models/subway-metro-centre-after-v023/scene-88649e27ea81.blend",
+          "removalManifest": "models/subway-metro-centre-after-v023/revision-856b0724f34a.json",
           "status": "Oven clearance unresolved",
           "clearanceInches": 1.2700388750692053,
           "requiredCombustibleClearanceInches": 6,
-          "sha256": "688649b9489521cadad9816cecc3e32660c42840d92f195596b261be0499390b",
-          "nativeSha256": "9ba3c1df51d6a5e2ff3d85a477c767fd8446de493672d16f21af37490f9d8431",
-          "manifestSha256": "b9521880f15036ba1813e8c439598665eed3a70cd770ae57654893aae4d3d9e2",
-          "sizeBytes": 51560220
+          "sha256": "b8c4d816051ab90bfb25f5e7f421925d650a7706ec0fa267696f9691c8c6e8b1",
+          "nativeSha256": "88649e27ea8106928ea2076e339e2279e5ff0dc873cebe7ea91b60376526f81f",
+          "manifestSha256": "856b0724f34a1a68a81abf99b24ef5996a7f7fb1bdf20632b1e0eac22bdcc65f",
+          "sizeBytes": 52860416
         }
       }
     }
