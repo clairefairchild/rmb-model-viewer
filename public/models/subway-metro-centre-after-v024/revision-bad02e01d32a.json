@@ -1,0 +1,242 @@
+{
+  "revision": "Subway AFTER v024",
+  "previousManifest": "models/subway-metro-centre-after-v023/revision-856b0724f34a.json",
+  "scope": "Symmetric merchandise bay, white source food-line soffit, localized square90degree canvas corner. All prior equipment retained. BEFORE changes only its source food-line soffit.",
+  "mural": {
+    "south_white_inches": 62.0000029173423,
+    "divider_width_inches": 1.0000016745619886,
+    "divider_bottom_inches": 37.00000094616507,
+    "divider_top_inches": 163.99999303141917,
+    "mural_width_inches": 638.4254150390625,
+    "mural_height_inches": 83.00011444091797,
+    "stretch": 4.069073682724459,
+    "full_image_uv_preserved": true,
+    "vertical_trim_thickness_inches": 0.2500015919602762,
+    "source_finish_plane_offset_inches": 0.9956322317048321,
+    "single_mesh_base_return_depth_inches": 1.2456338236651083,
+    "base_return_height_inches": 0.2500015919602762
+  },
+  "counter": {
+    "top_inches": 40.452757219629966,
+    "underside_inches": 39.45275721962996,
+    "thickness_inches": 1,
+    "long_projection_inches": 0.5,
+    "projection_basis": "Exact prior Taquitosv012 design, not a universal standard",
+    "return_projection_inches": 6,
+    "employee_projection_inches": 0,
+    "south_wall_original_height_inches": 48.00000059323048,
+    "south_wall_new_height_inches": 39.45275721962996,
+    "polygon_m": [
+      [
+        3.256197707748413,
+        -3.2715534355163576
+      ],
+      [
+        8.755297660827637,
+        -3.2715534355163576
+      ],
+      [
+        8.755297660827637,
+        -3.1572537422180176
+      ],
+      [
+        3.510197877883911,
+        -3.1572537422180176
+      ],
+      [
+        3.510197877883911,
+        2.220538641850567e-09
+      ],
+      [
+        3.256197707748413,
+        2.220538641850567e-09
+      ]
+    ],
+    "body_long_start": 3.522897720336914,
+    "long_north": 8.755297660827637,
+    "long_customer_y": -3.2588534355163574,
+    "long_employee_y": -3.1572537422180176,
+    "return_employee_x": 3.510197877883911,
+    "return_customer_x": 3.408597707748413,
+    "return_west_y": 2.220538641850567e-09
+  },
+  "glass": {
+    "panes": 3,
+    "posts": 4,
+    "pane_inches": [
+      48,
+      24,
+      0.375
+    ],
+    "post_section_inches": [
+      1,
+      0.5
+    ],
+    "foot_inches": [
+      1.6,
+      1.13,
+      0.125
+    ],
+    "joint_pane_to_post_gap_inches": 0.125,
+    "post_pitch_inches": 49.25,
+    "north_first_post_x": 8.731802660827636,
+    "post_centers_x": [
+      8.731802660827636,
+      7.480852660827637,
+      6.229902660827636,
+      4.978952660827636
+    ],
+    "glass_y": -3.2461534355163573,
+    "top_inches": 64.45275721962997,
+    "north_foot_setback_inches": 0.125,
+    "total_footprint_inches": 149.35
+  },
+  "kiosks": {
+    "count": 4,
+    "active_diagonal_inches": 22,
+    "pitch_inches": 24.793343817155193,
+    "source_native_sha256": "70bea6e7b27b203399c59ffc255726a8dbf9e97aef2adf3392155d1afc061ff1",
+    "source_meshes_materials_exact": 28,
+    "mounting": "Four copied lower contact plates translated upward0.499998in to seat on specified1in cap. Existing upper contacts, bridges, arms and displays unchanged.",
+    "basis": "Sourcev014 documents illustrative separate contact plates. Sourcev028 adapted lower contacts for slab thickness. This is a visualization configuration, not a verified adjustable product.",
+    "geometry_added_or_resized": false,
+    "upper_and_lower_contact_vertices_verified": 32,
+    "modeled_screw_or_slot": false
+  },
+  "verification": {
+    "native_reopen": "passed",
+    "GLB_roundtrip": "passed",
+    "GLB_errors": 0,
+    "GLB_inherited_warnings": 16,
+    "all_original_sources_unchanged": true,
+    "all_unrelated_native_content_preserved": true,
+    "new_geometry_scope": "Localized2.5in wall-junction correction; source equipment unchanged"
+  },
+  "limitations": [
+    "Visual layout only, not commercial clamp capacity or installation certification.",
+    "All prior source-equipment and oven-clearance limitations remain.",
+    "The original1.5in illustrative opening is not an established real product limit."
+  ],
+  "merchandise_symmetry": {
+    "merch_bounds": {
+      "min": [
+        0.9854210019111633,
+        -5.779738903045654,
+        0.7860000729560852
+      ],
+      "max": [
+        2.5094211101531982,
+        -5.551138401031494,
+        2.46875
+      ],
+      "inches": [
+        60.00000762939453,
+        9.000020027160645,
+        66.25
+      ]
+    },
+    "merch_width_inches": 60.00000426149744,
+    "merch_center_x_m": 1.7474210560321808,
+    "wall_south_x_m": 0.9600210189819336,
+    "divider_near_edge_x_m": 2.534821093082428,
+    "equation": "dividerNearX = 2 * merchCenterX - wallSouthX",
+    "center_to_south_inches": 31.00000145867115,
+    "center_to_divider_inches": 31.00000145867115,
+    "south_end_margin_inches": 0.9999993279224306,
+    "north_end_margin_inches": 0.9999993279224306,
+    "bay_width_inches": 62.0000029173423,
+    "divider_move_south_inches": 9.999995625863864,
+    "divider_width_inches": 1.0000063678411049,
+    "divider_bounds": {
+      "min": [
+        2.534821033477783,
+        -5.779738903045654,
+        0.9398000240325928
+      ],
+      "max": [
+        2.5602211952209473,
+        -5.7480998039245605,
+        4.165599822998047
+      ],
+      "inches": [
+        1.0000063180923462,
+        1.245633840560913,
+        126.99999237060547
+      ]
+    }
+  },
+  "corner": {
+    "identified_canvas": "AFTER Roni canvas 01",
+    "canvas_center_x_m": 9.5,
+    "all_canvas_centers_x_m": [
+      9.5,
+      11.5,
+      13.4
+    ],
+    "original_issue": "Two perpendicular5in walls terminated at their centerline intersection, creating a2.5in stair-step plus disconnected offset tile and yellow trim. No diagonal/chamfer or opening at this corner.",
+    "principal_intersection_xy_m": [
+      8.755297660827637,
+      -3.8326120376586914
+    ],
+    "final_angle_degrees": 90,
+    "service_end_extension_inches": 2.4999971464862973,
+    "back_wall_local_start_shift_inches": 2.5000159196027623,
+    "tile_intersection_xy_m": [
+      8.754989624023438,
+      -3.8559999465942383
+    ],
+    "trim_intersection_xy_m": [
+      8.748590469360352,
+      -3.8624000549316406
+    ],
+    "canvas_moved": false,
+    "openings_changed": false,
+    "room_extent_changes": "Only local2.5in missing corner filled; all distant endpoints and openings unchanged."
+  },
+  "soffit": {
+    "objects": [
+      "Menu header actual source line",
+      "Service front drywall soffit"
+    ],
+    "geometry_unchanged": true,
+    "all_faces_white": true,
+    "white_material": "270cf1e1849fc5763e443fbb1466d733f4c6e49f12efca15ee0fad03638c4f77",
+    "bounds": {
+      "Menu header actual source line": {
+        "min": [
+          3.522897720336914,
+          -1.4908561706542969,
+          2.0320000648498535
+        ],
+        "max": [
+          8.755297660827637,
+          -1.3638560771942139,
+          3.047999858856201
+        ],
+        "inches": [
+          206.0,
+          5.000003814697266,
+          39.99999237060547
+        ]
+      },
+      "Service front drywall soffit": {
+        "min": [
+          3.522897720336914,
+          -3.60184383392334,
+          2.9519999027252197
+        ],
+        "max": [
+          8.755297660827637,
+          -2.3306050300598145,
+          3.0480000972747803
+        ],
+        "inches": [
+          206.0,
+          50.048770904541016,
+          3.7795352935791016
+        ]
+      }
+    },
+    "scope": "Food-line source header and overhead slab only. Separate beverage soffit unchanged; original menu-board export scope unchanged."
+  }
+}

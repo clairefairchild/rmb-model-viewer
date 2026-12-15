@@ -1,0 +1,52 @@
+{
+  "revision": "Subway BEFORE soffit v024",
+  "previousAsset": "models/subway-metro-centre-before-wall-v023/0e33c354a3a1.glb",
+  "previousNative": "models/subway-metro-centre-existing-v001/scene-72303f40f85d.blend",
+  "scope": "Includes the two existing source food-line soffit meshes and assigns local white finish to all their faces. Source sizes and transforms exact. No Samsung TVs, no new equipment, no original menu-board export changes. Original corner, orange wall and retained original Subway items unchanged.",
+  "soffit": {
+    "objects": [
+      "Menu header actual source line",
+      "Service front drywall soffit"
+    ],
+    "geometry_unchanged": true,
+    "all_faces_white": true,
+    "white_material": "270cf1e1849fc5763e443fbb1466d733f4c6e49f12efca15ee0fad03638c4f77",
+    "bounds": {
+      "Menu header actual source line": {
+        "min": [
+          3.522897720336914,
+          -1.4908561706542969,
+          2.0320000648498535
+        ],
+        "max": [
+          8.755297660827637,
+          -1.3638560771942139,
+          3.047999858856201
+        ],
+        "inches": [
+          206.0,
+          5.000003814697266,
+          39.99999237060547
+        ]
+      },
+      "Service front drywall soffit": {
+        "min": [
+          3.522897720336914,
+          -3.60184383392334,
+          2.9519999027252197
+        ],
+        "max": [
+          8.755297660827637,
+          -2.3306050300598145,
+          3.0480000972747803
+        ],
+        "inches": [
+          206.0,
+          50.048770904541016,
+          3.7795352935791016
+        ]
+      }
+    },
+    "scope": "Food-line source header and overhead slab only. Separate beverage soffit unchanged; original menu-board export scope unchanged."
+  }
+}
