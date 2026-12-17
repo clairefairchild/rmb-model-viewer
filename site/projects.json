@@ -34,7 +34,25 @@
       "disclaimer": "VISUALIZATION ONLY. NOT for installation/construction. Hoshizaki/Cornelius stack is NOT manufacturer-approved; Coke front overhang 0.6875 in. POS/kiosk details, dip-well opening and hood elevation are illustrative. Prior source limitations retained. Counter geometry, holders and unmeasured dimensions are approximate visualizations, not installation measurements. Plastic bin heat compatibility is unverified; refrigerator rear clearance remains unresolved.",
       "thumbnail": "models/roll-em-up-la-vista-floorplan-v001/preview-7dc2bced0ed8.jpg",
       "nativeSource": "https://raw.githubusercontent.com/clairefairchild/rmb-model-viewer/eb3da10241b7029fe625bc7278f06870f1681b7f/site/models/roll-em-up-la-vista-floorplan-v001/scene-70bea6e7b27b.blend",
-      "nativeSha256": "70bea6e7b27b203399c59ffc255726a8dbf9e97aef2adf3392155d1afc061ff1"
+      "nativeSha256": "70bea6e7b27b203399c59ffc255726a8dbf9e97aef2adf3392155d1afc061ff1",
+      "comparison": {
+        "after": {
+          "revision": "Production v050 \u00b7 oven steel table and36in counter run",
+          "asset": "https://raw.githubusercontent.com/clairefairchild/rmb-model-viewer/f924e5dac70f9f7a65934c62b689fc80abfeabf3/site/models/roll-em-up-la-vista-floorplan-v001/cb97713e2b21.glb",
+          "nativeSource": "https://raw.githubusercontent.com/clairefairchild/rmb-model-viewer/f924e5dac70f9f7a65934c62b689fc80abfeabf3/site/models/roll-em-up-la-vista-floorplan-v001/scene-3eca1538cef3.blend",
+          "sha256": "cb97713e2b212f5917971e0cf68271370a7aed6dcaa41dfc49b8d1535571adcb",
+          "nativeSha256": "3eca1538cef327cfd8c42c49a6eb986896a49f82c9e91184008af7c28f0e22e1",
+          "sizeBytes": 93315052,
+          "status": "36x30in stainless table;36in straight run; visualization only",
+          "dimensions": {
+            "tableLengthInches": 36,
+            "tableDepthInches": 30,
+            "tableTopAffInches": 36.75,
+            "retainedStraightRunInches": 36
+          },
+          "notes": "Oven unscaled, rigid10in west within station; directly affected chiller rigid24.25in south onto retained counter. Original angle and all unrelated geometry retained. Manufacturer field verification and obtainable24in rear service space remain required."
+        }
+      }
     },
     {
       "slug": "subway-metro-centre-existing-v001",
