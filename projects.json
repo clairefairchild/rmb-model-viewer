@@ -26,25 +26,27 @@
     {
       "slug": "roll-em-up-la-vista-floorplan-v001",
       "title": "Roll-Em-Up Taquito\u2019s \u00b7 La Vista",
-      "revision": "Production v051 \u00b7 single revised model",
-      "description": "Flush30x36in oven station, uniform glass-side rim, evenly spaced dining bays, guest-facing tea urns and9in trash chute.",
-      "asset": "https://raw.githubusercontent.com/clairefairchild/rmb-model-viewer/e94aa93e1ca26b5a332da581bb64521bc690348a/site/models/roll-em-up-la-vista-floorplan-v001/a85dcb81b441.glb",
-      "sizeBytes": 94487104,
-      "sha256": "a85dcb81b441704a6a838b10c2147e753b52b91c527b19f2276ad61e0d3d5750",
+      "revision": "Production v052 \u00b7 table, tea and chute revision",
+      "description": "30x42in north-extended oven table, east guest-facing tea urns and relocated9in through-chute.",
+      "asset": "https://raw.githubusercontent.com/clairefairchild/rmb-model-viewer/82ed88572bb7a1ddb74986f757479c79ce8f69f2/site/models/roll-em-up-la-vista-floorplan-v001/2ff261931099.glb",
+      "sizeBytes": 95665348,
+      "sha256": "2ff261931099a6462e0ea774a26a2b85749a2f8d46ac7afa6e40da11247082b9",
       "disclaimer": "VISUALIZATION ONLY. NOT for installation/construction. Hoshizaki/Cornelius stack is NOT manufacturer-approved; Coke front overhang 0.6875 in. POS/kiosk details, dip-well opening and hood elevation are illustrative. Prior source limitations retained. Counter geometry, holders and unmeasured dimensions are approximate visualizations, not installation measurements. Plastic bin heat compatibility is unverified; refrigerator rear clearance remains unresolved.",
       "thumbnail": "models/roll-em-up-la-vista-floorplan-v001/preview-7dc2bced0ed8.jpg",
-      "nativeSource": "https://raw.githubusercontent.com/clairefairchild/rmb-model-viewer/e94aa93e1ca26b5a332da581bb64521bc690348a/site/models/roll-em-up-la-vista-floorplan-v001/scene-81627e1cc141.blend",
-      "nativeSha256": "81627e1cc1419a7d0add56b48702039127b503dd01a2b3fd6387e47dc30611a1",
+      "nativeSource": "https://raw.githubusercontent.com/clairefairchild/rmb-model-viewer/82ed88572bb7a1ddb74986f757479c79ce8f69f2/site/models/roll-em-up-la-vista-floorplan-v001/scene-d36296d73809.blend",
+      "nativeSha256": "d36296d738092391d0653ab3a6a25b41a12a430d7496148df38b2e391490a289",
       "dimensions": {
         "tableWidthEastWestInches": 30,
-        "tableLengthNorthSouthInches": 36,
+        "tableLengthNorthSouthInches": 42,
         "tableTopAffInches": 36.75,
         "retainedStraightRunInches": 36,
         "glassSideRimWidthInches": 8,
         "trashChuteDiameterInches": 9,
-        "diningBayClearGapInches": 23.875
+        "diningBayClearGapInches": 23.875,
+        "trashChuteWestCenterOffsetInches": 6,
+        "trashChuteSouthCenterOffsetInches": 6
       },
-      "notes": "Oven rigidly rotated90deg clockwise to keep actual feet supported and minimum6.145in tested finite-height clearance with table touching south/east counters. Operating face is north; west-aisle control-access ray is unobstructed. Obtainable24in rear service trial passed. Tea urns face north guests. Equipment and seating unscaled; original equipment approximations and field installation checks remain."
+      "notes": "Table extended6in north only; south/east contacts and8in rim unchanged. Tea urns quarter-turn clockwise to east guest aisle. Single9in chute center6in from own west/south tabletop edges; original hole and shelf restored. Requested west-facing oven conflicts with unchanged supported feet and retained6in clearance: best full-support rim separation4in,2in short; requires5.682in unsupported west feet to reach6in. Safe verified north-facing oven retained unchanged; equipment not resized. Source approximation and field installation limitations remain."
     },
     {
       "slug": "subway-metro-centre-existing-v001",
