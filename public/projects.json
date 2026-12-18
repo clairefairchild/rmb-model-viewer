@@ -26,15 +26,15 @@
     {
       "slug": "roll-em-up-la-vista-floorplan-v001",
       "title": "Roll-Em-Up Taquito\u2019s \u00b7 La Vista",
-      "revision": "Production v053 \u00b7 west-facing oven",
-      "description": "Owner-directed west-facing oven on unchanged30x42in flush steel table; all four actual foot pads supported.",
-      "asset": "https://raw.githubusercontent.com/clairefairchild/rmb-model-viewer/45beea7016ac71759ea7c2250afffd9f2bed7961/site/models/roll-em-up-la-vista-floorplan-v001/050acb9517d1.glb",
-      "sizeBytes": 95659608,
-      "sha256": "050acb9517d136451518c742ae1dc8ef67cff2e1323c46c6c1ae4d9de8e68406",
-      "disclaimer": "VISUALIZATION ONLY\u2014NOT INSTALLATION APPROVAL. Oven:4in rim/5.649in pony vs6in required (2in/0.351in short); feet supported. North chute held under Coke. Hoshizaki/Cornelius stack unapproved; Coke overhang0.6875in. POS, dip-well, hood, counters and unmeasured details approximate. Plastic-bin heat compatibility and refrigerator rear clearance unresolved. Prior source limits retained.",
+      "revision": "Production v054 \u00b7 south-edge chute",
+      "description": "Single 9in guest chute with 6in clear to west and exposed south tabletop lips; west-facing oven and all other equipment unchanged.",
+      "asset": "https://raw.githubusercontent.com/clairefairchild/rmb-model-viewer/02c1b1b9be51830a006bd3476feb7d6b0f585612/site/models/roll-em-up-la-vista-floorplan-v001/7c1e0bc87313.glb",
+      "sizeBytes": 96810940,
+      "sha256": "7c1e0bc87313bcbdbd1d9cb1b3b29d3bfe46923e0c81a0fd7a0d266e4a3d1da4",
+      "disclaimer": "VISUALIZATION ONLY\u2014NOT INSTALLATION APPROVAL. Oven:4in rim/5.649in pony vs6in required (2in/0.351in short); feet supported. Hoshizaki/Cornelius stack unapproved; Coke overhang0.6875in. POS, dip-well, hood, counters and unmeasured details approximate. Plastic-bin heat compatibility and refrigerator rear clearance unresolved. Prior source limits retained.",
       "thumbnail": "models/roll-em-up-la-vista-floorplan-v001/preview-7dc2bced0ed8.jpg",
-      "nativeSource": "https://raw.githubusercontent.com/clairefairchild/rmb-model-viewer/45beea7016ac71759ea7c2250afffd9f2bed7961/site/models/roll-em-up-la-vista-floorplan-v001/scene-1219b4f3ed93.blend",
-      "nativeSha256": "1219b4f3ed935da54fd363a14f393234e9f44121d58783e7fc31c7b394dfa869",
+      "nativeSource": "https://raw.githubusercontent.com/clairefairchild/rmb-model-viewer/02c1b1b9be51830a006bd3476feb7d6b0f585612/site/models/roll-em-up-la-vista-floorplan-v001/scene-ae935ddf02c2.blend",
+      "nativeSha256": "ae935ddf02c2459a66676266773ad918c5de4f1de0596d242a8760daab7e7231",
       "dimensions": {
         "tableWidthEastWestInches": 30,
         "tableLengthNorthSouthInches": 42,
@@ -43,10 +43,12 @@
         "glassSideRimWidthInches": 8,
         "trashChuteDiameterInches": 9,
         "diningBayClearGapInches": 23.875,
-        "trashChuteWestCenterOffsetInches": 6,
-        "trashChuteSouthCenterOffsetInches": 6
+        "trashChuteWestCenterOffsetInches": 10.5,
+        "trashChuteSouthCenterOffsetInches": 10.5,
+        "trashChuteWestClearEdgeInches": 6,
+        "trashChuteSouthClearEdgeInches": 6
       },
-      "notes": "OPERATIONAL VISUALIZATION ONLY \u2014 NOT INSTALLATION APPROVAL. Exact v050 west-facing oven orientation,90deg CCW from v052; all four actual foot pads fully contact the unchanged30x42in flush table. No solid intersections. Unresolved retained6in heat-clearance condition: rim4in (2in short), adjacent pony5.649in (0.351in short). Governing clearance maximized within full-support constraints; no equipment resizing. Source housing/feet approximate; manufacturer/field clearance, ventilation, load, utilities and service review required. Requested9in chute6in clear from WEST/NORTH edges is HELD: its exact center falls under the unchanged Coke dispenser and drip tray. Prior v052 chute remains unchanged pending owner decision; do not mistake it for the corrected north-corner location. Tea urns and all other geometry/header/single-model behavior unchanged. Original full disclaimer retained: VISUALIZATION ONLY. NOT for installation/construction. Hoshizaki/Cornelius stack is NOT manufacturer-approved; Coke front overhang 0.6875 in. POS/kiosk details, dip-well opening and hood elevation are illustrative. Prior source limitations retained. Counter geometry, holders and unmeasured dimensions are approximate visualizations, not installation measurements. Plastic bin heat compatibility is unverified; refrigerator rear clearance remains unresolved."
+      "notes": "OPERATIONAL VISUALIZATION ONLY \u2014 NOT INSTALLATION APPROVAL. Exact v050 west-facing oven orientation,90deg CCW from v052; all four actual foot pads fully contact the unchanged30x42in flush table. No solid intersections. Unresolved retained6in heat-clearance condition: rim4in (2in short), adjacent pony5.649in (0.351in short). Governing clearance maximized within full-support constraints; no equipment resizing. Source housing/feet approximate; manufacturer/field clearance, ventilation, load, utilities and service review required. v054: 9in chute relocated to exposed SOUTH end. Nearest circle edge is6in clear of WEST and SOUTH outer tabletop lips; center10.5in from each lip,4.5in east and north of v053. Intact source table restored first; original supports retained. One unobstructed passage through tabletop and lower shelf with guest access verified in native and GLB. Tea urns and all other geometry/header/single-model behavior unchanged. Original full disclaimer retained: VISUALIZATION ONLY. NOT for installation/construction. Hoshizaki/Cornelius stack is NOT manufacturer-approved; Coke front overhang 0.6875 in. POS/kiosk details, dip-well opening and hood elevation are illustrative. Prior source limitations retained. Counter geometry, holders and unmeasured dimensions are approximate visualizations, not installation measurements. Plastic bin heat compatibility is unverified; refrigerator rear clearance remains unresolved."
     },
     {
       "slug": "subway-metro-centre-existing-v001",
