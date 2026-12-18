@@ -1,0 +1,4 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8'),js=fs.readFileSync(new URL('../src/main.js',import.meta.url),'utf8'),css=fs.readFileSync(new URL('../src/style.css',import.meta.url),'utf8');
+const header=html.slice(html.indexOf('<header'),html.indexOf('</header>'));const viewer=html.slice(html.indexOf('<main'),html.indexOf('</main>'));
+assert(header.includes('id="title"'));assert(!viewer.includes('project-info'));assert(!css.includes('.project-info{position:absolute'));assert(css.includes('text-overflow:ellipsis'));assert(css.includes('.project-detail .brand-name{display:none}'));assert(js.includes("document.querySelector('.project-info').hidden=false"));assert(html.includes('id="compare-toggle"'));assert(js.includes('comparison'));console.log('COMPACT_HEADER_REGRESSION_PASSED');

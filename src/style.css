@@ -81,10 +81,6 @@ button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(
 
 #viewer{position:relative;height:calc(100dvh - 67px);min-height:420px;overflow:hidden;background:#e8e9df}
 canvas{display:block;width:100%;height:100%;touch-action:none}
-.project-info{position:absolute;top:24px;left:32px;max-width:min(440px,calc(100% - 190px));padding:16px 18px;background:rgba(255,255,255,.94);border:1px solid var(--gray-200);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);pointer-events:none;backdrop-filter:blur(8px)}
-.project-info .eyebrow{margin-bottom:4px;color:var(--text-muted)}
-.project-info h1{margin:0;font-size:29px;font-weight:900;line-height:1.1;letter-spacing:-.015em}
-.project-info #subtitle{margin:7px 0 0;color:var(--text-secondary);font-size:12px;font-weight:500}
 #equipment-details{max-height:calc(100% - 160px);overflow:auto;position:absolute;top:24px;left:32px;width:min(360px,calc(100% - 176px));padding:20px;background:rgba(255,255,255,.95);border:1px solid var(--gray-200);border-top:3px solid var(--brand-accent);border-radius:var(--radius-md);box-shadow:var(--shadow-md);backdrop-filter:blur(8px)}
 #equipment-details .eyebrow{margin-bottom:9px}
 #equipment-details .approval-status{margin-bottom:10px}
@@ -164,10 +160,6 @@ body.aiming .fps-reticle{transform:translate(-50%,-50%) scale(.78)}
   .card-body{padding:20px}
   .card h2{font-size:25px}
   #library-footer{width:calc(100% - 40px);padding:22px 0 28px;align-items:flex-start;flex-direction:column;gap:3px}
-  .project-info{top:14px;left:12px;max-width:calc(100% - 116px);padding:12px 13px}
-  .project-info h1{font-size:22px}
-  .project-info .eyebrow{font-size:8px}
-  .project-info #subtitle{font-size:10px}
   #equipment-details{top:12px;left:12px;width:calc(100% - 112px);max-height:240px;padding:13px;overflow:auto}
   #equipment-details .eyebrow{font-size:8px}
   #equipment-details .approval-status{margin-bottom:6px;padding:3px 7px;font-size:8px}
@@ -195,7 +187,6 @@ body.aiming .fps-reticle{transform:translate(-50%,-50%) scale(.78)}
 
 @media(max-width:390px){
   .brand-name{display:none}
-  .project-info{max-width:calc(100% - 104px)}
   #equipment-details{width:calc(100% - 104px)}
   .view-controls button{padding:9px 8px}
 }
@@ -209,3 +200,10 @@ body.aiming .fps-reticle{transform:translate(-50%,-50%) scale(.78)}
 @media(max-width:600px){#comparison{top:112px;left:12px;right:auto}#compare-toggle kbd{display:none}#compare-toggle span{padding:7px 9px}}
 
 @media(max-width:374px){#comparison{top:170px}}
+
+
+/* Project identity stays out of the model canvas. */
+.project-info{min-width:0;flex:1;margin:0 12px;pointer-events:none}
+.project-info h1{margin:0;color:#a7a7a7;font-size:12px;line-height:1.3;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.suite-nav{flex-shrink:0}
+@media(max-width:650px){.project-detail .brand-name{display:none}.project-detail .brand-mark{width:30px;height:30px}.project-info{margin:0 2px}.project-info h1{font-size:10px}.project-detail .suite-nav-link{padding:8px 6px;font-size:11px;gap:3px}}
