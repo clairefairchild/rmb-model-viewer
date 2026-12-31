@@ -207,3 +207,10 @@ body.aiming .fps-reticle{transform:translate(-50%,-50%) scale(.78)}
 .project-info h1{margin:0;color:#a7a7a7;font-size:12px;line-height:1.3;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .suite-nav{flex-shrink:0}
 @media(max-width:650px){.project-detail .brand-name{display:none}.project-detail .brand-mark{width:30px;height:30px}.project-info{margin:0 2px}.project-info h1{font-size:10px}.project-detail .suite-nav-link{padding:8px 6px;font-size:11px;gap:3px}}
+
+@media(max-width:760px) and (min-width:651px){
+  .view-controls:has(#ceiling:not([hidden])) button{padding-inline:8px}
+}
+@media(max-width:390px){
+  .view-controls:has(#ceiling:not([hidden])) button{padding-inline:clamp(2px,calc((100vw - 286px)/12),8px)}
+}
