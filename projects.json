@@ -3,35 +3,35 @@
   "projects": [
     {
       "slug": "ronis-renovation-001",
-      "title": "Roni\u2019s Renovation 001",
-      "revision": "Shell v001 \u00b7 September 2026",
+      "title": "Roni’s Renovation 001",
+      "revision": "Shell v001 · September 2026",
       "description": "First-pass architectural shell. Explore the storefront, service area, and interior layout.",
       "asset": "models/ronis-renovation-001/96ee23fa67fc.glb",
       "sizeBytes": 241464,
       "sha256": "96ee23fa67fc5643bc268219432509846b05ca6b7e49cc7908cbca95bfb62e5a",
-      "disclaimer": "Explicit-design first pass \u00b7 Not construction documents or verified as-built.",
+      "disclaimer": "Explicit-design first pass · Not construction documents or verified as-built.",
       "thumbnail": "models/ronis-renovation-001/preview-2cee543c06c2.png"
     },
     {
       "slug": "ronis-renovation-001-sketchup",
-      "title": "Tallahassee \u00b7 SketchUp design comparison",
-      "revision": "SketchUp v001 \u00b7 furnished design",
+      "title": "Tallahassee · SketchUp design comparison",
+      "revision": "SketchUp v001 · furnished design",
       "description": "SketchUp-authored furnished design, including the lower, reshaped and extended front counter. Both layouts contained in the source are preserved: furnished design and its separate reference shell. Compare with the original renovation shell in the project library.",
       "asset": "models/ronis-renovation-001-sketchup/294d57381532.glb",
       "sizeBytes": 15323788,
       "sha256": "294d57381532eb8e33a80f82a51ed7e2869a3022b02a859150d15f6e8d484104",
-      "disclaimer": "SketchUp-derived authored design \u00b7 Embedded inches preserved; dimensions measured from model geometry, not verified as-built. Finishes and inspection lighting are visualization approximations. Both source layouts retained.",
+      "disclaimer": "SketchUp-derived authored design · Embedded inches preserved; dimensions measured from model geometry, not verified as-built. Finishes and inspection lighting are visualization approximations. Both source layouts retained.",
       "thumbnail": "models/ronis-renovation-001-sketchup/preview-61a76d0c76d6.png"
     },
     {
       "slug": "roll-em-up-la-vista-floorplan-v001",
-      "title": "Roll-Em-Up Taquito\u2019s \u00b7 La Vista",
-      "revision": "Production v054 \u00b7 south-edge chute",
+      "title": "Roll-Em-Up Taquito’s · La Vista",
+      "revision": "Production v054 · south-edge chute",
       "description": "Single 9in guest chute with 6in clear to west and exposed south tabletop lips; west-facing oven and all other equipment unchanged.",
       "asset": "https://raw.githubusercontent.com/clairefairchild/rmb-model-viewer/02c1b1b9be51830a006bd3476feb7d6b0f585612/site/models/roll-em-up-la-vista-floorplan-v001/7c1e0bc87313.glb",
       "sizeBytes": 96810940,
       "sha256": "7c1e0bc87313bcbdbd1d9cb1b3b29d3bfe46923e0c81a0fd7a0d266e4a3d1da4",
-      "disclaimer": "VISUALIZATION ONLY\u2014NOT INSTALLATION APPROVAL. Oven:4in rim/5.649in pony vs6in required (2in/0.351in short); feet supported. Hoshizaki/Cornelius stack unapproved; Coke overhang0.6875in. POS, dip-well, hood, counters and unmeasured details approximate. Plastic-bin heat compatibility and refrigerator rear clearance unresolved. Prior source limits retained.",
+      "disclaimer": "VISUALIZATION ONLY—NOT INSTALLATION APPROVAL. Oven:4in rim/5.649in pony vs6in required (2in/0.351in short); feet supported. Hoshizaki/Cornelius stack unapproved; Coke overhang0.6875in. POS, dip-well, hood, counters and unmeasured details approximate. Plastic-bin heat compatibility and refrigerator rear clearance unresolved. Prior source limits retained.",
       "thumbnail": "models/roll-em-up-la-vista-floorplan-v001/preview-7dc2bced0ed8.jpg",
       "nativeSource": "https://raw.githubusercontent.com/clairefairchild/rmb-model-viewer/02c1b1b9be51830a006bd3476feb7d6b0f585612/site/models/roll-em-up-la-vista-floorplan-v001/scene-ae935ddf02c2.blend",
       "nativeSha256": "ae935ddf02c2459a66676266773ad918c5de4f1de0596d242a8760daab7e7231",
@@ -48,32 +48,34 @@
         "trashChuteWestClearEdgeInches": 6,
         "trashChuteSouthClearEdgeInches": 6
       },
-      "notes": "OPERATIONAL VISUALIZATION ONLY \u2014 NOT INSTALLATION APPROVAL. Exact v050 west-facing oven orientation,90deg CCW from v052; all four actual foot pads fully contact the unchanged30x42in flush table. No solid intersections. Unresolved retained6in heat-clearance condition: rim4in (2in short), adjacent pony5.649in (0.351in short). Governing clearance maximized within full-support constraints; no equipment resizing. Source housing/feet approximate; manufacturer/field clearance, ventilation, load, utilities and service review required. v054: 9in chute relocated to exposed SOUTH end. Nearest circle edge is6in clear of WEST and SOUTH outer tabletop lips; center10.5in from each lip,4.5in east and north of v053. Intact source table restored first; original supports retained. One unobstructed passage through tabletop and lower shelf with guest access verified in native and GLB. Tea urns and all other geometry/header/single-model behavior unchanged. Original full disclaimer retained: VISUALIZATION ONLY. NOT for installation/construction. Hoshizaki/Cornelius stack is NOT manufacturer-approved; Coke front overhang 0.6875 in. POS/kiosk details, dip-well opening and hood elevation are illustrative. Prior source limitations retained. Counter geometry, holders and unmeasured dimensions are approximate visualizations, not installation measurements. Plastic bin heat compatibility is unverified; refrigerator rear clearance remains unresolved."
+      "notes": "OPERATIONAL VISUALIZATION ONLY — NOT INSTALLATION APPROVAL. Exact v050 west-facing oven orientation,90deg CCW from v052; all four actual foot pads fully contact the unchanged30x42in flush table. No solid intersections. Unresolved retained6in heat-clearance condition: rim4in (2in short), adjacent pony5.649in (0.351in short). Governing clearance maximized within full-support constraints; no equipment resizing. Source housing/feet approximate; manufacturer/field clearance, ventilation, load, utilities and service review required. v054: 9in chute relocated to exposed SOUTH end. Nearest circle edge is6in clear of WEST and SOUTH outer tabletop lips; center10.5in from each lip,4.5in east and north of v053. Intact source table restored first; original supports retained. One unobstructed passage through tabletop and lower shelf with guest access verified in native and GLB. Tea urns and all other geometry/header/single-model behavior unchanged. Original full disclaimer retained: VISUALIZATION ONLY. NOT for installation/construction. Hoshizaki/Cornelius stack is NOT manufacturer-approved; Coke front overhang 0.6875 in. POS/kiosk details, dip-well opening and hood elevation are illustrative. Prior source limitations retained. Counter geometry, holders and unmeasured dimensions are approximate visualizations, not installation measurements. Plastic bin heat compatibility is unverified; refrigerator rear clearance remains unresolved."
     },
     {
       "slug": "subway-metro-centre-existing-v001",
       "title": "Subway | Metro Centre",
-      "revision": "PDF-aligned correction v008",
+      "revision": "Updated from the December 31 walkthrough",
       "description": "Drawing-based layout with photographed Subway finishes and equipment.",
-      "asset": "models/subway-metro-centre-before-soffit-v024/31c459f1157f.glb",
-      "sizeBytes": 2549928,
-      "sha256": "31c459f1157f5af9c51d8220a2c766fe15c0a017420733286870a6503ac5707a",
-      "thumbnail": "models/subway-metro-centre-existing-v001/preview-0aade6f5f85d.jpg",
-      "disclaimer": "Visualization only. 2013 proposed coordination drawings plus reference photos, not a field-verified as-built. Traced layout and unmeasured equipment details are approximate. Native scene includes ceiling; web cutaway omits it.",
-      "nativeSource": "models/subway-metro-centre-before-soffit-v024/scene-babf826bbe27.blend",
+      "asset": "models/subway-metro-centre-before-v025/3a99540ab536.glb",
+      "sizeBytes": 9774248,
+      "sha256": "3a99540ab536b2d6853618ed6ba2d9bf4bbb4946c0c0f8cd7a6a2fd93ade7810",
+      "thumbnail": "models/subway-metro-centre-before-v025/preview-da76db93cf54.jpg",
+      "disclaimer": "Visualization only. Sizes come from the 2013 drawings and a December 31, 2026 video walkthrough, not a tape measure. Measure the back kitchen walls, the hood and the stone before ordering or building.",
+      "nativeSource": "models/subway-metro-centre-before-v025/scene-29ac628fb06a.blend",
       "dimensionLedger": "models/subway-metro-centre-existing-v001/source-dimensions.json",
       "comparison": {
         "after": {
-          "asset": "models/subway-metro-centre-after-v024/d06e56a988c3.glb",
-          "nativeSource": "models/subway-metro-centre-after-v024/scene-47a3fe894055.blend",
-          "removalManifest": "models/subway-metro-centre-after-v024/revision-bad02e01d32a.json",
+          "asset": "models/subway-metro-centre-after-v025/b666cb2961b0.glb",
+          "nativeSource": "models/subway-metro-centre-after-v025/scene-b1f6a7fa73f0.blend",
+          "removalManifest": "models/subway-metro-centre-after-v025/revision-4b74a91a1fd4.json",
           "status": "Oven clearance unresolved",
           "clearanceInches": 1.2700388750692053,
           "requiredCombustibleClearanceInches": 6,
-          "sha256": "d06e56a988c3a1300eed0ec8e718295584fa8577ca474b760540f974269d894d",
-          "nativeSha256": "47a3fe8940550ebce1fc4d7b7d9449509142e3a0dc256940ae6ff4455a7db867",
-          "manifestSha256": "bad02e01d32a5dd9e3b5d349372dcc457d1409eb913c056e9c9199fdc62f26d3",
-          "sizeBytes": 53848636
+          "sha256": "b666cb2961b0f58aa8a957ac5b5df8c1da66336933336a7201e8a2d5e219e294",
+          "nativeSha256": "b1f6a7fa73f0271e2438e5d5cce7175d2cd04de4a3f9a674ccf4554f71fde974",
+          "manifestSha256": "4b74a91a1fd45aaab38b82a27070797606d26f7a8aa41dd7aad2b392af18cb63",
+          "sizeBytes": 60793352,
+          "revision": "Updated from the December 31 walkthrough",
+          "disclaimer": "Visualization only. Sizes come from the 2013 drawings and a December 31, 2026 video walkthrough, not a tape measure. Measure the back kitchen walls, the hood and the stone before ordering or building."
         }
       }
     }
