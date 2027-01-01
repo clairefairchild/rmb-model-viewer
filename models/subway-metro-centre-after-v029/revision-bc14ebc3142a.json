@@ -1,0 +1,24 @@
+{
+  "revision": "Store standards added December 31, 2026",
+  "version": "029",
+  "comparison": "after",
+  "disclaimer": "Visualization only. Sizes come from the 2013 drawings and a December 31, 2026 video walkthrough, not a tape measure. Measure the back kitchen walls, the hood and the stone before ordering or building.",
+  "previousAsset": "models/subway-metro-centre-after-v025/b666cb2961b0.glb",
+  "previousNative": "models/subway-metro-centre-after-v025/scene-b1f6a7fa73f0.blend",
+  "previousManifest": "models/subway-metro-centre-after-v025/revision-4b74a91a1fd4.json",
+  "scope": "Three pole-mounted TVs above the kiosks, a fourth facing the tables and four power outlets. Retained existing sinks. Four storage racks, including three 14 inch deep units. White front kitchen tile, hand sink dispensers and white customer walls. Hall artwork includes a temporary grilled cheese image.",
+  "ceiling": {
+    "rootPrefix": "CEILING",
+    "count": 380
+  },
+  "validation": {
+    "errors": 0,
+    "warnings": 16
+  },
+  "oven": {
+    "status": "Oven clearance unresolved",
+    "clearanceInches": 1.2700388750692053,
+    "requiredCombustibleClearanceInches": 6
+  },
+  "aisles": "Existing sink and walk-in projections restrict the rear passage. Verify on site."
+}
