@@ -1,0 +1,22 @@
+{
+  "revision": "Updated from the December 31 walkthrough",
+  "version": "025",
+  "comparison": "before",
+  "disclaimer": "Visualization only. Sizes come from the 2013 drawings and a December 31, 2026 video walkthrough, not a tape measure. Measure the back kitchen walls, the hood and the stone before ordering or building.",
+  "previousAsset": "models/subway-metro-centre-before-soffit-v024/31c459f1157f.glb",
+  "previousNative": "models/subway-metro-centre-before-soffit-v024/scene-babf826bbe27.blend",
+  "previousManifest": null,
+  "scope": "Muted slate with cherry trim, white kitchen panels, finished nook and rear hall, dark walk-in displays. Continuous white curved soffit, six downlights, corrected ceiling zones, ledger stone, stepped back kitchen, sink, switches, hood, walk-ins, beverage cabinet and trash opening, electrical and safety fixtures, menu return and floor. Sink bank, gas, racks, exposed fire extinguisher, dining finishes and menu panels.",
+  "ceiling": {
+    "rootPrefix": "CEILING",
+    "count": 380
+  },
+  "hood": {
+    "estimatedBottomMetres": 2.438,
+    "fieldMeasured": false
+  },
+  "validation": {
+    "errors": 0,
+    "warnings": 0
+  }
+}

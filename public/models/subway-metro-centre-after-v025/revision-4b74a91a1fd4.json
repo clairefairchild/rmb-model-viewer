@@ -1,0 +1,40 @@
+{
+  "revision": "Updated from the December 31 walkthrough",
+  "version": "025",
+  "comparison": "after",
+  "disclaimer": "Visualization only. Sizes come from the 2013 drawings and a December 31, 2026 video walkthrough, not a tape measure. Measure the back kitchen walls, the hood and the stone before ordering or building.",
+  "previousAsset": "models/subway-metro-centre-after-v024/d06e56a988c3.glb",
+  "previousNative": "models/subway-metro-centre-after-v024/scene-47a3fe894055.blend",
+  "previousManifest": "models/subway-metro-centre-after-v024/revision-bad02e01d32a.json",
+  "scope": "Muted slate with cherry trim, white kitchen panels, finished nook and rear hall, dark walk-in displays. Continuous white curved soffit, six downlights, corrected ceiling zones, ledger stone, stepped back kitchen, sink, switches, hood, walk-ins, beverage cabinet and trash opening, electrical and safety fixtures, menu return and floor. Full mural fitted to remaining wall, merchandise set on stone, fixed-size equipment repositioned.",
+  "ceiling": {
+    "rootPrefix": "CEILING",
+    "count": 380
+  },
+  "hood": {
+    "estimatedBottomMetres": 2.438,
+    "fieldMeasured": false
+  },
+  "validation": {
+    "errors": 0,
+    "warnings": 16
+  },
+  "oven": {
+    "status": "Oven clearance unresolved",
+    "clearanceInches": 1.2700388750692053,
+    "requiredCombustibleClearanceInches": 6
+  },
+  "mural": {
+    "xMetres": [
+      5.593,
+      18.776
+    ],
+    "heightMetres": 2.1082,
+    "fullImage": true
+  },
+  "equipment": {
+    "rigidAssemblies": 24,
+    "resized": 0,
+    "removed": 0
+  }
+}
