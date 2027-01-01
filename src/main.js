@@ -163,13 +163,41 @@ function setSnapMarker(marker,point,kind){const appearance=snapMarkerAppearance(
 function hideSnapMarker(marker){if(marker)marker.visible=false;}
 function setupMeasurementGraphics(){measurementGroup=new THREE.Group();measurementGroup.name='viewer-measurements';scene.add(measurementGroup);snapMarkerMaterials={vertex:createSnapMarkerMaterial('vertex'),edge:createSnapMarkerMaterial('edge'),surface:createSnapMarkerMaterial('surface')};candidateMarker=createSnapMarker('hover');draftStartMarker=createSnapMarker('endpoint');measurementGroup.add(candidateMarker,draftStartMarker);draftLine=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0xfdb431,depthTest:false,depthWrite:false,transparent:true,opacity:.95}));draftLine.renderOrder=999;draftLine.visible=false;measurementGroup.add(draftLine);}
 
+// Match each release to its own finger, even if it finishes off the pad.
+const padPointers=new Map();
+function releasePadPointer(id){
+ const btn=padPointers.get(id);if(!btn)return;
+ padPointers.delete(id);
+ if([...padPointers.values()].includes(btn))return;
+ pressed.delete(btn.dataset.move);btn.classList.remove('active');
+}
+function clearWalkPad(){for(const id of padPointers.keys())releasePadPointer(id);}
+function wireWalkPad(){
+ const pad=$('walk-pad');
+ for(const type of ['selectstart','contextmenu'])pad.addEventListener(type,e=>e.preventDefault());
+ for(const btn of pad.querySelectorAll('[data-move]')){
+  btn.addEventListener('pointerdown',e=>{
+   if(!walk||e.button!==0)return;
+   e.preventDefault();btn.setPointerCapture(e.pointerId);
+   padPointers.set(e.pointerId,btn);pressed.add(btn.dataset.move);btn.classList.add('active');
+  });
+  // Some mobile browsers interrupt the pointer stream during a long press.
+  btn.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+  for(const type of ['touchend','touchcancel'])btn.addEventListener(type,e=>{
+   if(!e.targetTouches.length)for(const [id,target] of padPointers)if(target===btn)releasePadPointer(id);
+  });
+ }
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])addEventListener(type,e=>releasePadPointer(e.pointerId),true);
+ addEventListener('pagehide',clearWalkPad);
+}
+
 function wireControls(){
  $('compare-toggle').onclick=toggleComparison;
  $('ceiling').onclick=toggleCeiling;
  $('canvas').addEventListener('webglcontextlost',e=>{e.preventDefault();fail('Graphics were interrupted. Reload to reopen this model.');});$('home').onclick=home;$('front').onclick=front;$('rear').onclick=rear;$('bird').onclick=bird;$('measure').onclick=()=>setMeasure(!measurementState.active);$('walk').onclick=enterWalkthrough;$('orbit-mode').onclick=()=>navigation('orbit');$('pan-mode').onclick=()=>navigation('pan');$('zoom-in').onclick=()=>buttonZoom(.8);$('zoom-out').onclick=()=>buttonZoom(1.25);
  $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if($('app').requestFullscreen)await $('app').requestFullscreen();else $('help').textContent='Use your browser’s full-screen option for this device.';}catch{$('help').textContent='Fullscreen is unavailable in this browser.';}};document.addEventListener('fullscreenchange',()=>{$('fullscreen').setAttribute('aria-pressed',String(!!document.fullscreenElement));resize();});
  const canvas=$('canvas');canvas.addEventListener('pointerdown',onPointerDown,true);canvas.addEventListener('pointermove',onPointerMove,true);canvas.addEventListener('pointerup',onPointerUp,true);canvas.addEventListener('pointercancel',cancelPointer,true);canvas.addEventListener('lostpointercapture',cancelPointer,true);canvas.addEventListener('pointerleave',()=>{if(measurementState.active&&!measureTap)clearHoverCandidate();},true);canvas.addEventListener('wheel',onWheel,{capture:true,passive:false});canvas.addEventListener('contextmenu',e=>{if(shooterState.enabled)e.preventDefault();});
- for(const btn of document.querySelectorAll('[data-move]')){btn.addEventListener('pointerdown',e=>{e.preventDefault();btn.setPointerCapture(e.pointerId);pressed.add(btn.dataset.move);btn.classList.add('active');});for(const type of ['pointerup','pointercancel','lostpointercapture'])btn.addEventListener(type,()=>{pressed.delete(btn.dataset.move);btn.classList.remove('active');});}
+ wireWalkPad();
  addEventListener('keydown',onKeyDown);addEventListener('keyup',onKeyUp);addEventListener('blur',onBlur);document.addEventListener('visibilitychange',()=>{if(document.hidden)onBlur();});document.addEventListener('pointerlockchange',onPointerLockChange);document.addEventListener('pointerlockerror',onPointerLockError);document.addEventListener('mousemove',onLockedMouseMove);document.addEventListener('mousedown',onShooterMouseDown);document.addEventListener('mouseup',onShooterMouseUp);
 }
 
@@ -255,7 +283,7 @@ function showWalkOverlay(){clearTimeout(walkOverlayTimer);$('walk-entry').hidden
 function onPointerLockChange(){const locked=document.pointerLockElement===$('canvas');pointerLockPending=false;if(locked){pointerLocked=true;$('help').textContent='Mouse to look · WASD to move · Shift faster · Esc to exit · Press R for a Cheesy Experience';showWalkOverlay();}else if(pointerLocked){pointerLocked=false;if(walk)exitWalk(true);}}
 function onPointerLockError(){pointerLockPending=false;pointerLocked=false;if(walk){$('help').textContent='Pointer lock was denied. Click Walk through to try again.';exitWalk(true);}}
 function onLockedMouseMove(event){if(!walk||!pointerLocked)return;yaw-=event.movementX*.0022;pitch-=event.movementY*.0022;pitch=THREE.MathUtils.clamp(pitch,-1.45,1.45);orient();}
-function exitWalk(restore=true){if(!walk&&!pointerLocked)return;walk=false;pointerLocked=false;pointerLockPending=false;pressed.clear();navDrag=null;document.body.classList.remove('walking');$('walk-pad').hidden=true;$('walk-entry').hidden=true;$('walk').setAttribute('aria-pressed','false');clearShooter();if(document.pointerLockElement===$('canvas'))document.exitPointerLock();if(restore&&walkRestore){camera.position.copy(walkRestore.position);camera.quaternion.copy(walkRestore.quaternion);controls.target.copy(walkRestore.target);camera.fov=walkRestore.fov;camera.updateProjectionMatrix();}else if(walkRestore){controls.target.copy(camera.position).add(new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion).multiplyScalar(3));}walkRestore=null;controls.enabled=!measurementState.active;controls.update();$('help').textContent='Drag to orbit · Shift while dragging to pan · Right-drag / two fingers to pan · Scroll / pinch to zoom';$('mode-label').textContent='ORBIT VIEW';state.mode='orbit';}
+function exitWalk(restore=true){if(!walk&&!pointerLocked)return;walk=false;pointerLocked=false;pointerLockPending=false;clearWalkPad();pressed.clear();navDrag=null;document.body.classList.remove('walking');$('walk-pad').hidden=true;$('walk-entry').hidden=true;$('walk').setAttribute('aria-pressed','false');clearShooter();if(document.pointerLockElement===$('canvas'))document.exitPointerLock();if(restore&&walkRestore){camera.position.copy(walkRestore.position);camera.quaternion.copy(walkRestore.quaternion);controls.target.copy(walkRestore.target);camera.fov=walkRestore.fov;camera.updateProjectionMatrix();}else if(walkRestore){controls.target.copy(camera.position).add(new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion).multiplyScalar(3));}walkRestore=null;controls.enabled=!measurementState.active;controls.update();$('help').textContent='Drag to orbit · Shift while dragging to pan · Right-drag / two fingers to pan · Scroll / pinch to zoom';$('mode-label').textContent='ORBIT VIEW';state.mode='orbit';}
 
 function toggleShooter(){if(!walk||!pointerLocked)return;if(shooterState.enabled){clearShooter();return;}shooterState=reduceShooter(shooterState,{type:'TOGGLE'});normalFov=camera.fov;blaster.setEnabled(true);$('shooter-hud').hidden=false;$('shooter-hud').setAttribute('aria-hidden','false');document.body.classList.add('cheesy');$('help').textContent='Cheesy Experience · Left click fire · Hold right click aim · R toggle · Esc exit';}
 function onShooterMouseDown(event){if(!walk||!pointerLocked||!shooterState.enabled)return;if(event.button===0){event.preventDefault();fireMacaroni();}else if(event.button===2){event.preventDefault();shooterState=reduceShooter(shooterState,{type:'AIM',value:true});document.body.classList.add('aiming');}}
