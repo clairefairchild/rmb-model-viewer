@@ -1,0 +1,31 @@
+{
+  "revision": "Updated January 1, 2027",
+  "version": "030",
+  "comparison": "before",
+  "disclaimer": "Visualization only. Sizes come from the 2013 drawings and a December 31, 2026 video walkthrough, not a tape measure. Measure the back kitchen walls, the hood and the stone before ordering or building.",
+  "previousAsset": "models/subway-metro-centre-before-v029/25cc45719b8f.glb",
+  "previousNative": "models/subway-metro-centre-before-v029/scene-5abb6b6185f0.blend",
+  "previousManifest": null,
+  "scope": "Both restrooms with upright 8 x 13 inch ribbed tan tile and detailed fixtures. Existing conditions with the December walkthrough finishes, counter, sinks and floor drain.",
+  "ceiling": {
+    "rootPrefix": "CEILING",
+    "count": 370
+  },
+  "validation": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "restroomMirror": {
+    "material": "RR30 silver glass",
+    "linearRGB": [
+      0.55,
+      0.68,
+      0.76
+    ],
+    "metallic": 0.1,
+    "roughness": 0.05,
+    "emission": 0
+  },
+  "modelSha256": "bcdf48faeda8b59fb1a9c9d3b283f552af5eabbe53923189a5e5883c0f34ac54",
+  "nativeSha256": "5ad1da6f2d9110c843a2bd8162448d9b0d9e0b46f7f14a16b46337599a1d914c"
+}
