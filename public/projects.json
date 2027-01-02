@@ -26,11 +26,11 @@
     {
       "slug": "roll-em-up-la-vista-floorplan-v001",
       "title": "Roll-Em-Up Taquito’s · La Vista",
-      "revision": "Production v055 · 18′3″ lobby walls",
-      "description": "The lobby walls now match the reported 18′3″ mural wall height. The mural, kitchen and restroom are unchanged.",
-      "asset": "https://raw.githubusercontent.com/clairefairchild/rmb-model-viewer/a61b1989300aed50d7f9349a5d9f818647293cd2/site/models/roll-em-up-la-vista-floorplan-v001/79be804b4d9e.glb",
-      "sizeBytes": 97072000,
-      "sha256": "79be804b4d9ef4efafdee78acfffc2b931d0997fa2ebc75cfb7b889d02256097",
+      "revision": "Production v056 · Smoother wall letters",
+      "description": "Same design as v055. The THINK OUTSIDE THE BOX letters now have smooth edges, and the model needs about half the memory.",
+      "asset": "https://raw.githubusercontent.com/clairefairchild/rmb-model-viewer/0fde846b0f43bf857ca9b84f2a187b69f4f8fbf1/site/models/roll-em-up-la-vista-floorplan-v001/752cc2831e0a.glb",
+      "sizeBytes": 97849484,
+      "sha256": "752cc2831e0a670ee75ea73ab06877b6696377eb2cb8e46cddfceee7f2f3decc",
       "disclaimer": "VISUALIZATION ONLY—NOT INSTALLATION APPROVAL. Oven:4in rim/5.649in pony vs6in required (2in/0.351in short); feet supported. Hoshizaki/Cornelius stack unapproved; Coke overhang0.6875in. POS, dip-well, hood, counters and unmeasured details approximate. Plastic-bin heat compatibility and refrigerator rear clearance unresolved. Prior source limits retained.",
       "thumbnail": "models/roll-em-up-la-vista-floorplan-v001/preview-7dc2bced0ed8.jpg",
       "dimensions": {
@@ -47,7 +47,7 @@
         "trashChuteSouthClearEdgeInches": 6,
         "lobbyWallTopAffInches": 219
       },
-      "notes": "OPERATIONAL VISUALIZATION ONLY — NOT INSTALLATION APPROVAL. Exact v050 west-facing oven orientation,90deg CCW from v052; all four actual foot pads fully contact the unchanged30x42in flush table. No solid intersections. Unresolved retained6in heat-clearance condition: rim4in (2in short), adjacent pony5.649in (0.351in short). Governing clearance maximized within full-support constraints; no equipment resizing. Source housing/feet approximate; manufacturer/field clearance, ventilation, load, utilities and service review required. v054: 9in chute relocated to exposed SOUTH end. Nearest circle edge is6in clear of WEST and SOUTH outer tabletop lips; center10.5in from each lip,4.5in east and north of v053. Intact source table restored first; original supports retained. One unobstructed passage through tabletop and lower shelf with guest access verified in native and GLB. Tea urns and all other geometry/header/single-model behavior unchanged. Original full disclaimer retained: VISUALIZATION ONLY. NOT for installation/construction. Hoshizaki/Cornelius stack is NOT manufacturer-approved; Coke front overhang 0.6875 in. POS/kiosk details, dip-well opening and hood elevation are illustrative. Prior source limitations retained. Counter geometry, holders and unmeasured dimensions are approximate visualizations, not installation measurements. Plastic bin heat compatibility is unverified; refrigerator rear clearance remains unresolved. v055: Reported mural wall height 219in AFF. Matching the other lobby perimeter walls is a design assumption, not a survey. No ceiling change. Native base reference is v054.",
+      "notes": "OPERATIONAL VISUALIZATION ONLY — NOT INSTALLATION APPROVAL. Exact v050 west-facing oven orientation,90deg CCW from v052; all four actual foot pads fully contact the unchanged30x42in flush table. No solid intersections. Unresolved retained6in heat-clearance condition: rim4in (2in short), adjacent pony5.649in (0.351in short). Governing clearance maximized within full-support constraints; no equipment resizing. Source housing/feet approximate; manufacturer/field clearance, ventilation, load, utilities and service review required. v054: 9in chute relocated to exposed SOUTH end. Nearest circle edge is6in clear of WEST and SOUTH outer tabletop lips; center10.5in from each lip,4.5in east and north of v053. Intact source table restored first; original supports retained. One unobstructed passage through tabletop and lower shelf with guest access verified in native and GLB. Tea urns and all other geometry/header/single-model behavior unchanged. Original full disclaimer retained: VISUALIZATION ONLY. NOT for installation/construction. Hoshizaki/Cornelius stack is NOT manufacturer-approved; Coke front overhang 0.6875 in. POS/kiosk details, dip-well opening and hood elevation are illustrative. Prior source limitations retained. Counter geometry, holders and unmeasured dimensions are approximate visualizations, not installation measurements. Plastic bin heat compatibility is unverified; refrigerator rear clearance remains unresolved. v055: Reported mural wall height 219in AFF. Matching the other lobby perimeter walls is a design assumption, not a survey. No ceiling change. Native base reference is v054. v056: Wall letters rebuilt from our own artwork in the same layout and size. Thirteen oversized surface pictures reduced to 1024 px so the model is lighter on phones. No other change.",
       "baseNativeSource": "https://raw.githubusercontent.com/clairefairchild/rmb-model-viewer/02c1b1b9be51830a006bd3476feb7d6b0f585612/site/models/roll-em-up-la-vista-floorplan-v001/scene-ae935ddf02c2.blend",
       "baseNativeSha256": "ae935ddf02c2459a66676266773ad918c5de4f1de0596d242a8760daab7e7231"
     },
@@ -65,17 +65,17 @@
       "dimensionLedger": "models/subway-metro-centre-existing-v001/source-dimensions.json",
       "comparison": {
         "after": {
-          "asset": "models/subway-metro-centre-after-v034/d71d4ce65ed0.glb",
-          "nativeSource": "models/subway-metro-centre-after-v034/scene-1fd89bfa1c2d.blend",
-          "removalManifest": "models/subway-metro-centre-after-v034/revision-f7fce5e325ae.json",
+          "asset": "models/subway-metro-centre-after-v035/33be6625bdb6.glb",
+          "nativeSource": "models/subway-metro-centre-after-v035/scene-04afa760896c.blend",
+          "removalManifest": "models/subway-metro-centre-after-v035/revision-e892ce2d1711.json",
           "status": "Oven clearance unresolved",
           "clearanceInches": 1.2700388750692053,
           "requiredCombustibleClearanceInches": 6,
-          "sha256": "d71d4ce65ed0bd6a5415311de98cd79318548e351ed5c61774eaefe3b2002f53",
-          "nativeSha256": "1fd89bfa1c2db69e65a26fb0e5eb90ddfc767c846277c04608a0c9e6a68f68b9",
-          "manifestSha256": "f7fce5e325ae5b1d6860fb4f4d5104856b0b2883d0bc7e0e09e82a7981e5607a",
-          "sizeBytes": 78074208,
-          "revision": "Updated January 1, 2027",
+          "sha256": "33be6625bdb667a8bd437fd35e890971b0b1434c4038ca4c4afb0ad4e32f646e",
+          "nativeSha256": "04afa760896c68832850221261617be49be4545d8dca42930b87906e681c8d2b",
+          "manifestSha256": "e892ce2d17111555ef9155d4b1938e13b6c31bfcbf9cb677004ad804eb193414",
+          "sizeBytes": 78845544,
+          "revision": "Updated January 2, 2027",
           "disclaimer": "Visualization only. Sizes come from the 2013 drawings and a December 31, 2026 video walkthrough, not a tape measure. Measure the back kitchen walls, the hood and the stone before ordering or building."
         }
       }
