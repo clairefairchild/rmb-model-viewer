@@ -65,16 +65,16 @@
       "dimensionLedger": "models/subway-metro-centre-existing-v001/source-dimensions.json",
       "comparison": {
         "after": {
-          "asset": "models/subway-metro-centre-after-v032/73c0d1ae5d2f.glb",
-          "nativeSource": "models/subway-metro-centre-after-v032/scene-328698473ece.blend",
-          "removalManifest": "models/subway-metro-centre-after-v032/revision-b960ec55cb86.json",
+          "asset": "models/subway-metro-centre-after-v033/bd8d8bdd8c14.glb",
+          "nativeSource": "models/subway-metro-centre-after-v033/scene-acb1b7b31303.blend",
+          "removalManifest": "models/subway-metro-centre-after-v033/revision-ab1dfdcf5571.json",
           "status": "Oven clearance unresolved",
           "clearanceInches": 1.2700388750692053,
           "requiredCombustibleClearanceInches": 6,
-          "sha256": "73c0d1ae5d2f907b02fad5166ecf6feb0368cd90a301be13eb519ca2d9fb42c8",
-          "nativeSha256": "328698473ece466fd5d87d70f5f8aa1499fb498fb45dbc79a3101e88b6a7b1f1",
-          "manifestSha256": "b960ec55cb86a2bfa54ab1fba4c3765c4e96cdc32eb72faa1939f067712428d5",
-          "sizeBytes": 77820564,
+          "sha256": "bd8d8bdd8c140777b99faa26781b6ef450537a6c8cbcf2b563ee6ec56871d902",
+          "nativeSha256": "acb1b7b3130365beaf41e51ea755a8cb1403b63f44e55d4783d093e9798c93c4",
+          "manifestSha256": "ab1dfdcf5571a7216a7ae77c03b8de5c43bcbd8afcb869d2b0730a95db84cbda",
+          "sizeBytes": 77824024,
           "revision": "Updated January 1, 2027",
           "disclaimer": "Visualization only. Sizes come from the 2013 drawings and a December 31, 2026 video walkthrough, not a tape measure. Measure the back kitchen walls, the hood and the stone before ordering or building."
         }
