@@ -1,0 +1,40 @@
+{
+  "revision": "Updated January 2, 2027",
+  "version": "035",
+  "comparison": "after",
+  "disclaimer": "Visualization only. Sizes come from the 2013 drawings and a December 31, 2026 video walkthrough, not a tape measure. Measure the back kitchen walls, the hood and the stone before ordering or building.",
+  "previousAsset": "models/subway-metro-centre-after-v034/d71d4ce65ed0.glb",
+  "previousNative": "models/subway-metro-centre-after-v034/scene-1fd89bfa1c2d.blend",
+  "previousManifest": "models/subway-metro-centre-after-v034/revision-f7fce5e325ae.json",
+  "scope": "Nineteen smooth, curve-faithful yellow 3-D letters at the real 128.9 inch line length on the unchanged front kitchen panel. Eight oversized image assets reduced to 1024 pixels for phones. All other model content is unchanged.",
+  "ceiling": {
+    "rootPrefix": "CEILING",
+    "count": 370
+  },
+  "validation": {
+    "errors": 0,
+    "warnings": 16
+  },
+  "oven": {
+    "status": "Oven clearance unresolved",
+    "clearanceInches": 1.2700388750692053,
+    "requiredCombustibleClearanceInches": 6
+  },
+  "aisles": "Existing sink and walk-in projections restrict the rear passage. Verify on site.",
+  "restroomMirror": {
+    "material": "RR30 silver glass",
+    "linearRGB": [
+      0.55,
+      0.68,
+      0.76
+    ],
+    "metallic": 0.1,
+    "roughness": 0.05,
+    "emission": 0
+  },
+  "modelSha256": "33be6625bdb667a8bd437fd35e890971b0b1434c4038ca4c4afb0ad4e32f646e",
+  "nativeSha256": "04afa760896c68832850221261617be49be4545d8dca42930b87906e681c8d2b",
+  "mountNote": "TV04 illustrative wall mount retained and copied for TV03 with shared mesh data. Verify actual TV backs and mounts before installation.",
+  "pendantNote": "Hanging light 2 remains in front of the TV pair when the ceiling is shown.",
+  "lettersNote": "The two unchanged TVs above the kiosks hide most of the line from the front door. Letter backs are 0.5 mm clear of the panel."
+}
